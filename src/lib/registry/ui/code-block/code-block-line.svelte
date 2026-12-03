@@ -7,7 +7,7 @@
 			variant: {
 				default: "",
 				added: "bg-foreground/5 after:content-['+']",
-				removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+				removed: "bg-error/10 after:text-error after:content-['−']",
 				highlighted: "bg-foreground/5",
 			},
 		},

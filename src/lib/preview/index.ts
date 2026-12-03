@@ -1,5 +1,6 @@
 import type { Component } from "svelte";
 
+import AlertComponent from "./components/alert.svelte";
 import Alert from "./demos/alert.svelte";
 import Avatar from "./demos/avatar.svelte";
 import Badge from "./demos/badge.svelte";
@@ -34,6 +35,16 @@ export const demos: Record<string, Component> = {
 };
 
 export const demoSlugs = Object.keys(demos).sort();
+
+/** Composed component name -> demo component. Add a file under `components/` and register it here. */
+export const componentDemos: Record<string, Component> = {
+	alert: AlertComponent
+};
+
+export const componentSlugs = Object.keys(componentDemos).sort();
+
+/** Every `registry:component` this repo ships (see registry.json). */
+export const allComponents = ["alert"];
 
 /** Every `registry:ui` primitive this repo ships (see registry.json). */
 export const allPrimitives = [

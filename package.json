@@ -36,6 +36,8 @@
 		"build:registry": "shadcn-svelte registry build"
 	},
 	"devDependencies": {
+		"@fontsource-variable/dm-sans": "^5.3.0",
+		"@fontsource-variable/nunito-sans": "^5.3.0",
 		"@internationalized/date": "^3.12.4",
 		"@lucide/svelte": "^1.86.0",
 		"@sveltejs/adapter-auto": "^8.0.1",

@@ -16,7 +16,12 @@
 
 <main class="mx-auto max-w-5xl px-6 py-10">
 	<header class="mb-8">
-		<h1 class="text-2xl font-semibold tracking-tight">Primitive preview</h1>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h1 class="text-2xl font-semibold tracking-tight">Primitive preview</h1>
+			<a href="/preview/component" class="text-muted-foreground hover:text-foreground text-sm">
+				Composed components →
+			</a>
+		</div>
 		<p class="text-muted-foreground mt-1 text-sm">
 			{demoSlugs.length} of {allPrimitives.length} primitives have a demo route.
 		</p>

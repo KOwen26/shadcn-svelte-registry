@@ -9,7 +9,7 @@
 		<AlertTitle>Heads up</AlertTitle>
 		<AlertDescription>You can add components to your library from the registry.</AlertDescription>
 	</Alert>
-	<Alert variant="destructive">
+	<Alert variant="error">
 		<AlertTitle>Something broke</AlertTitle>
 		<AlertDescription>The request failed with status 500.</AlertDescription>
 	</Alert>

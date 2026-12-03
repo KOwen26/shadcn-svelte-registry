@@ -4,6 +4,46 @@
 	"homepage": "https://acme.com",
 	"items": [
 		{
+			"name": "theme",
+			"type": "registry:style",
+			"title": "Semantic Colors",
+			"description": "Adds success, info, warning and error tokens (light and dark) plus their theme mappings.",
+			"registryDependencies": [],
+			"cssVars": {
+				"theme": {
+					"--color-success": "var(--success)",
+					"--color-success-foreground": "var(--success-foreground)",
+					"--color-info": "var(--info)",
+					"--color-info-foreground": "var(--info-foreground)",
+					"--color-warning": "var(--warning)",
+					"--color-warning-foreground": "var(--warning-foreground)",
+					"--color-error": "var(--error)",
+					"--color-error-foreground": "var(--error-foreground)"
+				},
+				"light": {
+					"--success": "oklch(0.55 0.13 155)",
+					"--success-foreground": "oklch(0.977 0.013 155)",
+					"--info": "oklch(0.55 0.134 242.749)",
+					"--info-foreground": "oklch(0.977 0.013 236.62)",
+					"--warning": "oklch(0.72 0.15 75)",
+					"--warning-foreground": "oklch(0.21 0.02 75)",
+					"--error": "oklch(0.577 0.245 27.325)",
+					"--error-foreground": "oklch(0.985 0 0)"
+				},
+				"dark": {
+					"--success": "oklch(0.68 0.13 155)",
+					"--success-foreground": "oklch(0.21 0.02 155)",
+					"--info": "oklch(0.68 0.12 242.749)",
+					"--info-foreground": "oklch(0.21 0.02 242.749)",
+					"--warning": "oklch(0.78 0.14 75)",
+					"--warning-foreground": "oklch(0.21 0.02 75)",
+					"--error": "oklch(0.704 0.191 22.216)",
+					"--error-foreground": "oklch(0.21 0.02 25)"
+				}
+			},
+			"files": []
+		},
+		{
 			"name": "is-mobile",
 			"type": "registry:hook",
 			"registryDependencies": [],
@@ -52,34 +92,51 @@
 				{
 					"path": "src/lib/registry/ui/accordion/accordion.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/accordion/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
-			"name": "alert",
+			"name": "alert-primitive",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"tailwind-variants@^3.3.0"
 			],
 			"files": [
 				{
 					"path": "src/lib/registry/ui/alert/alert-action.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert/alert-action.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert-description.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert/alert-description.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert-title.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert/alert-title.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert/alert.svelte"
+				},
+				{
+					"path": "src/lib/registry/ui/alert/index.ts",
+					"type": "registry:file",
+					"target": "alert/index.ts"
 				}
-			]
+			],
+			"title": "Alert Primitive",
+			"description": "Primitive alert with title, description and action slots."
 		},
 		{
 			"name": "alert-dialog",
@@ -138,6 +195,10 @@
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/alert-dialog/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -186,13 +247,19 @@
 				{
 					"path": "src/lib/registry/ui/avatar/avatar.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/avatar/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "badge",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"tailwind-variants@^3.3.0"
 			],
@@ -238,13 +305,19 @@
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/breadcrumb/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "button",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"tailwind-variants@^3.3.0"
 			],
@@ -275,6 +348,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/button-group/button-group.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/button-group/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -362,6 +439,10 @@
 				{
 					"path": "src/lib/registry/ui/calendar/calendar.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/calendar/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -396,6 +477,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/card/card.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/card/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -435,6 +520,10 @@
 				{
 					"path": "src/lib/registry/ui/carousel/context.ts",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/carousel/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -461,13 +550,19 @@
 				{
 					"path": "src/lib/registry/ui/chart/chart-utils.ts",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/chart/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "checkbox",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -483,7 +578,8 @@
 			"name": "code-block",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:theme"
 			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
@@ -521,6 +617,10 @@
 				{
 					"path": "src/lib/registry/ui/code-block/code-block.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/code-block/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -542,6 +642,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/collapsible/collapsible.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/collapsible/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -601,13 +705,19 @@
 				{
 					"path": "src/lib/registry/ui/command/command.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/command/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "context-menu",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -676,6 +786,10 @@
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/context-menu/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -728,6 +842,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/dialog/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -783,13 +901,19 @@
 				{
 					"path": "src/lib/registry/ui/drawer/drawer.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/drawer/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "dropdown-menu",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -862,6 +986,10 @@
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/dropdown-menu/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -896,6 +1024,10 @@
 				{
 					"path": "src/lib/registry/ui/empty/empty.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/empty/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -904,7 +1036,8 @@
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:label",
-				"local:separator"
+				"local:separator",
+				"local:theme"
 			],
 			"devDependencies": [
 				"tailwind-variants@^3.3.0"
@@ -949,6 +1082,10 @@
 				{
 					"path": "src/lib/registry/ui/field/field.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/field/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -975,13 +1112,19 @@
 				{
 					"path": "src/lib/registry/ui/hover-card/hover-card.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/hover-card/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "input",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"files": [
 				{
 					"path": "src/lib/registry/ui/input.svelte",
@@ -995,7 +1138,8 @@
 			"registryDependencies": [
 				"local:button",
 				"local:input",
-				"local:textarea"
+				"local:textarea",
+				"local:theme"
 			],
 			"devDependencies": [
 				"tailwind-variants@^3.3.0"
@@ -1024,13 +1168,19 @@
 				{
 					"path": "src/lib/registry/ui/input-group/input-group.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/input-group/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "input-otp",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -1050,6 +1200,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/input-otp/input-otp.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/input-otp/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1103,6 +1257,10 @@
 				{
 					"path": "src/lib/registry/ui/item/item.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/item/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1117,6 +1275,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/kbd/kbd.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/kbd/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1138,7 +1300,9 @@
 		{
 			"name": "menubar",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -1211,13 +1375,19 @@
 				{
 					"path": "src/lib/registry/ui/menubar/menubar.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/menubar/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "native-select",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0"
 			],
@@ -1232,6 +1402,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/native-select/native-select.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/native-select/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1276,6 +1450,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/navigation-menu/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1326,6 +1504,10 @@
 				{
 					"path": "src/lib/registry/ui/pagination/pagination.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/pagination/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1368,6 +1550,10 @@
 				{
 					"path": "src/lib/registry/ui/popover/popover.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/popover/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1388,7 +1574,9 @@
 		{
 			"name": "radio-group",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
@@ -1400,6 +1588,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/radio-group/radio-group.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/radio-group/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1487,6 +1679,10 @@
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/range-calendar/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1504,6 +1700,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/resizable/resizable-pane-group.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/resizable/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1523,6 +1723,10 @@
 				{
 					"path": "src/lib/registry/ui/scroll-area/scroll-area.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/scroll-area/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1530,7 +1734,8 @@
 			"name": "select",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:separator"
+				"local:separator",
+				"local:theme"
 			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
@@ -1583,6 +1788,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/select/select.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/select/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1650,6 +1859,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/sheet/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1771,6 +1984,10 @@
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/sidebar/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1841,13 +2058,19 @@
 				{
 					"path": "src/lib/registry/ui/stepper/stepper.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/stepper/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "switch",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"bits-ui@^2.22.0"
 			],
@@ -1894,6 +2117,10 @@
 				{
 					"path": "src/lib/registry/ui/table/table.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/table/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1921,13 +2148,19 @@
 				{
 					"path": "src/lib/registry/ui/tabs/tabs.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/tabs/index.ts",
+					"type": "registry:file"
 				}
 			]
 		},
 		{
 			"name": "textarea",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"files": [
 				{
 					"path": "src/lib/registry/ui/textarea.svelte",
@@ -1938,7 +2171,9 @@
 		{
 			"name": "toggle",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"bits-ui@^2.22.0",
 				"tailwind-variants@^3.3.0"
@@ -1967,6 +2202,10 @@
 				},
 				{
 					"path": "src/lib/registry/ui/toggle-group/toggle-group.svelte",
+					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/toggle-group/index.ts",
 					"type": "registry:file"
 				}
 			]
@@ -1998,6 +2237,29 @@
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip.svelte",
 					"type": "registry:file"
+				},
+				{
+					"path": "src/lib/registry/ui/tooltip/index.ts",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "alert",
+			"type": "registry:component",
+			"title": "Alert",
+			"description": "Alert with a variant icon, optional title and action slot.",
+			"registryDependencies": [
+				"local:alert-primitive",
+				"local:theme"
+			],
+			"devDependencies": [
+				"@lucide/svelte@^1.86.0"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/alert.svelte",
+					"type": "registry:component"
 				}
 			]
 		}

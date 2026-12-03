@@ -6,7 +6,7 @@
 		variants: {
 			variant: {
 				default: "bg-muted text-foreground ring-1 ring-foreground/5 dark:ring-foreground/10",
-				destructive: "bg-destructive/5 text-destructive ring-1 ring-destructive/15 dark:bg-destructive/10 dark:ring-destructive/20",
+				error: "bg-error/5 text-error ring-1 ring-error/15 dark:bg-error/10 dark:ring-error/20",
 			},
 		},
 		defaultVariants: {

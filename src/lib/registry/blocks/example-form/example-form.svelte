@@ -68,61 +68,61 @@
 		</CardHeader>
 		<CardContent class="flex flex-col gap-6">
 			<div class="group/field grid gap-2" data-invalid={!!formState.errors?.name}>
-				<Label for="name" class="group-data-[invalid=true]/field:text-destructive">
+				<Label for="name" class="group-data-[invalid=true]/field:text-error">
 					Name <span aria-hidden="true">*</span>
 				</Label>
 				<Input
 					id="name"
 					name="name"
 					placeholder="Lee Robinson"
-					class="group-data-[invalid=true]/field:border-destructive focus-visible:group-data-[invalid=true]/field:ring-destructive"
+					class="group-data-[invalid=true]/field:border-error focus-visible:group-data-[invalid=true]/field:ring-error"
 					disabled={pending}
 					aria-invalid={!!formState.errors?.name}
 					aria-errormessage="error-name"
 					defaultValue={formState.defaultValues.name}
 				/>
 				{#if formState.errors.name}
-					<p id="error-name" class="text-destructive text-sm">
+					<p id="error-name" class="text-error text-sm">
 						{formState.errors.name}
 					</p>
 				{/if}
 			</div>
 			<div class="group/field grid gap-2" data-invalid={!!formState.errors?.email}>
-				<Label for="email" class="group-data-[invalid=true]/field:text-destructive">
+				<Label for="email" class="group-data-[invalid=true]/field:text-error">
 					Email <span aria-hidden="true">*</span>
 				</Label>
 				<Input
 					id="email"
 					name="email"
 					placeholder="leerob@acme.com"
-					class="group-data-[invalid=true]/field:border-destructive focus-visible:group-data-[invalid=true]/field:ring-destructive"
+					class="group-data-[invalid=true]/field:border-error focus-visible:group-data-[invalid=true]/field:ring-error"
 					disabled={pending}
 					aria-invalid={!!formState.errors?.email}
 					aria-errormessage="error-email"
 					defaultValue={formState.defaultValues.email}
 				/>
 				{#if formState.errors.email}
-					<p id="error-email" class="text-destructive text-sm">
+					<p id="error-email" class="text-error text-sm">
 						{formState.errors.email}
 					</p>
 				{/if}
 			</div>
 			<div class="group/field grid gap-2" data-invalid={!!formState.errors?.message}>
-				<Label for="message" class="group-data-[invalid=true]/field:text-destructive">
+				<Label for="message" class="group-data-[invalid=true]/field:text-error">
 					Message <span aria-hidden="true">*</span>
 				</Label>
 				<Textarea
 					id="message"
 					name="message"
 					placeholder="Type your message here..."
-					class="group-data-[invalid=true]/field:border-destructive focus-visible:group-data-[invalid=true]/field:ring-destructive"
+					class="group-data-[invalid=true]/field:border-error focus-visible:group-data-[invalid=true]/field:ring-error"
 					disabled={pending}
 					aria-invalid={!!formState.errors?.message}
 					aria-errormessage="error-message"
 					defaultValue={formState.defaultValues.message}
 				/>
 				{#if formState.errors.message}
-					<p id="error-message" class="text-destructive text-sm">
+					<p id="error-message" class="text-error text-sm">
 						{formState.errors.message}
 					</p>
 				{/if}
