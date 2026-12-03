@@ -5,10 +5,10 @@
 	import CardDescription from "$lib/registry/ui/card/card-description.svelte";
 	import CardContent from "$lib/registry/ui/card/card-content.svelte";
 	import CardFooter from "$lib/registry/ui/card/card-footer.svelte";
-	import Input from "$lib/registry/ui/input/input.svelte";
-	import Label from "$lib/registry/ui/label/label.svelte";
-	import Button from "$lib/registry/ui/button/button.svelte";
-	import Textarea from "$lib/registry/ui/textarea/textarea.svelte";
+	import Input from "$lib/registry/ui/input.svelte";
+	import Label from "$lib/registry/ui/label.svelte";
+	import Button from "$lib/registry/ui/button.svelte";
+	import Textarea from "$lib/registry/ui/textarea.svelte";
 	import { z } from "zod";
 	import type { FormEventHandler } from "svelte/elements";
 

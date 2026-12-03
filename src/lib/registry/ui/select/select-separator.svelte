@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Separator from "$lib/registry/ui/separator/separator.svelte";
+	import Separator from "$lib/registry/ui/separator.svelte";
 	import { cn } from "$lib/utils.js";
 	import type { Separator as SeparatorPrimitive } from "bits-ui";
 

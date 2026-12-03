@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Skeleton from "$lib/registry/ui/skeleton/skeleton.svelte";
+	import Skeleton from "$lib/registry/ui/skeleton.svelte";
 </script>
 
 <div class="flex max-w-sm items-center gap-3">

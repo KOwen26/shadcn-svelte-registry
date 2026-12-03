@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Label from "$lib/registry/ui/label/label.svelte";
+	import Label from "$lib/registry/ui/label.svelte";
 </script>
 
 <div class="flex flex-col gap-2">

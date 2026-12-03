@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Spinner from "$lib/registry/ui/spinner/spinner.svelte";
+	import Spinner from "$lib/registry/ui/spinner.svelte";
 </script>
 
 <div class="flex items-center gap-6">

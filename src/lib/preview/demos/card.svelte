@@ -5,7 +5,7 @@
 	import CardDescription from "$lib/registry/ui/card/card-description.svelte";
 	import CardContent from "$lib/registry/ui/card/card-content.svelte";
 	import CardFooter from "$lib/registry/ui/card/card-footer.svelte";
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/ui/button.svelte";
 </script>
 
 <Card class="max-w-sm">

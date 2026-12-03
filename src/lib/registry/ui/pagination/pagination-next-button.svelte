@@ -2,7 +2,7 @@
 	import { Pagination as PaginationPrimitive } from "bits-ui";
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import { cn } from "$lib/utils.js";
-	import { buttonVariants } from "../button/button.svelte";
+	import { buttonVariants } from "$lib/registry/ui/button.svelte";
 
 	let {
 		ref = $bindable(null),

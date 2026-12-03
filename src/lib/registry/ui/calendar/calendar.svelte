@@ -16,7 +16,7 @@
 	import CalendarNav from "./calendar-nav.svelte";
 	import CalendarNextButton from "./calendar-next-button.svelte";
 	import CalendarPrevButton from "./calendar-prev-button.svelte";
-	import type { ButtonVariant } from "../button/button.svelte";
+	import type { ButtonVariant } from "$lib/registry/ui/button.svelte";
 	import type { Snippet } from "svelte";
 
 	let {

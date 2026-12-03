@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Badge from "$lib/registry/ui/badge/badge.svelte";
+	import Badge from "$lib/registry/ui/badge.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

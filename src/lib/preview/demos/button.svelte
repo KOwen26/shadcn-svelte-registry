@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/ui/button.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

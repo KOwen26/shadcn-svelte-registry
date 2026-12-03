@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
-	import Button, { type ButtonProps as Props } from "$lib/registry/ui/button/button.svelte";
+	import Button, { type ButtonProps as Props } from "$lib/registry/ui/button.svelte";
 	import { cn } from "$lib/utils.js";
 	import { getEmblaContext } from "./context.js";
 	import type { WithoutChildren } from "bits-ui";

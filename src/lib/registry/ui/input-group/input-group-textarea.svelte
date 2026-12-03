@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Textarea from "$lib/registry/ui/textarea/textarea.svelte";
+	import Textarea from "$lib/registry/ui/textarea.svelte";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

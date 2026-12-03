@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Toggle from "$lib/registry/ui/toggle/toggle.svelte";
+	import Toggle from "$lib/registry/ui/toggle.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-2">

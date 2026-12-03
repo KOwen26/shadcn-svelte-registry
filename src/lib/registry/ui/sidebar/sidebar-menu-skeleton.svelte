@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Skeleton from "$lib/registry/ui/skeleton/skeleton.svelte";
+	import Skeleton from "$lib/registry/ui/skeleton.svelte";
 	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 

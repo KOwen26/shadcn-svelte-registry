@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Input from "$lib/registry/ui/input/input.svelte";
-	import Label from "$lib/registry/ui/label/label.svelte";
+	import Input from "$lib/registry/ui/input.svelte";
+	import Label from "$lib/registry/ui/label.svelte";
 </script>
 
 <div class="grid max-w-sm gap-4">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Progress from "$lib/registry/ui/progress/progress.svelte";
+	import Progress from "$lib/registry/ui/progress.svelte";
 </script>
 
 <div class="grid max-w-sm gap-3">

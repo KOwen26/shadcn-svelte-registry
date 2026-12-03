@@ -10,8 +10,7 @@
 			"files": [
 				{
 					"path": "src/lib/registry/hooks/is-mobile.svelte.ts",
-					"type": "registry:hook",
-					"target": "is-mobile.svelte.ts"
+					"type": "registry:hook"
 				}
 			]
 		},
@@ -19,11 +18,13 @@
 			"name": "use-highlighted-code",
 			"type": "registry:hook",
 			"registryDependencies": [],
+			"devDependencies": [
+				"shiki@^3.23.0"
+			],
 			"files": [
 				{
 					"path": "src/lib/registry/hooks/use-highlighted-code.svelte.ts",
-					"type": "registry:hook",
-					"target": "use-highlighted-code.svelte.ts"
+					"type": "registry:hook"
 				}
 			]
 		},
@@ -38,23 +39,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/accordion/accordion-content.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/accordion/accordion-item.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/accordion/accordion-trigger.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/accordion/accordion.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -68,23 +65,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/alert/alert-action.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-action.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert-description.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert-title.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert/alert.svelte",
-					"type": "registry:file",
-					"target": "alert/alert.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -100,63 +93,51 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-action.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-cancel.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-media.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-overlay.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -169,9 +150,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/aspect-ratio/aspect-ratio.svelte",
-					"type": "registry:file",
-					"target": "aspect-ratio/aspect-ratio.svelte"
+					"path": "src/lib/registry/ui/aspect-ratio.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -185,33 +165,27 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/avatar/avatar-badge.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-badge.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/avatar/avatar-fallback.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-fallback.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/avatar/avatar-group-count.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-group-count.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/avatar/avatar-group.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/avatar/avatar-image.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-image.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/avatar/avatar.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -224,9 +198,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/badge/badge.svelte",
-					"type": "registry:file",
-					"target": "badge/badge.svelte"
+					"path": "src/lib/registry/ui/badge.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -240,38 +213,31 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-ellipsis.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-link.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-list.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-page.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/breadcrumb/breadcrumb.svelte",
-					"type": "registry:file",
-					"target": "breadcrumb/breadcrumb.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -284,9 +250,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/button/button.svelte",
-					"type": "registry:file",
-					"target": "button/button.svelte"
+					"path": "src/lib/registry/ui/button.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -302,18 +267,15 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/button-group/button-group-separator.svelte",
-					"type": "registry:file",
-					"target": "button-group/button-group-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/button-group/button-group-text.svelte",
-					"type": "registry:file",
-					"target": "button-group/button-group-text.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/button-group/button-group.svelte",
-					"type": "registry:file",
-					"target": "button-group/button-group.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -331,93 +293,75 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-caption.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-caption.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-cell.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-cell.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-day.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-day.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-grid-body.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-grid-body.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-grid-head.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-grid-head.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-grid-row.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-grid-row.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-grid.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-grid.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-head-cell.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-head-cell.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-header.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-heading.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-month-select.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-month-select.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-month.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-month.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-months.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-months.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-nav.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-nav.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-next-button.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-next-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-prev-button.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-prev-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar-year-select.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar-year-select.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/calendar/calendar.svelte",
-					"type": "registry:file",
-					"target": "calendar/calendar.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -428,38 +372,31 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/card/card-action.svelte",
-					"type": "registry:file",
-					"target": "card/card-action.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-content.svelte",
-					"type": "registry:file",
-					"target": "card/card-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-description.svelte",
-					"type": "registry:file",
-					"target": "card/card-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-footer.svelte",
-					"type": "registry:file",
-					"target": "card/card-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-header.svelte",
-					"type": "registry:file",
-					"target": "card/card-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-title.svelte",
-					"type": "registry:file",
-					"target": "card/card-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card.svelte",
-					"type": "registry:file",
-					"target": "card/card.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -477,33 +414,27 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/carousel/carousel-content.svelte",
-					"type": "registry:file",
-					"target": "carousel/carousel-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/carousel/carousel-item.svelte",
-					"type": "registry:file",
-					"target": "carousel/carousel-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/carousel/carousel-next.svelte",
-					"type": "registry:file",
-					"target": "carousel/carousel-next.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/carousel/carousel-previous.svelte",
-					"type": "registry:file",
-					"target": "carousel/carousel-previous.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/carousel/carousel.svelte",
-					"type": "registry:file",
-					"target": "carousel/carousel.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/carousel/context.ts",
-					"type": "registry:file",
-					"target": "carousel/context.ts"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -517,23 +448,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/chart/chart-container.svelte",
-					"type": "registry:file",
-					"target": "chart/chart-container.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/chart/chart-style.svelte",
-					"type": "registry:file",
-					"target": "chart/chart-style.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/chart/chart-tooltip.svelte",
-					"type": "registry:file",
-					"target": "chart/chart-tooltip.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/chart/chart-utils.ts",
-					"type": "registry:file",
-					"target": "chart/chart-utils.ts"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -547,9 +474,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/checkbox/checkbox.svelte",
-					"type": "registry:file",
-					"target": "checkbox/checkbox.svelte"
+					"path": "src/lib/registry/ui/checkbox.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -557,8 +483,7 @@
 			"name": "code-block",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button",
-				"local:use-highlighted-code"
+				"local:button"
 			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
@@ -567,43 +492,35 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-actions.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-actions.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-content.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-copy-button.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-copy-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-footer.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-header.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-line.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-line.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block-title.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/code-block/code-block.svelte",
-					"type": "registry:file",
-					"target": "code-block/code-block.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -617,18 +534,15 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/collapsible/collapsible-content.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/collapsible/collapsible-trigger.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/collapsible/collapsible.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -646,58 +560,47 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/command/command-dialog.svelte",
-					"type": "registry:file",
-					"target": "command/command-dialog.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-empty.svelte",
-					"type": "registry:file",
-					"target": "command/command-empty.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-group.svelte",
-					"type": "registry:file",
-					"target": "command/command-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-input.svelte",
-					"type": "registry:file",
-					"target": "command/command-input.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-item.svelte",
-					"type": "registry:file",
-					"target": "command/command-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-link-item.svelte",
-					"type": "registry:file",
-					"target": "command/command-link-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-list.svelte",
-					"type": "registry:file",
-					"target": "command/command-list.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-loading.svelte",
-					"type": "registry:file",
-					"target": "command/command-loading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-separator.svelte",
-					"type": "registry:file",
-					"target": "command/command-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command-shortcut.svelte",
-					"type": "registry:file",
-					"target": "command/command-shortcut.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/command/command.svelte",
-					"type": "registry:file",
-					"target": "command/command.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -712,83 +615,67 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-checkbox-item.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-checkbox-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-content.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-group-heading.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-group-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-group.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-item.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-label.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-portal.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-radio-group.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-radio-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-radio-item.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-radio-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-separator.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-shortcut.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-shortcut.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-sub-content.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-sub-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-sub-trigger.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-sub-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-sub.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-sub.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu-trigger.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/context-menu/context-menu.svelte",
-					"type": "registry:file",
-					"target": "context-menu/context-menu.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -805,53 +692,43 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-close.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-close.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-content.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-description.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-footer.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-header.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-overlay.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-overlay.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-portal.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-title.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-trigger.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -865,58 +742,47 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-close.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-close.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-content.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-description.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-footer.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-header.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-nested.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-nested.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-overlay.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-overlay.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-portal.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-title.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-trigger.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -931,88 +797,71 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-checkbox-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-checkbox-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-group-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-radio-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-radio-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-shortcut.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-sub-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-sub-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-sub.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte",
-					"type": "registry:file",
-					"target": "dropdown-menu/dropdown-menu.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1026,33 +875,27 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/empty/empty-content.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/empty/empty-description.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/empty/empty-header.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/empty/empty-media.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-media.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/empty/empty-title.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/empty/empty.svelte",
-					"type": "registry:file",
-					"target": "empty/empty.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1069,53 +912,43 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/field/field-content.svelte",
-					"type": "registry:file",
-					"target": "field/field-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-description.svelte",
-					"type": "registry:file",
-					"target": "field/field-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-error.svelte",
-					"type": "registry:file",
-					"target": "field/field-error.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-group.svelte",
-					"type": "registry:file",
-					"target": "field/field-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-label.svelte",
-					"type": "registry:file",
-					"target": "field/field-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-legend.svelte",
-					"type": "registry:file",
-					"target": "field/field-legend.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-separator.svelte",
-					"type": "registry:file",
-					"target": "field/field-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-set.svelte",
-					"type": "registry:file",
-					"target": "field/field-set.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field-title.svelte",
-					"type": "registry:file",
-					"target": "field/field-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/field/field.svelte",
-					"type": "registry:file",
-					"target": "field/field.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1129,23 +962,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/hover-card/hover-card-content.svelte",
-					"type": "registry:file",
-					"target": "hover-card/hover-card-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/hover-card/hover-card-portal.svelte",
-					"type": "registry:file",
-					"target": "hover-card/hover-card-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/hover-card/hover-card-trigger.svelte",
-					"type": "registry:file",
-					"target": "hover-card/hover-card-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/hover-card/hover-card.svelte",
-					"type": "registry:file",
-					"target": "hover-card/hover-card.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1155,9 +984,8 @@
 			"registryDependencies": [],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/input/input.svelte",
-					"type": "registry:file",
-					"target": "input/input.svelte"
+					"path": "src/lib/registry/ui/input.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1175,33 +1003,27 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/input-group/input-group-addon.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group-addon.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-group/input-group-button.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-group/input-group-input.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group-input.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-group/input-group-text.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group-text.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-group/input-group-textarea.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group-textarea.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-group/input-group.svelte",
-					"type": "registry:file",
-					"target": "input-group/input-group.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1216,23 +1038,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/input-otp/input-otp-group.svelte",
-					"type": "registry:file",
-					"target": "input-otp/input-otp-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-otp/input-otp-separator.svelte",
-					"type": "registry:file",
-					"target": "input-otp/input-otp-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-otp/input-otp-slot.svelte",
-					"type": "registry:file",
-					"target": "input-otp/input-otp-slot.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/input-otp/input-otp.svelte",
-					"type": "registry:file",
-					"target": "input-otp/input-otp.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1248,53 +1066,43 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/item/item-actions.svelte",
-					"type": "registry:file",
-					"target": "item/item-actions.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-content.svelte",
-					"type": "registry:file",
-					"target": "item/item-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-description.svelte",
-					"type": "registry:file",
-					"target": "item/item-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-footer.svelte",
-					"type": "registry:file",
-					"target": "item/item-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-group.svelte",
-					"type": "registry:file",
-					"target": "item/item-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-header.svelte",
-					"type": "registry:file",
-					"target": "item/item-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-media.svelte",
-					"type": "registry:file",
-					"target": "item/item-media.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-separator.svelte",
-					"type": "registry:file",
-					"target": "item/item-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item-title.svelte",
-					"type": "registry:file",
-					"target": "item/item-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/item/item.svelte",
-					"type": "registry:file",
-					"target": "item/item.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1305,13 +1113,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/kbd/kbd-group.svelte",
-					"type": "registry:file",
-					"target": "kbd/kbd-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/kbd/kbd.svelte",
-					"type": "registry:file",
-					"target": "kbd/kbd.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1324,9 +1130,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/label/label.svelte",
-					"type": "registry:file",
-					"target": "label/label.svelte"
+					"path": "src/lib/registry/ui/label.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1341,88 +1146,71 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-checkbox-item.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-checkbox-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-content.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-group-heading.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-group-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-group.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-item.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-label.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-menu.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-menu.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-portal.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-radio-group.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-radio-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-radio-item.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-radio-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-separator.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-shortcut.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-shortcut.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-sub-content.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-sub-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-sub-trigger.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-sub-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-sub.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-sub.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar-trigger.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/menubar/menubar.svelte",
-					"type": "registry:file",
-					"target": "menubar/menubar.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1436,18 +1224,15 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/native-select/native-select-opt-group.svelte",
-					"type": "registry:file",
-					"target": "native-select/native-select-opt-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/native-select/native-select-option.svelte",
-					"type": "registry:file",
-					"target": "native-select/native-select-option.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/native-select/native-select.svelte",
-					"type": "registry:file",
-					"target": "native-select/native-select.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1463,43 +1248,35 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-indicator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-link.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-list.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu-viewport.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/navigation-menu/navigation-menu.svelte",
-					"type": "registry:file",
-					"target": "navigation-menu/navigation-menu.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1516,48 +1293,39 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-content.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-ellipsis.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-ellipsis.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-item.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-link.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-link.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-next-button.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-next-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-next.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-next.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-prev-button.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-prev-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination-previous.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination-previous.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/pagination/pagination.svelte",
-					"type": "registry:file",
-					"target": "pagination/pagination.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1571,43 +1339,35 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/popover/popover-close.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-close.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-content.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-description.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-header.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-portal.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-title.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover-trigger.svelte",
-					"type": "registry:file",
-					"target": "popover/popover-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/popover/popover.svelte",
-					"type": "registry:file",
-					"target": "popover/popover.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1620,9 +1380,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/progress/progress.svelte",
-					"type": "registry:file",
-					"target": "progress/progress.svelte"
+					"path": "src/lib/registry/ui/progress.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1637,13 +1396,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/radio-group/radio-group-item.svelte",
-					"type": "registry:file",
-					"target": "radio-group/radio-group-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/radio-group/radio-group.svelte",
-					"type": "registry:file",
-					"target": "radio-group/radio-group.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1661,93 +1418,75 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-caption.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-caption.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-cell.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-cell.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-day.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-day.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-grid-body.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-grid-head.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-grid-row.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-grid.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-head-cell.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-header.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-heading.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-month-select.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-month.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-month.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-months.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-months.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-nav.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-nav.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-next-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-prev-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar-year-select.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/range-calendar/range-calendar.svelte",
-					"type": "registry:file",
-					"target": "range-calendar/range-calendar.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1761,13 +1500,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/resizable/resizable-handle.svelte",
-					"type": "registry:file",
-					"target": "resizable/resizable-handle.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/resizable/resizable-pane-group.svelte",
-					"type": "registry:file",
-					"target": "resizable/resizable-pane-group.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1781,13 +1518,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte",
-					"type": "registry:file",
-					"target": "scroll-area/scroll-area-scrollbar.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/scroll-area/scroll-area.svelte",
-					"type": "registry:file",
-					"target": "scroll-area/scroll-area.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1804,63 +1539,51 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/select/select-content.svelte",
-					"type": "registry:file",
-					"target": "select/select-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-group-heading.svelte",
-					"type": "registry:file",
-					"target": "select/select-group-heading.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-group.svelte",
-					"type": "registry:file",
-					"target": "select/select-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-item.svelte",
-					"type": "registry:file",
-					"target": "select/select-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-label.svelte",
-					"type": "registry:file",
-					"target": "select/select-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-portal.svelte",
-					"type": "registry:file",
-					"target": "select/select-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-scroll-down-button.svelte",
-					"type": "registry:file",
-					"target": "select/select-scroll-down-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-scroll-up-button.svelte",
-					"type": "registry:file",
-					"target": "select/select-scroll-up-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-separator.svelte",
-					"type": "registry:file",
-					"target": "select/select-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-trigger.svelte",
-					"type": "registry:file",
-					"target": "select/select-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select-value.svelte",
-					"type": "registry:file",
-					"target": "select/select-value.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/select/select.svelte",
-					"type": "registry:file",
-					"target": "select/select.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1873,9 +1596,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/separator/separator.svelte",
-					"type": "registry:file",
-					"target": "separator/separator.svelte"
+					"path": "src/lib/registry/ui/separator.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1892,53 +1614,43 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-close.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-close.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-content.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-description.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-description.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-footer.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-header.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-overlay.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-overlay.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-portal.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-title.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-title.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet-trigger.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sheet/sheet.svelte",
-					"type": "registry:file",
-					"target": "sheet/sheet.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -1948,11 +1660,11 @@
 			"registryDependencies": [
 				"local:button",
 				"local:input",
+				"local:is-mobile",
+				"local:separator",
 				"local:sheet",
 				"local:skeleton",
-				"local:separator",
-				"local:tooltip",
-				"local:is-mobile"
+				"local:tooltip"
 			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
@@ -1962,128 +1674,103 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/sidebar/constants.ts",
-					"type": "registry:file",
-					"target": "sidebar/constants.ts"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/context.svelte.ts",
-					"type": "registry:file",
-					"target": "sidebar/context.svelte.ts"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-content.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-footer.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-group-action.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-group-action.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-group-content.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-group-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-group-label.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-group-label.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-group.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-group.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-header.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-input.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-input.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-inset.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-inset.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-action.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-action.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-badge.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-button.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-item.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-skeleton.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-sub-button.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-sub-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu-sub.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-menu.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-menu.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-provider.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-provider.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-rail.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-rail.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-separator.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-separator.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar-trigger.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/sidebar/sidebar.svelte",
-					"type": "registry:file",
-					"target": "sidebar/sidebar.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2093,9 +1780,8 @@
 			"registryDependencies": [],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/skeleton/skeleton.svelte",
-					"type": "registry:file",
-					"target": "skeleton/skeleton.svelte"
+					"path": "src/lib/registry/ui/skeleton.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2108,9 +1794,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/slider/slider.svelte",
-					"type": "registry:file",
-					"target": "slider/slider.svelte"
+					"path": "src/lib/registry/ui/slider.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2125,9 +1810,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/sonner/sonner.svelte",
-					"type": "registry:file",
-					"target": "sonner/sonner.svelte"
+					"path": "src/lib/registry/ui/sonner.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2140,9 +1824,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/spinner/spinner.svelte",
-					"type": "registry:file",
-					"target": "spinner/spinner.svelte"
+					"path": "src/lib/registry/ui/spinner.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2153,13 +1836,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/stepper/stepper-item.svelte",
-					"type": "registry:file",
-					"target": "stepper/stepper-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/stepper/stepper.svelte",
-					"type": "registry:file",
-					"target": "stepper/stepper.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2172,9 +1853,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/switch/switch.svelte",
-					"type": "registry:file",
-					"target": "switch/switch.svelte"
+					"path": "src/lib/registry/ui/switch.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2185,43 +1865,35 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/table/table-body.svelte",
-					"type": "registry:file",
-					"target": "table/table-body.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-caption.svelte",
-					"type": "registry:file",
-					"target": "table/table-caption.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-cell.svelte",
-					"type": "registry:file",
-					"target": "table/table-cell.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-footer.svelte",
-					"type": "registry:file",
-					"target": "table/table-footer.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-head.svelte",
-					"type": "registry:file",
-					"target": "table/table-head.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-header.svelte",
-					"type": "registry:file",
-					"target": "table/table-header.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table-row.svelte",
-					"type": "registry:file",
-					"target": "table/table-row.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/table/table.svelte",
-					"type": "registry:file",
-					"target": "table/table.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2236,23 +1908,19 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/tabs/tabs-content.svelte",
-					"type": "registry:file",
-					"target": "tabs/tabs-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tabs/tabs-list.svelte",
-					"type": "registry:file",
-					"target": "tabs/tabs-list.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tabs/tabs-trigger.svelte",
-					"type": "registry:file",
-					"target": "tabs/tabs-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tabs/tabs.svelte",
-					"type": "registry:file",
-					"target": "tabs/tabs.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2262,9 +1930,8 @@
 			"registryDependencies": [],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/textarea/textarea.svelte",
-					"type": "registry:file",
-					"target": "textarea/textarea.svelte"
+					"path": "src/lib/registry/ui/textarea.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2278,9 +1945,8 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/registry/ui/toggle/toggle.svelte",
-					"type": "registry:file",
-					"target": "toggle/toggle.svelte"
+					"path": "src/lib/registry/ui/toggle.svelte",
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2297,13 +1963,11 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/toggle-group/toggle-group-item.svelte",
-					"type": "registry:file",
-					"target": "toggle-group/toggle-group-item.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/toggle-group/toggle-group.svelte",
-					"type": "registry:file",
-					"target": "toggle-group/toggle-group.svelte"
+					"type": "registry:file"
 				}
 			]
 		},
@@ -2317,28 +1981,23 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip-content.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-content.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip-portal.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-portal.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip-provider.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-provider.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip-trigger.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-trigger.svelte"
+					"type": "registry:file"
 				},
 				{
 					"path": "src/lib/registry/ui/tooltip/tooltip.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip.svelte"
+					"type": "registry:file"
 				}
 			]
 		}

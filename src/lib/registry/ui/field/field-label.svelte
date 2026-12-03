@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Label from "$lib/registry/ui/label/label.svelte";
+	import Label from "$lib/registry/ui/label.svelte";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
