@@ -4,14 +4,14 @@
 	"homepage": "https://acme.com",
 	"items": [
 		{
-			"name": "hello-world",
+			"name": "example-hello-world",
 			"type": "registry:component",
 			"title": "Hello World",
 			"description": "A simple hello world component",
 			"registryDependencies": ["button"],
 			"files": [
 				{
-					"path": "src/lib/registry/blocks/hello-world/hello-world.svelte",
+					"path": "src/lib/registry/blocks/example-hello-world/example-hello-world.svelte",
 					"type": "registry:component"
 				}
 			],
@@ -34,14 +34,14 @@
 			]
 		},
 		{
-			"name": "complex-component",
+			"name": "example-complex-component",
 			"type": "registry:component",
 			"title": "Complex Component",
 			"description": "A complex component showing hooks, libs and components.",
 			"registryDependencies": ["card"],
 			"files": [
 				{
-					"path": "src/lib/registry/blocks/complex-component/+page.svelte",
+					"path": "src/lib/registry/blocks/example-complex-component/+page.svelte",
 					"type": "registry:page",
 					"target": "pokemon/+page.svelte"
 				},
@@ -100,14 +100,14 @@
 			]
 		},
 		{
-			"name": "checkout-steps",
+			"name": "example-checkout-steps",
 			"type": "registry:component",
 			"title": "Checkout Steps",
 			"description": "A checkout steps component.",
 			"registryDependencies": ["local:stepper"],
 			"files": [
 				{
-					"path": "src/lib/registry/blocks/checkout-steps/checkout-steps.svelte",
+					"path": "src/lib/registry/blocks/example-checkout-steps/example-checkout-steps.svelte",
 					"type": "registry:component"
 				}
 			]
