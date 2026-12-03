@@ -1,5 +1,9 @@
 <script lang="ts">
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import DialogRoot from "$lib/registry/ui/dialog/dialog.svelte";
+	import DialogHeader from "$lib/registry/ui/dialog/dialog-header.svelte";
+	import DialogTitle from "$lib/registry/ui/dialog/dialog-title.svelte";
+	import DialogDescription from "$lib/registry/ui/dialog/dialog-description.svelte";
+	import DialogContent from "$lib/registry/ui/dialog/dialog-content.svelte";
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import Command from "./command.svelte";
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";
@@ -27,16 +31,16 @@
 		} = $props();
 </script>
 
-<Dialog.Root bind:open {...restProps}>
-	<Dialog.Header class="sr-only">
-		<Dialog.Title>{title}</Dialog.Title>
-		<Dialog.Description>{description}</Dialog.Description>
-	</Dialog.Header>
-	<Dialog.Content
+<DialogRoot bind:open {...restProps}>
+	<DialogHeader class="sr-only">
+		<DialogTitle>{title}</DialogTitle>
+		<DialogDescription>{description}</DialogDescription>
+	</DialogHeader>
+	<DialogContent
 		class={cn("rounded-4xl! p-0 top-1/3 translate-y-0 overflow-hidden p-0", className)}
 		{showCloseButton}
 		{portalProps}
 	>
 		<Command {...restProps} bind:value bind:ref {children} />
-	</Dialog.Content>
-</Dialog.Root>
+	</DialogContent>
+</DialogRoot>

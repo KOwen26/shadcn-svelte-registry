@@ -1,9 +1,14 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Textarea } from "$lib/registry/ui/textarea/index.js";
+	import CardRoot from "$lib/registry/ui/card/card.svelte";
+	import CardHeader from "$lib/registry/ui/card/card-header.svelte";
+	import CardTitle from "$lib/registry/ui/card/card-title.svelte";
+	import CardDescription from "$lib/registry/ui/card/card-description.svelte";
+	import CardContent from "$lib/registry/ui/card/card-content.svelte";
+	import CardFooter from "$lib/registry/ui/card/card-footer.svelte";
+	import Input from "$lib/registry/ui/input/input.svelte";
+	import Label from "$lib/registry/ui/label/label.svelte";
+	import Button from "$lib/registry/ui/button/button.svelte";
+	import Textarea from "$lib/registry/ui/textarea/textarea.svelte";
 	import { z } from "zod";
 	import type { FormEventHandler } from "svelte/elements";
 
@@ -54,14 +59,14 @@
 </script>
 
 <form onsubmit={handleSubmit} class="w-full max-w-sm">
-	<Card.Root>
-		<Card.Header>
-			<Card.Title>How can we help?</Card.Title>
-			<Card.Description>
+	<CardRoot>
+		<CardHeader>
+			<CardTitle>How can we help?</CardTitle>
+			<CardDescription>
 				Need help with your project? We&apos;re here to assist you.
-			</Card.Description>
-		</Card.Header>
-		<Card.Content class="flex flex-col gap-6">
+			</CardDescription>
+		</CardHeader>
+		<CardContent class="flex flex-col gap-6">
 			<div class="group/field grid gap-2" data-invalid={!!formState.errors?.name}>
 				<Label for="name" class="group-data-[invalid=true]/field:text-destructive">
 					Name <span aria-hidden="true">*</span>
@@ -122,11 +127,11 @@
 					</p>
 				{/if}
 			</div>
-		</Card.Content>
-		<Card.Footer>
+		</CardContent>
+		<CardFooter>
 			<Button type="submit" size="sm" disabled={pending}>
 				{pending ? "Sending..." : "Send Message"}
 			</Button>
-		</Card.Footer>
-	</Card.Root>
+		</CardFooter>
+	</CardRoot>
 </form>

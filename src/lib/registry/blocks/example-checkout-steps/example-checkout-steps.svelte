@@ -1,10 +1,11 @@
 <script lang="ts">
 	// We are using one of our custom/local `ui` components here
-	import * as Stepper from "$lib/registry/ui/stepper/index.js";
+	import StepperRoot from "$lib/registry/ui/stepper/stepper.svelte";
+	import StepperItem from "$lib/registry/ui/stepper/stepper-item.svelte";
 </script>
 
-<Stepper.Root>
+<StepperRoot>
 	{#each { length: 5 } as _, i (i)}
-		<Stepper.Item step={i + 1} />
+		<StepperItem step={i + 1} />
 	{/each}
-</Stepper.Root>
+</StepperRoot>

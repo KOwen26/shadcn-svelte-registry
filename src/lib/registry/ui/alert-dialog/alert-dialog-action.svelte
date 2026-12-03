@@ -4,7 +4,7 @@
 		buttonVariants,
 		type ButtonVariant,
 		type ButtonSize,
-	} from "$lib/registry/ui/button/index.js";
+	} from "$lib/registry/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 
 	let {

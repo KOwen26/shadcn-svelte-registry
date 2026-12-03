@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
-	import { buttonVariants, type ButtonVariant } from "$lib/registry/ui/button/index.js";
+	import { buttonVariants, type ButtonVariant } from "$lib/registry/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 
 	let {

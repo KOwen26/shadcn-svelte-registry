@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Input } from "$lib/registry/ui/input/index.js";
+	import Input from "$lib/registry/ui/input/input.svelte";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

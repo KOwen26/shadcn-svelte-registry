@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import TooltipProvider from "$lib/registry/ui/tooltip/tooltip-provider.svelte";
 	import { cn, type WithElementRef } from "$lib/utils.js";
 	import {
 		SIDEBAR_COOKIE_MAX_AGE,
@@ -37,7 +37,7 @@
 
 <svelte:window onkeydown={sidebar.handleShortcutKeydown} />
 
-<Tooltip.Provider delayDuration={0}>
+<TooltipProvider delayDuration={0}>
 	<div
 		data-slot="sidebar-wrapper"
 		style="--sidebar-width: {SIDEBAR_WIDTH}; --sidebar-width-icon: {SIDEBAR_WIDTH_ICON}; {style}"
@@ -50,4 +50,4 @@
 	>
 		{@render children?.()}
 	</div>
-</Tooltip.Provider>
+</TooltipProvider>

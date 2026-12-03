@@ -26,7 +26,9 @@
 
 <script lang="ts">
 	import { mergeProps } from "bits-ui";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import TooltipRoot from "$lib/registry/ui/tooltip/tooltip.svelte";
+	import TooltipTrigger from "$lib/registry/ui/tooltip/tooltip-trigger.svelte";
+	import TooltipContent from "$lib/registry/ui/tooltip/tooltip-content.svelte";
 	import { cn, type WithElementRef, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import { useSidebar } from "./context.svelte.js";
 	import type { ComponentProps, Snippet } from "svelte";
@@ -48,7 +50,7 @@
 		variant?: SidebarMenuButtonVariant;
 		size?: SidebarMenuButtonSize;
 		tooltipContent?: Snippet | string;
-		tooltipContentProps?: WithoutChildrenOrChild<ComponentProps<typeof Tooltip.Content>>;
+		tooltipContentProps?: WithoutChildrenOrChild<ComponentProps<typeof TooltipContent>>;
 		child?: Snippet<[{ props: Record<string, unknown> }]>;
 	} = $props();
 
@@ -78,13 +80,13 @@
 {#if !tooltipContent}
 	{@render Button({})}
 {:else}
-	<Tooltip.Root>
-		<Tooltip.Trigger>
+	<TooltipRoot>
+		<TooltipTrigger>
 			{#snippet child({ props })}
 				{@render Button({ props })}
 			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content
+		</TooltipTrigger>
+		<TooltipContent
 			side="right"
 			align="center"
 			hidden={sidebar.state !== "collapsed" || sidebar.isMobile}
@@ -95,6 +97,6 @@
 			{:else if tooltipContent}
 				{@render tooltipContent()}
 			{/if}
-		</Tooltip.Content>
-	</Tooltip.Root>
+		</TooltipContent>
+	</TooltipRoot>
 {/if}
