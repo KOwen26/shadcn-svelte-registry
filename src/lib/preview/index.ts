@@ -1,0 +1,103 @@
+import type { Component } from "svelte";
+
+import Alert from "./demos/alert.svelte";
+import Avatar from "./demos/avatar.svelte";
+import Badge from "./demos/badge.svelte";
+import Button from "./demos/button.svelte";
+import Card from "./demos/card.svelte";
+import Input from "./demos/input.svelte";
+import Kbd from "./demos/kbd.svelte";
+import Label from "./demos/label.svelte";
+import Progress from "./demos/progress.svelte";
+import Separator from "./demos/separator.svelte";
+import Skeleton from "./demos/skeleton.svelte";
+import Spinner from "./demos/spinner.svelte";
+import Textarea from "./demos/textarea.svelte";
+import Toggle from "./demos/toggle.svelte";
+
+/** Primitive name -> demo component. Add a file under `demos/` and register it here. */
+export const demos: Record<string, Component> = {
+	alert: Alert,
+	avatar: Avatar,
+	badge: Badge,
+	button: Button,
+	card: Card,
+	input: Input,
+	kbd: Kbd,
+	label: Label,
+	progress: Progress,
+	separator: Separator,
+	skeleton: Skeleton,
+	spinner: Spinner,
+	textarea: Textarea,
+	toggle: Toggle
+};
+
+export const demoSlugs = Object.keys(demos).sort();
+
+/** Every `registry:ui` primitive this repo ships (see registry.json). */
+export const allPrimitives = [
+	"accordion",
+	"alert",
+	"alert-dialog",
+	"aspect-ratio",
+	"avatar",
+	"badge",
+	"breadcrumb",
+	"button",
+	"button-group",
+	"calendar",
+	"card",
+	"carousel",
+	"chart",
+	"checkbox",
+	"code-block",
+	"collapsible",
+	"command",
+	"context-menu",
+	"dialog",
+	"drawer",
+	"dropdown-menu",
+	"empty",
+	"field",
+	"hover-card",
+	"input",
+	"input-group",
+	"input-otp",
+	"item",
+	"kbd",
+	"label",
+	"menubar",
+	"native-select",
+	"navigation-menu",
+	"pagination",
+	"popover",
+	"progress",
+	"radio-group",
+	"range-calendar",
+	"resizable",
+	"scroll-area",
+	"select",
+	"separator",
+	"sheet",
+	"sidebar",
+	"skeleton",
+	"slider",
+	"sonner",
+	"spinner",
+	"stepper",
+	"switch",
+	"table",
+	"tabs",
+	"textarea",
+	"toggle",
+	"toggle-group",
+	"tooltip"
+];
+
+export function primitiveLabel(slug: string): string {
+	return slug
+		.split("-")
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(" ");
+}
