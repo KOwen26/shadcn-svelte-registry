@@ -1,6 +1,10 @@
 import type { Component } from "svelte";
 
 import AlertComponent from "./components/alert.svelte";
+import AlertDialogComponent from "./components/alert-dialog.svelte";
+import CardComponent from "./components/card.svelte";
+import DialogComponent from "./components/dialog.svelte";
+import DrawerComponent from "./components/drawer.svelte";
 import Alert from "./demos/alert.svelte";
 import Avatar from "./demos/avatar.svelte";
 import Badge from "./demos/badge.svelte";
@@ -38,13 +42,17 @@ export const demoSlugs = Object.keys(demos).sort();
 
 /** Composed component name -> demo component. Add a file under `components/` and register it here. */
 export const componentDemos: Record<string, Component> = {
-	alert: AlertComponent
+	alert: AlertComponent,
+	"alert-dialog": AlertDialogComponent,
+	card: CardComponent,
+	dialog: DialogComponent,
+	drawer: DrawerComponent
 };
 
 export const componentSlugs = Object.keys(componentDemos).sort();
 
 /** Every `registry:component` this repo ships (see registry.json). */
-export const allComponents = ["alert"];
+export const allComponents = ["alert", "alert-dialog", "card", "dialog", "drawer"];
 
 /** Every `registry:ui` primitive this repo ships (see registry.json). */
 export const allPrimitives = [

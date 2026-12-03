@@ -139,7 +139,7 @@
 			"description": "Primitive alert with title, description and action slots."
 		},
 		{
-			"name": "alert-dialog",
+			"name": "alert-dialog-primitive",
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:button"
@@ -150,55 +150,68 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-action.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-cancel.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-content.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-description.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-footer.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-header.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-media.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-overlay.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-portal.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-title.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog-trigger.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/alert-dialog.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/alert-dialog.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/alert-dialog/index.ts",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "alert-dialog/index.ts"
 				}
 			]
 		},
@@ -447,41 +460,49 @@
 			]
 		},
 		{
-			"name": "card",
+			"name": "card-primitive",
 			"type": "registry:ui",
 			"registryDependencies": [],
 			"files": [
 				{
 					"path": "src/lib/registry/ui/card/card-action.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-action.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-content.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-content.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-description.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-description.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-footer.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-footer.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-header.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-header.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card-title.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card-title.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/card.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/card.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/card/index.ts",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "card/index.ts"
 				}
 			]
 		},
@@ -654,7 +675,7 @@
 			"name": "command",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:dialog",
+				"local:dialog-primitive",
 				"local:input-group"
 			],
 			"devDependencies": [
@@ -794,7 +815,7 @@
 			]
 		},
 		{
-			"name": "dialog",
+			"name": "dialog-primitive",
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:button"
@@ -806,52 +827,63 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-close.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-close.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-content.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-content.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-description.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-description.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-footer.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-footer.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-header.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-header.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-overlay.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-overlay.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-portal.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-portal.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-title.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-title.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog-trigger.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog-trigger.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/dialog.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/dialog.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/dialog/index.ts",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "dialog/index.ts"
 				}
 			]
 		},
 		{
-			"name": "drawer",
+			"name": "drawer-primitive",
 			"type": "registry:ui",
 			"registryDependencies": [],
 			"devDependencies": [
@@ -860,51 +892,63 @@
 			"files": [
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-close.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-close.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-content.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-content.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-description.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-description.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-footer.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-footer.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-header.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-header.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-nested.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-nested.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-overlay.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-overlay.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-portal.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-portal.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-title.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-title.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer-trigger.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer-trigger.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/drawer.svelte",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/drawer.svelte"
 				},
 				{
 					"path": "src/lib/registry/ui/drawer/index.ts",
-					"type": "registry:file"
+					"type": "registry:file",
+					"target": "drawer/index.ts"
 				}
 			]
 		},
@@ -2019,7 +2063,9 @@
 		{
 			"name": "sonner",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
 			"devDependencies": [
 				"@lucide/svelte@^1.86.0",
 				"mode-watcher@^1.1.0",
@@ -2262,6 +2308,163 @@
 					"type": "registry:component"
 				}
 			]
+		},
+		{
+			"name": "alert-dialog",
+			"type": "registry:component",
+			"title": "Alert Dialog",
+			"description": "Confirm dialog with pending state; you own `open` so it never self-closes.",
+			"registryDependencies": [
+				"local:alert-dialog-primitive",
+				"local:spinner"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/alert-dialog.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "card",
+			"type": "registry:component",
+			"title": "Card",
+			"description": "Card with title, description, action and footer slots.",
+			"registryDependencies": [
+				"local:card-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/card.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "dialog",
+			"type": "registry:component",
+			"title": "Dialog",
+			"description": "Dialog with title, description, trigger, footer and close label.",
+			"registryDependencies": [
+				"local:dialog-primitive",
+				"local:button"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/dialog.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "drawer",
+			"type": "registry:component",
+			"title": "Drawer",
+			"description": "Drawer with title, description, trigger, footer and direction.",
+			"registryDependencies": [
+				"local:drawer-primitive",
+				"local:button"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/drawer.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "bundle-forms",
+			"type": "registry:style",
+			"title": "Forms",
+			"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+			"registryDependencies": [
+				"local:field",
+				"local:input",
+				"local:textarea",
+				"local:select",
+				"local:checkbox",
+				"local:radio-group",
+				"local:switch",
+				"local:label",
+				"local:button",
+				"local:input-otp"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-overlays",
+			"type": "registry:style",
+			"title": "Overlays",
+			"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
+			"registryDependencies": [
+				"local:dialog",
+				"local:drawer",
+				"local:alert-dialog",
+				"local:sheet",
+				"local:popover",
+				"local:tooltip",
+				"local:command"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-data",
+			"type": "registry:style",
+			"title": "Data display",
+			"description": "Tables, pagination, charts and the empty/loading states around them.",
+			"registryDependencies": [
+				"local:table",
+				"local:pagination",
+				"local:chart",
+				"local:empty",
+				"local:skeleton",
+				"local:spinner"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-components",
+			"type": "registry:style",
+			"title": "Composed components",
+			"description": "The composed layer built on the primitives: alert, alert-dialog, card, dialog, drawer.",
+			"registryDependencies": [
+				"local:alert",
+				"local:alert-dialog",
+				"local:card",
+				"local:dialog",
+				"local:drawer"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-core",
+			"type": "registry:style",
+			"title": "Core",
+			"description": "The minimum surface for a working app: forms, layering, feedback and layout.",
+			"registryDependencies": [
+				"local:theme",
+				"local:button",
+				"local:badge",
+				"local:label",
+				"local:input",
+				"local:textarea",
+				"local:field",
+				"local:select",
+				"local:checkbox",
+				"local:radio-group",
+				"local:switch",
+				"local:card",
+				"local:tabs",
+				"local:separator",
+				"local:dialog",
+				"local:alert-dialog",
+				"local:dropdown-menu",
+				"local:alert",
+				"local:sonner",
+				"local:spinner",
+				"local:skeleton"
+			],
+			"files": []
 		}
 	]
 }
