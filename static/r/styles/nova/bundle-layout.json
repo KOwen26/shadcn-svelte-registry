@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-layout",
+	"title": "Layout",
+	"type": "registry:style",
+	"description": "Structure and space: sidebar, scroll and resize containers, aspect ratio, accordion and collapsible.",
+	"registryDependencies": [
+		"./sidebar.json",
+		"./scroll-area.json",
+		"./accordion.json",
+		"./collapsible.json"
+	],
+	"files": []
+}

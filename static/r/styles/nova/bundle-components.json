@@ -1,0 +1,15 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-components",
+	"title": "Composed components",
+	"type": "registry:style",
+	"description": "The composed layer built on the primitives: alert, alert-dialog, card, dialog, drawer.",
+	"registryDependencies": [
+		"./alert.json",
+		"./alert-dialog.json",
+		"./card.json",
+		"./dialog.json",
+		"./drawer.json"
+	],
+	"files": []
+}

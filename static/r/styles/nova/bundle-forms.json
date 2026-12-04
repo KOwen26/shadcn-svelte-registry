@@ -1,0 +1,27 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-forms",
+	"title": "Forms",
+	"type": "registry:style",
+	"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+	"registryDependencies": [
+		"./button-group.json",
+		"./button.json",
+		"./calendar.json",
+		"./checkbox.json",
+		"./field.json",
+		"./input-group.json",
+		"./input-otp.json",
+		"./input.json",
+		"./label.json",
+		"./radio-group.json",
+		"./range-calendar.json",
+		"./select.json",
+		"./slider.json",
+		"./switch.json",
+		"./textarea.json",
+		"./toggle-group.json",
+		"./toggle.json"
+	],
+	"files": []
+}

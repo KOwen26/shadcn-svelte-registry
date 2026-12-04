@@ -1,0 +1,13 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-menu",
+	"title": "Menu",
+	"type": "registry:style",
+	"description": "Surfaces of choices: dropdowns, context menus, menubars, nav menus, the command palette and breadcrumbs.",
+	"registryDependencies": [
+		"./dropdown-menu.json",
+		"./navigation-menu.json",
+		"./breadcrumb.json"
+	],
+	"files": []
+}

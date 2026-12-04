@@ -1,0 +1,21 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "drawer",
+	"title": "Drawer",
+	"type": "registry:component",
+	"description": "Drawer with title, description, trigger, footer and direction.",
+	"devDependencies": [
+		"vaul-svelte@1.0.0-next.7"
+	],
+	"registryDependencies": [
+		"./drawer-primitive.json",
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport Button from \"$UI$/button.svelte\";\n\timport DrawerRoot from \"$UI$/drawer/drawer.svelte\";\n\timport DrawerClose from \"$UI$/drawer/drawer-close.svelte\";\n\timport DrawerContent from \"$UI$/drawer/drawer-content.svelte\";\n\timport DrawerDescription from \"$UI$/drawer/drawer-description.svelte\";\n\timport DrawerFooter from \"$UI$/drawer/drawer-footer.svelte\";\n\timport DrawerHeader from \"$UI$/drawer/drawer-header.svelte\";\n\timport DrawerTitle from \"$UI$/drawer/drawer-title.svelte\";\n\timport DrawerTrigger from \"$UI$/drawer/drawer-trigger.svelte\";\n\timport type { Snippet } from \"svelte\";\n\timport type { Drawer as DrawerPrimitive } from \"vaul-svelte\";\n\n\tlet {\n\t\topen = $bindable(false),\n\t\tdirection = \"bottom\",\n\t\ttitle,\n\t\tdescription,\n\t\ttrigger,\n\t\tchildren,\n\t\tfooter,\n\t\tcloseLabel,\n\t\tclass: className,\n\t\t...restProps\n\t}: Omit<DrawerPrimitive.ContentProps, \"children\" | \"class\"> & {\n\t\topen?: boolean;\n\t\tdirection?: \"top\" | \"bottom\" | \"left\" | \"right\";\n\t\ttitle: string;\n\t\tdescription?: string;\n\t\ttrigger?: Snippet<[Record<string, unknown>]>;\n\t\tchildren?: Snippet;\n\t\tfooter?: Snippet;\n\t\tcloseLabel?: string;\n\t\tclass?: string;\n\t} = $props();\n</script>\n\n<DrawerRoot bind:open {direction}>\n\t{#if trigger}\n\t\t<DrawerTrigger>\n\t\t\t{#snippet child({ props })}\n\t\t\t\t{@render trigger(props)}\n\t\t\t{/snippet}\n\t\t</DrawerTrigger>\n\t{/if}\n\t<DrawerContent class={cn(className)} {...restProps}>\n\t\t<DrawerHeader>\n\t\t\t<DrawerTitle>{title}</DrawerTitle>\n\t\t\t{#if description}\n\t\t\t\t<DrawerDescription>{description}</DrawerDescription>\n\t\t\t{/if}\n\t\t</DrawerHeader>\n\t\t{@render children?.()}\n\t\t{#if footer || closeLabel}\n\t\t\t<DrawerFooter>\n\t\t\t\t{@render footer?.()}\n\t\t\t\t{#if closeLabel}\n\t\t\t\t\t<DrawerClose>\n\t\t\t\t\t\t{#snippet child({ props })}\n\t\t\t\t\t\t\t<Button variant=\"outline\" {...props}>{closeLabel}</Button>\n\t\t\t\t\t\t{/snippet}\n\t\t\t\t\t</DrawerClose>\n\t\t\t\t{/if}\n\t\t\t</DrawerFooter>\n\t\t{/if}\n\t</DrawerContent>\n</DrawerRoot>",
+			"type": "registry:component",
+			"target": "drawer.svelte"
+		}
+	]
+}

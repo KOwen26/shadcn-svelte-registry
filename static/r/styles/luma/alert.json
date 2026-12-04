@@ -1,0 +1,21 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "alert",
+	"title": "Alert",
+	"type": "registry:component",
+	"description": "Alert with a variant icon, optional title and action slot.",
+	"devDependencies": [
+		"@lucide/svelte@^1.86.0"
+	],
+	"registryDependencies": [
+		"./alert-primitive.json",
+		"./theme.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n\texport type AlertVariant = \"info\" | \"success\" | \"warning\" | \"error\";\n</script>\n\n<script lang=\"ts\">\n\timport CircleCheckIcon from \"@lucide/svelte/icons/circle-check\";\n\timport CircleXIcon from \"@lucide/svelte/icons/circle-x\";\n\timport InfoIcon from \"@lucide/svelte/icons/info\";\n\timport TriangleAlertIcon from \"@lucide/svelte/icons/triangle-alert\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Alert from \"$UI$/alert/alert.svelte\";\n\timport AlertAction from \"$UI$/alert/alert-action.svelte\";\n\timport AlertDescription from \"$UI$/alert/alert-description.svelte\";\n\timport AlertTitle from \"$UI$/alert/alert-title.svelte\";\n\timport type { Snippet } from \"svelte\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tconst variants = {\n\t\tinfo: { icon: InfoIcon, class: \"text-info\" },\n\t\tsuccess: { icon: CircleCheckIcon, class: \"text-success\" },\n\t\twarning: { icon: TriangleAlertIcon, class: \"text-warning\" },\n\t\terror: { icon: CircleXIcon, class: \"text-error\" }\n\t};\n\n\tlet {\n\t\tclass: className,\n\t\tvariant = \"info\",\n\t\ttitle,\n\t\tchildren,\n\t\taction,\n\t\t...restProps\n\t}: HTMLAttributes<HTMLDivElement> & {\n\t\tvariant?: AlertVariant;\n\t\ttitle?: string;\n\t\tchildren?: Snippet;\n\t\taction?: Snippet;\n\t} = $props();\n\n\tconst config = $derived(variants[variant]);\n</script>\n\n<Alert\n\tvariant={variant === \"error\" ? \"error\" : \"default\"}\n\tclass={cn(className)}\n\t{...restProps}\n>\n\t{@const Icon = config.icon}\n\t<Icon class={cn(\"size-4\", config.class)} />\n\t{#if title}\n\t\t<AlertTitle>{title}</AlertTitle>\n\t{/if}\n\t{#if children}\n\t\t<AlertDescription>{@render children()}</AlertDescription>\n\t{/if}\n\t{#if action}\n\t\t<AlertAction>{@render action()}</AlertAction>\n\t{/if}\n</Alert>",
+			"type": "registry:component",
+			"target": "alert.svelte"
+		}
+	]
+}

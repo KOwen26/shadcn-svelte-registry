@@ -1,0 +1,19 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-content-display",
+	"title": "Content display",
+	"type": "registry:style",
+	"description": "Presentational pieces: avatars, items, empty and loading states, badges, alerts and toasts.",
+	"registryDependencies": [
+		"./avatar.json",
+		"./empty.json",
+		"./skeleton.json",
+		"./badge.json",
+		"./item.json",
+		"./alert.json",
+		"./sonner.json",
+		"./spinner.json",
+		"./progress.json"
+	],
+	"files": []
+}

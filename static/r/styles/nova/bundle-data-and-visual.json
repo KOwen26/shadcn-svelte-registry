@@ -1,0 +1,16 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-data-and-visual",
+	"title": "Data & visual",
+	"type": "registry:style",
+	"description": "Tables, pagination and charts, with the empty and loading states around them.",
+	"registryDependencies": [
+		"./chart.json",
+		"./empty.json",
+		"./pagination.json",
+		"./skeleton.json",
+		"./spinner.json",
+		"./table.json"
+	],
+	"files": []
+}

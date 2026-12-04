@@ -1,0 +1,834 @@
+[
+	{
+		"name": "theme",
+		"title": "Semantic Colors",
+		"type": "registry:style",
+		"description": "Adds success, info, warning and error tokens (light and dark) plus their theme mappings.",
+		"registryDependencies": [],
+		"relativeUrl": "theme.json"
+	},
+	{
+		"name": "is-mobile",
+		"type": "registry:hook",
+		"registryDependencies": [],
+		"relativeUrl": "is-mobile.json"
+	},
+	{
+		"name": "use-highlighted-code",
+		"type": "registry:hook",
+		"devDependencies": [
+			"shiki@^3.23.0"
+		],
+		"registryDependencies": [
+			"local:highlighter"
+		],
+		"relativeUrl": "use-highlighted-code.json"
+	},
+	{
+		"name": "accordion",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "accordion.json"
+	},
+	{
+		"name": "alert-primitive",
+		"title": "Alert Primitive",
+		"type": "registry:ui",
+		"description": "Primitive alert with title, description and action slots.",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "alert-primitive.json"
+	},
+	{
+		"name": "alert-dialog-primitive",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "alert-dialog-primitive.json"
+	},
+	{
+		"name": "aspect-ratio",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "aspect-ratio.json"
+	},
+	{
+		"name": "avatar",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "avatar.json"
+	},
+	{
+		"name": "badge",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "badge.json"
+	},
+	{
+		"name": "breadcrumb",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "breadcrumb.json"
+	},
+	{
+		"name": "button",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "button.json"
+	},
+	{
+		"name": "button-group",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:separator"
+		],
+		"relativeUrl": "button-group.json"
+	},
+	{
+		"name": "calendar",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@internationalized/date@^3.12.4",
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "calendar.json"
+	},
+	{
+		"name": "card-primitive",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "card-primitive.json"
+	},
+	{
+		"name": "carousel",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0",
+			"embla-carousel-svelte@^8.6.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "carousel.json"
+	},
+	{
+		"name": "chart",
+		"type": "registry:ui",
+		"devDependencies": [
+			"layerchart@^2.15.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "chart.json"
+	},
+	{
+		"name": "checkbox",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "checkbox.json"
+	},
+	{
+		"name": "code-block",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:button",
+			"local:theme"
+		],
+		"relativeUrl": "code-block.json"
+	},
+	{
+		"name": "collapsible",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "collapsible.json"
+	},
+	{
+		"name": "command",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:dialog-primitive",
+			"local:input-group"
+		],
+		"relativeUrl": "command.json"
+	},
+	{
+		"name": "context-menu",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "context-menu.json"
+	},
+	{
+		"name": "dialog-primitive",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "dialog-primitive.json"
+	},
+	{
+		"name": "drawer-primitive",
+		"type": "registry:ui",
+		"devDependencies": [
+			"vaul-svelte@1.0.0-next.7"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "drawer-primitive.json"
+	},
+	{
+		"name": "dropdown-menu",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "dropdown-menu.json"
+	},
+	{
+		"name": "empty",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "empty.json"
+	},
+	{
+		"name": "field",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:label",
+			"local:separator",
+			"local:theme"
+		],
+		"relativeUrl": "field.json"
+	},
+	{
+		"name": "hover-card",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "hover-card.json"
+	},
+	{
+		"name": "input",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "input.json"
+	},
+	{
+		"name": "input-group",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:button",
+			"local:input",
+			"local:textarea",
+			"local:theme"
+		],
+		"relativeUrl": "input-group.json"
+	},
+	{
+		"name": "input-otp",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "input-otp.json"
+	},
+	{
+		"name": "item",
+		"type": "registry:ui",
+		"devDependencies": [
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:separator"
+		],
+		"relativeUrl": "item.json"
+	},
+	{
+		"name": "kbd",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "kbd.json"
+	},
+	{
+		"name": "label",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "label.json"
+	},
+	{
+		"name": "menubar",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "menubar.json"
+	},
+	{
+		"name": "native-select",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "native-select.json"
+	},
+	{
+		"name": "navigation-menu",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "navigation-menu.json"
+	},
+	{
+		"name": "pagination",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "pagination.json"
+	},
+	{
+		"name": "popover",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "popover.json"
+	},
+	{
+		"name": "progress",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "progress.json"
+	},
+	{
+		"name": "radio-group",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "radio-group.json"
+	},
+	{
+		"name": "range-calendar",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@internationalized/date@^3.12.4",
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "range-calendar.json"
+	},
+	{
+		"name": "resizable",
+		"type": "registry:ui",
+		"devDependencies": [
+			"paneforge@^1.0.2"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "resizable.json"
+	},
+	{
+		"name": "scroll-area",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "scroll-area.json"
+	},
+	{
+		"name": "select",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:separator",
+			"local:theme"
+		],
+		"relativeUrl": "select.json"
+	},
+	{
+		"name": "separator",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "separator.json"
+	},
+	{
+		"name": "sheet",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "sheet.json"
+	},
+	{
+		"name": "sidebar",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"bits-ui@^2.22.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:button",
+			"local:input",
+			"local:is-mobile",
+			"local:separator",
+			"local:sheet",
+			"local:skeleton",
+			"local:tooltip"
+		],
+		"relativeUrl": "sidebar.json"
+	},
+	{
+		"name": "skeleton",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "skeleton.json"
+	},
+	{
+		"name": "slider",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "slider.json"
+	},
+	{
+		"name": "sonner",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0",
+			"mode-watcher@^1.1.0",
+			"svelte-sonner@^1.2.3"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "sonner.json"
+	},
+	{
+		"name": "spinner",
+		"type": "registry:ui",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "spinner.json"
+	},
+	{
+		"name": "switch",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "switch.json"
+	},
+	{
+		"name": "table",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "table.json"
+	},
+	{
+		"name": "tabs",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "tabs.json"
+	},
+	{
+		"name": "textarea",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "textarea.json"
+	},
+	{
+		"name": "toggle",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:theme"
+		],
+		"relativeUrl": "toggle.json"
+	},
+	{
+		"name": "toggle-group",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0",
+			"tailwind-variants@^3.3.0"
+		],
+		"registryDependencies": [
+			"local:toggle"
+		],
+		"relativeUrl": "toggle-group.json"
+	},
+	{
+		"name": "tooltip",
+		"type": "registry:ui",
+		"devDependencies": [
+			"bits-ui@^2.22.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "tooltip.json"
+	},
+	{
+		"name": "alert",
+		"title": "Alert",
+		"type": "registry:component",
+		"description": "Alert with a variant icon, optional title and action slot.",
+		"devDependencies": [
+			"@lucide/svelte@^1.86.0"
+		],
+		"registryDependencies": [
+			"local:alert-primitive",
+			"local:theme"
+		],
+		"relativeUrl": "alert.json"
+	},
+	{
+		"name": "alert-dialog",
+		"title": "Alert Dialog",
+		"type": "registry:component",
+		"description": "Confirm dialog with pending state; you own `open` so it never self-closes.",
+		"registryDependencies": [
+			"local:alert-dialog-primitive",
+			"local:spinner"
+		],
+		"relativeUrl": "alert-dialog.json"
+	},
+	{
+		"name": "card",
+		"title": "Card",
+		"type": "registry:component",
+		"description": "Card with title, description, action and footer slots.",
+		"registryDependencies": [
+			"local:card-primitive"
+		],
+		"relativeUrl": "card.json"
+	},
+	{
+		"name": "dialog",
+		"title": "Dialog",
+		"type": "registry:component",
+		"description": "Dialog with title, description, trigger, footer and close label.",
+		"registryDependencies": [
+			"local:dialog-primitive",
+			"local:button"
+		],
+		"relativeUrl": "dialog.json"
+	},
+	{
+		"name": "drawer",
+		"title": "Drawer",
+		"type": "registry:component",
+		"description": "Drawer with title, description, trigger, footer and direction.",
+		"registryDependencies": [
+			"local:drawer-primitive",
+			"local:button"
+		],
+		"relativeUrl": "drawer.json"
+	},
+	{
+		"name": "highlighter",
+		"title": "Highlighter",
+		"type": "registry:lib",
+		"description": "Shiki loader used by the use-highlighted-code hook.",
+		"devDependencies": [
+			"shiki@^3.23.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "highlighter.json"
+	},
+	{
+		"name": "bundle-01-core",
+		"title": "Core: forms & admin",
+		"type": "registry:style",
+		"description": "The minimum surface for a working app: forms, layering, feedback and layout.",
+		"registryDependencies": [
+			"local:theme",
+			"local:field",
+			"local:label",
+			"local:input",
+			"local:textarea",
+			"local:select",
+			"local:checkbox",
+			"local:radio-group",
+			"local:switch",
+			"local:button",
+			"local:calendar",
+			"local:range-calendar",
+			"local:sidebar",
+			"local:breadcrumb",
+			"local:tabs",
+			"local:card",
+			"local:separator",
+			"local:item",
+			"local:table",
+			"local:pagination",
+			"local:dialog",
+			"local:alert-dialog",
+			"local:sheet",
+			"local:popover",
+			"local:dropdown-menu",
+			"local:tooltip",
+			"local:alert",
+			"local:sonner",
+			"local:badge",
+			"local:skeleton",
+			"local:spinner",
+			"local:progress",
+			"local:empty",
+			"local:avatar"
+		],
+		"relativeUrl": "bundle-01-core.json"
+	},
+	{
+		"name": "bundle-components",
+		"title": "Composed components",
+		"type": "registry:style",
+		"description": "The composed layer built on the primitives: alert, alert-dialog, card, dialog, drawer.",
+		"registryDependencies": [
+			"local:alert",
+			"local:alert-dialog",
+			"local:card",
+			"local:dialog",
+			"local:drawer"
+		],
+		"relativeUrl": "bundle-components.json"
+	},
+	{
+		"name": "bundle-content-display",
+		"title": "Content display",
+		"type": "registry:style",
+		"description": "Presentational pieces: avatars, items, empty and loading states, badges, alerts and toasts.",
+		"registryDependencies": [
+			"local:avatar",
+			"local:empty",
+			"local:skeleton",
+			"local:badge",
+			"local:item",
+			"local:alert",
+			"local:sonner",
+			"local:spinner",
+			"local:progress"
+		],
+		"relativeUrl": "bundle-content-display.json"
+	},
+	{
+		"name": "bundle-data-and-visual",
+		"title": "Data & visual",
+		"type": "registry:style",
+		"description": "Tables, pagination and charts, with the empty and loading states around them.",
+		"registryDependencies": [
+			"local:chart",
+			"local:empty",
+			"local:pagination",
+			"local:skeleton",
+			"local:spinner",
+			"local:table"
+		],
+		"relativeUrl": "bundle-data-and-visual.json"
+	},
+	{
+		"name": "bundle-forms",
+		"title": "Forms",
+		"type": "registry:style",
+		"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+		"registryDependencies": [
+			"local:button-group",
+			"local:button",
+			"local:calendar",
+			"local:checkbox",
+			"local:field",
+			"local:input-group",
+			"local:input-otp",
+			"local:input",
+			"local:label",
+			"local:radio-group",
+			"local:range-calendar",
+			"local:select",
+			"local:slider",
+			"local:switch",
+			"local:textarea",
+			"local:toggle-group",
+			"local:toggle"
+		],
+		"relativeUrl": "bundle-forms.json"
+	},
+	{
+		"name": "bundle-layout",
+		"title": "Layout",
+		"type": "registry:style",
+		"description": "Structure and space: sidebar, scroll and resize containers, aspect ratio, accordion and collapsible.",
+		"registryDependencies": [
+			"local:sidebar",
+			"local:scroll-area",
+			"local:accordion",
+			"local:collapsible"
+		],
+		"relativeUrl": "bundle-layout.json"
+	},
+	{
+		"name": "bundle-menu",
+		"title": "Menu",
+		"type": "registry:style",
+		"description": "Surfaces of choices: dropdowns, context menus, menubars, nav menus, the command palette and breadcrumbs.",
+		"registryDependencies": [
+			"local:dropdown-menu",
+			"local:navigation-menu",
+			"local:breadcrumb"
+		],
+		"relativeUrl": "bundle-menu.json"
+	},
+	{
+		"name": "bundle-overlays",
+		"title": "Overlays",
+		"type": "registry:style",
+		"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
+		"registryDependencies": [
+			"local:alert-dialog",
+			"local:dialog",
+			"local:drawer",
+			"local:popover",
+			"local:sheet",
+			"local:tooltip"
+		],
+		"relativeUrl": "bundle-overlays.json"
+	}
+]

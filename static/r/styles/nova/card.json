@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "card",
+	"title": "Card",
+	"type": "registry:component",
+	"description": "Card with title, description, action and footer slots.",
+	"registryDependencies": [
+		"./card-primitive.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport CardRoot from \"$UI$/card/card.svelte\";\n\timport CardAction from \"$UI$/card/card-action.svelte\";\n\timport CardContent from \"$UI$/card/card-content.svelte\";\n\timport CardDescription from \"$UI$/card/card-description.svelte\";\n\timport CardFooter from \"$UI$/card/card-footer.svelte\";\n\timport CardHeader from \"$UI$/card/card-header.svelte\";\n\timport CardTitle from \"$UI$/card/card-title.svelte\";\n\timport type { Snippet } from \"svelte\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tclass: className,\n\t\ttitle,\n\t\tdescription,\n\t\taction,\n\t\tchildren,\n\t\tfooter,\n\t\t...restProps\n\t}: HTMLAttributes<HTMLDivElement> & {\n\t\ttitle?: string;\n\t\tdescription?: string;\n\t\taction?: Snippet;\n\t\tchildren?: Snippet;\n\t\tfooter?: Snippet;\n\t} = $props();\n</script>\n\n<CardRoot class={cn(className)} {...restProps}>\n\t{#if title || description || action}\n\t\t<CardHeader>\n\t\t\t{#if title}\n\t\t\t\t<CardTitle>{title}</CardTitle>\n\t\t\t{/if}\n\t\t\t{#if description}\n\t\t\t\t<CardDescription>{description}</CardDescription>\n\t\t\t{/if}\n\t\t\t{#if action}\n\t\t\t\t<CardAction>{@render action()}</CardAction>\n\t\t\t{/if}\n\t\t</CardHeader>\n\t{/if}\n\t{#if children}\n\t\t<CardContent>{@render children()}</CardContent>\n\t{/if}\n\t{#if footer}\n\t\t<CardFooter>{@render footer()}</CardFooter>\n\t{/if}\n</CardRoot>",
+			"type": "registry:component",
+			"target": "card.svelte"
+		}
+	]
+}

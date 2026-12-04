@@ -1,0 +1,16 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "bundle-overlays",
+	"title": "Overlays",
+	"type": "registry:style",
+	"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
+	"registryDependencies": [
+		"./alert-dialog.json",
+		"./dialog.json",
+		"./drawer.json",
+		"./popover.json",
+		"./sheet.json",
+		"./tooltip.json"
+	],
+	"files": []
+}

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "dialog",
+	"title": "Dialog",
+	"type": "registry:component",
+	"description": "Dialog with title, description, trigger, footer and close label.",
+	"devDependencies": [
+		"bits-ui@^2.22.0",
+		"@internationalized/date@^3.12.4"
+	],
+	"registryDependencies": [
+		"./dialog-primitive.json",
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport Button from \"$UI$/button.svelte\";\n\timport DialogRoot from \"$UI$/dialog/dialog.svelte\";\n\timport DialogClose from \"$UI$/dialog/dialog-close.svelte\";\n\timport DialogContent from \"$UI$/dialog/dialog-content.svelte\";\n\timport DialogDescription from \"$UI$/dialog/dialog-description.svelte\";\n\timport DialogFooter from \"$UI$/dialog/dialog-footer.svelte\";\n\timport DialogHeader from \"$UI$/dialog/dialog-header.svelte\";\n\timport DialogTitle from \"$UI$/dialog/dialog-title.svelte\";\n\timport DialogTrigger from \"$UI$/dialog/dialog-trigger.svelte\";\n\timport type { Snippet } from \"svelte\";\n\timport type { Dialog as DialogPrimitive } from \"bits-ui\";\n\n\tlet {\n\t\topen = $bindable(false),\n\t\ttitle,\n\t\tdescription,\n\t\ttrigger,\n\t\tchildren,\n\t\tfooter,\n\t\tcloseLabel,\n\t\tshowCloseButton = true,\n\t\tclass: className,\n\t\t...restProps\n\t}: Omit<DialogPrimitive.ContentProps, \"children\" | \"class\"> & {\n\t\topen?: boolean;\n\t\ttitle?: string;\n\t\tdescription?: string;\n\t\ttrigger?: Snippet<[Record<string, unknown>]>;\n\t\tchildren?: Snippet;\n\t\tfooter?: Snippet;\n\t\tcloseLabel?: string;\n\t\tshowCloseButton?: boolean;\n\t\tclass?: string;\n\t} = $props();\n</script>\n\n<DialogRoot bind:open>\n\t{#if trigger}\n\t\t<DialogTrigger>\n\t\t\t{#snippet child({ props })}\n\t\t\t\t{@render trigger(props)}\n\t\t\t{/snippet}\n\t\t</DialogTrigger>\n\t{/if}\n\t<DialogContent class={cn(className)} {showCloseButton} {...restProps}>\n\t\t{#if title || description}\n\t\t\t<DialogHeader>\n\t\t\t\t{#if title}\n\t\t\t\t\t<DialogTitle>{title}</DialogTitle>\n\t\t\t\t{/if}\n\t\t\t\t{#if description}\n\t\t\t\t\t<DialogDescription>{description}</DialogDescription>\n\t\t\t\t{/if}\n\t\t\t</DialogHeader>\n\t\t{/if}\n\t\t{@render children?.()}\n\t\t{#if footer || closeLabel}\n\t\t\t<DialogFooter>\n\t\t\t\t{#if closeLabel}\n\t\t\t\t\t<DialogClose>\n\t\t\t\t\t\t{#snippet child({ props })}\n\t\t\t\t\t\t\t<Button variant=\"outline\" {...props}>{closeLabel}</Button>\n\t\t\t\t\t\t{/snippet}\n\t\t\t\t\t</DialogClose>\n\t\t\t\t{/if}\n\t\t\t\t{@render footer?.()}\n\t\t\t</DialogFooter>\n\t\t{/if}\n\t</DialogContent>\n</DialogRoot>",
+			"type": "registry:component",
+			"target": "dialog.svelte"
+		}
+	]
+}

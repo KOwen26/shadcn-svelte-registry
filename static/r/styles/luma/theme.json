@@ -1,0 +1,40 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "theme",
+	"title": "Semantic Colors",
+	"type": "registry:style",
+	"description": "Adds success, info, warning and error tokens (light and dark) plus their theme mappings.",
+	"cssVars": {
+		"theme": {
+			"--color-success": "var(--success)",
+			"--color-success-foreground": "var(--success-foreground)",
+			"--color-info": "var(--info)",
+			"--color-info-foreground": "var(--info-foreground)",
+			"--color-warning": "var(--warning)",
+			"--color-warning-foreground": "var(--warning-foreground)",
+			"--color-error": "var(--error)",
+			"--color-error-foreground": "var(--error-foreground)"
+		},
+		"light": {
+			"--success": "oklch(0.55 0.13 155)",
+			"--success-foreground": "oklch(0.977 0.013 155)",
+			"--info": "oklch(0.55 0.134 242.749)",
+			"--info-foreground": "oklch(0.977 0.013 236.62)",
+			"--warning": "oklch(0.72 0.15 75)",
+			"--warning-foreground": "oklch(0.21 0.02 75)",
+			"--error": "oklch(0.577 0.245 27.325)",
+			"--error-foreground": "oklch(0.985 0 0)"
+		},
+		"dark": {
+			"--success": "oklch(0.68 0.13 155)",
+			"--success-foreground": "oklch(0.21 0.02 155)",
+			"--info": "oklch(0.68 0.12 242.749)",
+			"--info-foreground": "oklch(0.21 0.02 242.749)",
+			"--warning": "oklch(0.78 0.14 75)",
+			"--warning-foreground": "oklch(0.21 0.02 75)",
+			"--error": "oklch(0.704 0.191 22.216)",
+			"--error-foreground": "oklch(0.21 0.02 25)"
+		}
+	},
+	"files": []
+}

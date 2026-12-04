@@ -14,7 +14,7 @@ A personal [shadcn-svelte](https://shadcn-svelte.com) registry: the stock primit
 
 ## Quick start (consumer)
 
-Point `components.json` at this registry. The `style` slot is `luma` — not a design choice, just the directory the CLI reads:
+Point `components.json` at this registry. The `style` slot is `luma` — not a design choice, just the directory the CLI reads. `nova` works too: it's the same build written to a second path, because the CLI normalises a missing or unknown `style` to `nova`.
 
 ```json
 {
@@ -253,7 +253,7 @@ Either way: `pnpm build:registry`, then install it into a scratch project before
 
 - **`$lib` is re-added by hand.** SvelteKit 3 removed it in favour of `#lib`; `vite.config.ts` restores the alias and `tsconfig.json` mirrors it in `paths`. Removing either breaks the CLI's alias validation or the app.
 - **The build never prunes.** Renaming an item leaves the old JSON behind in the output directory — delete it or rebuild into a clean dir.
-- **One style only.** The output lives under `styles/luma`; a consumer configured for another style gets a 404, and an unknown `style` value is silently reset to `nova` by the CLI.
+- **One style only.** The output is built twice — `styles/luma` and `styles/nova` — because a missing or unknown `style` value is normalised to `nova` by the CLI before it builds the URL. Both paths serve identical luma-based content; any other style value (`vega`, `maia`, …) 404s.
 - **No name-based installs**, per the `local:` note above.
 - `registry.json` still carries placeholder `name`/`homepage` values.
 
