@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from "$app/paths";
 	import { allPrimitives, demoSlugs, primitiveLabel } from "$lib/preview/index.js";
 
 	const available = new Set(demoSlugs);
@@ -18,7 +19,7 @@
 	<header class="mb-8">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<h1 class="text-2xl font-semibold tracking-tight">Primitive preview</h1>
-			<a href="/preview/component" class="text-muted-foreground hover:text-foreground text-sm">
+			<a href={resolve("/preview/component")} class="text-muted-foreground hover:text-foreground text-sm">
 				Composed components →
 			</a>
 		</div>
@@ -32,7 +33,7 @@
 			<li>
 				{#if primitive.hasDemo}
 					<a
-						href="/preview/{primitive.slug}"
+						href={resolve("/preview/[name]", { name: primitive.slug })}
 						class="hover:bg-muted focus-visible:ring-ring flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
 					>
 						<span>{primitive.label}</span>

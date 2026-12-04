@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from "$app/paths";
 	import { allComponents, componentSlugs, primitiveLabel } from "$lib/preview/index.js";
 
 	const available = new Set(componentSlugs);
@@ -16,7 +17,7 @@
 
 <main class="mx-auto max-w-5xl px-6 py-10">
 	<nav class="mb-8">
-		<a href="/preview" class="text-muted-foreground hover:text-foreground text-sm">
+		<a href={resolve("/preview")} class="text-muted-foreground hover:text-foreground text-sm">
 			← Primitives
 		</a>
 	</nav>
@@ -33,7 +34,7 @@
 			<li>
 				{#if component.hasDemo}
 					<a
-						href="/preview/component/{component.slug}"
+						href={resolve("/preview/component/[name]", { name: component.slug })}
 						class="hover:bg-muted focus-visible:ring-ring flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
 					>
 						<span>{component.label}</span>

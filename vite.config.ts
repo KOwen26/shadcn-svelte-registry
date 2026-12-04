@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import adapter from "@sveltejs/adapter-auto";
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite";
 
@@ -23,10 +23,12 @@ export default defineConfig({
                 runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
             },
 
-            // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-            // If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-            // See https://svelte.dev/docs/kit/adapters for more information about adapters.
-            adapter: adapter(),
+            // Static output for GitHub Pages. `fallback` keeps unknown /preview/<name>
+            // URLs working client-side; every other preview route is prerendered from
+            // the `entries` exports in src/routes/preview/**/+page.ts.
+            // No `paths.base`: SvelteKit 3 emits relative asset and link URLs, so the
+            // build works from a project Pages path (/<repo>/) or a domain root alike.
+            adapter: adapter({ fallback: "404.html" }),
         }),
     ],
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from "$app/paths";
 	import { componentDemos, primitiveLabel } from "$lib/preview/index.js";
 
 	let { data } = $props();
@@ -13,7 +14,7 @@
 
 <main class="mx-auto max-w-3xl px-6 py-10">
 	<nav class="mb-8 flex flex-wrap items-center justify-between gap-2">
-		<a href="/preview/component" class="text-muted-foreground hover:text-foreground text-sm">
+		<a href={resolve("/preview/component")} class="text-muted-foreground hover:text-foreground text-sm">
 			← All components
 		</a>
 		<code class="text-muted-foreground font-mono text-xs">

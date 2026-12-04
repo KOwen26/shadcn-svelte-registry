@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from "$app/paths";
 	import { demos, primitiveLabel } from "$lib/preview/index.js";
 
 	let { data } = $props();
@@ -13,7 +14,7 @@
 
 <main class="mx-auto max-w-3xl px-6 py-10">
 	<nav class="mb-8 flex flex-wrap items-center justify-between gap-2">
-		<a href="/preview" class="text-muted-foreground hover:text-foreground text-sm">
+		<a href={resolve("/preview")} class="text-muted-foreground hover:text-foreground text-sm">
 			← All primitives
 		</a>
 		<code class="text-muted-foreground font-mono text-xs">

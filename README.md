@@ -18,16 +18,18 @@ Point `components.json` at this registry. The `style` slot is `luma` — not a d
 
 ```json
 {
-	"registry": "https://your-host/r",
+	"registry": "https://raw.githubusercontent.com/<you>/<repo>/main/static/r",
 	"style": "luma"
 }
 ```
 
+The path stops at `/r` — the CLI appends `/styles/<style>`. Anything that serves `static/` works: raw GitHub, jsDelivr, GitHub Pages (published from `static/`), or Netlify/Vercel with `static` as the publish directory.
+
 Install a bundle or a single item:
 
 ```bash
-npx shadcn-svelte add https://your-host/r/styles/luma/bundle-01-core.json
-npx shadcn-svelte add https://your-host/r/styles/luma/alert.json
+npx shadcn-svelte add https://raw.githubusercontent.com/<you>/<repo>/main/static/r/styles/luma/bundle-01-core.json
+npx shadcn-svelte add https://raw.githubusercontent.com/<you>/<repo>/main/static/r/styles/luma/alert.json
 ```
 
 Two rules that are not obvious:
@@ -41,11 +43,11 @@ A bundle is a meta-item — `type: "registry:style"`, `files: []`, and a `regist
 
 | bundle | direct | installs | files | npm deps pulled |
 |---|---|---|---|---|
-| `bundle-01-core` | 34 | 39 items | 246 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner`, `mode-watcher` |
+| `bundle-01-core` | 34 | 39 items | 246 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner` |
 | `bundle-forms` | 17 | 19 items | 93 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date` |
 | `bundle-overlays` | 6 | 12 items | 67 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
 | `bundle-data-and-visual` | 6 | 8 items | 34 | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui` |
-| `bundle-content-display` | 9 | 12 items | 37 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner`, `mode-watcher` |
+| `bundle-content-display` | 9 | 12 items | 37 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner` |
 | `bundle-menu` | 3 | 4 items | 35 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
 | `bundle-layout` | 4 | 12 items | 60 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
 | `bundle-components` | 5 | 13 items | 56 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
@@ -69,7 +71,7 @@ It is deliberately the big one — 39 items, 246 files — and it subsumes most 
 
 Left out: `chart` (only in `bundle-data-and-visual`), `drawer` (only in `bundle-overlays`), `command`/`context-menu`/`menubar` (niche), `resizable`/`aspect-ratio`/`native-select`/`code-block`/`kbd` (noted), `carousel`/`hover-card`/`slider`/`toggle`/`toggle-group`/`input-otp` (not dashboard surface), and `accordion`/`collapsible`/`scroll-area` (structure, in `bundle-layout`).
 
-Dependency weight, by number of items declaring it: `bits-ui` 15, `@lucide/svelte` 12, `tailwind-variants` 6, `@internationalized/date` 3, `svelte-sonner` + `mode-watcher` 1 each. No new runtime dependency enters the bundle over the old core set: the calendars need `@internationalized/date`, which `dialog` was already pulling, and `sidebar` needs only the `is-mobile` hook.
+Dependency weight, by number of items declaring it: `bits-ui` 15, `@lucide/svelte` 12, `tailwind-variants` 6, `@internationalized/date` 3, `svelte-sonner` 1. No new runtime dependency enters the bundle over the old core set: the calendars need `@internationalized/date`, which `dialog` was already pulling, and `sidebar` needs only the `is-mobile` hook.
 
 ### `bundle-forms` — 19 items / 93 files
 
@@ -109,7 +111,7 @@ Also installs `button` and `theme`. **`chart` is the cost here**: it alone bring
 avatar  empty  skeleton  badge  item  alert  sonner  spinner  progress
 ```
 
-Also installs `alert-primitive` and `theme`. The presentational layer: who/what something is (`avatar`, `item`, `badge`), whether there is anything to show (`empty`, `skeleton`, `spinner`, `progress`), and how it's announced (`alert`, `sonner`). `sonner` is why this bundle pulls `svelte-sonner` + `mode-watcher`.
+Also installs `alert-primitive` and `theme`. The presentational layer: who/what something is (`avatar`, `item`, `badge`), whether there is anything to show (`empty`, `skeleton`, `spinner`, `progress`), and how it's announced (`alert`, `sonner`). `sonner` is the only item here that brings a runtime dependency, `svelte-sonner`.
 
 ### `bundle-menu` — 4 items / 35 files
 
@@ -189,7 +191,7 @@ Names are shown without the suffix: the five primitives that back a composed com
 | `sidebar` | Layout & structure | core*, layout* | `button`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip` | 26 | @lucide/svelte, bits-ui, tailwind-variants | — |
 | `skeleton` | Feedback & status | core*, data-and-visual*, content-display*, layout | — | 1 | — | — |
 | `slider` | Inputs & forms | forms* | — | 1 | bits-ui | — |
-| `sonner` | Feedback & status | core*, content-display* | `theme` | 1 | @lucide/svelte, mode-watcher, svelte-sonner | — |
+| `sonner` | Feedback & status | core*, content-display* | `theme` | 1 | @lucide/svelte, svelte-sonner | — |
 | `spinner` | Feedback & status | core*, data-and-visual*, content-display*, overlays, components | — | 1 | @lucide/svelte | — |
 | `switch` | Inputs & forms | core*, forms* | `theme` | 1 | bits-ui | — |
 | `table` | Display & content | core*, data-and-visual* | — | 9 | — | — |
@@ -211,7 +213,7 @@ src/lib/registry/hooks/                     → $HOOKS$
 src/lib/registry/lib/                       → $LIB$
 src/lib/preview/               local-only preview harness, never shipped
 src/routes/preview/            /preview (primitives), /preview/component (composed)
-static/r/styles/luma/          build output (gitignored)
+static/r/styles/luma/          build output (committed) — nova/ is the same build, second path
 ```
 
 ## Conventions
@@ -228,12 +230,31 @@ static/r/styles/luma/          build output (gitignored)
 ```bash
 pnpm dev                  # preview routes need this
 pnpm check                # svelte-check
-pnpm build:registry       # regenerates static/r/styles/luma
+pnpm build:registry       # regenerates styles/luma and styles/nova
+pnpm build:site           # static site (adapter-static) into build/
 ```
 
 - `/preview` — every primitive, with demos for those that have one. `/preview/<name>` for a single one.
 - `/preview/component` — the composed layer.
 - `src/lib/preview/index.ts` holds the demo map; add a file under `demos/` or `components/`, register it there.
+
+## Publishing
+
+The registry JSON is served straight from `static/` — raw GitHub works with no deploy. The preview pages need a build, and that's `build:site`:
+
+- `@sveltejs/adapter-static` with `fallback: "404.html"` (replaces `adapter-auto`, which cannot target Pages)
+- `export const prerender = true` in `src/routes/+layout.ts`
+- `entries` exported by each `preview/**/[name]/+page.ts`, so all 60 detail pages are prerendered
+- no `paths.base`: SvelteKit 3 emits relative asset/link URLs, so the output works from a project path (`/<repo>/`) or a domain root
+
+`.github/workflows/pages.yml` rebuilds the registry, builds the site and deploys `build/` on every push to `main`. Enable it once under Settings → Pages → Source: **GitHub Actions**. Pages will then serve:
+
+```
+https://<you>.github.io/<repo>/preview
+https://<you>.github.io/<repo>/r/styles/luma/index.json
+```
+
+The registry URL is unaffected by the preview site — `raw.githubusercontent.com` keeps working, and the Pages copy is an alternative base (`https://<you>.github.io/<repo>/r`).
 
 ## Adding things
 
