@@ -57,7 +57,9 @@
 		{
 			"name": "use-highlighted-code",
 			"type": "registry:hook",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:highlighter"
+			],
 			"devDependencies": [
 				"shiki@^3.23.0"
 			],
@@ -2093,25 +2095,6 @@
 			]
 		},
 		{
-			"name": "stepper",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/stepper/stepper-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/stepper/stepper.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/stepper/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
 			"name": "switch",
 			"type": "registry:ui",
 			"registryDependencies": [
@@ -2373,52 +2356,61 @@
 			]
 		},
 		{
-			"name": "bundle-forms",
+			"name": "highlighter",
+			"type": "registry:lib",
+			"title": "Highlighter",
+			"description": "Shiki loader used by the use-highlighted-code hook.",
+			"registryDependencies": [],
+			"devDependencies": [
+				"shiki@^3.23.0"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/lib/highlighter.ts",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "bundle-01-core",
 			"type": "registry:style",
-			"title": "Forms",
-			"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+			"title": "Core: forms & admin",
+			"description": "The minimum surface for a working app: forms, layering, feedback and layout.",
 			"registryDependencies": [
+				"local:theme",
 				"local:field",
+				"local:label",
 				"local:input",
 				"local:textarea",
 				"local:select",
 				"local:checkbox",
 				"local:radio-group",
 				"local:switch",
-				"local:label",
 				"local:button",
-				"local:input-otp"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-overlays",
-			"type": "registry:style",
-			"title": "Overlays",
-			"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
-			"registryDependencies": [
+				"local:calendar",
+				"local:range-calendar",
+				"local:sidebar",
+				"local:breadcrumb",
+				"local:tabs",
+				"local:card",
+				"local:separator",
+				"local:item",
+				"local:table",
+				"local:pagination",
 				"local:dialog",
-				"local:drawer",
 				"local:alert-dialog",
 				"local:sheet",
 				"local:popover",
+				"local:dropdown-menu",
 				"local:tooltip",
-				"local:command"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-data",
-			"type": "registry:style",
-			"title": "Data display",
-			"description": "Tables, pagination, charts and the empty/loading states around them.",
-			"registryDependencies": [
-				"local:table",
-				"local:pagination",
-				"local:chart",
-				"local:empty",
+				"local:alert",
+				"local:sonner",
+				"local:badge",
 				"local:skeleton",
-				"local:spinner"
+				"local:spinner",
+				"local:progress",
+				"local:empty",
+				"local:avatar"
 			],
 			"files": []
 		},
@@ -2437,32 +2429,101 @@
 			"files": []
 		},
 		{
-			"name": "bundle-core",
+			"name": "bundle-content-display",
 			"type": "registry:style",
-			"title": "Core",
-			"description": "The minimum surface for a working app: forms, layering, feedback and layout.",
+			"title": "Content display",
+			"description": "Presentational pieces: avatars, items, empty and loading states, badges, alerts and toasts.",
 			"registryDependencies": [
-				"local:theme",
-				"local:button",
+				"local:avatar",
+				"local:empty",
+				"local:skeleton",
 				"local:badge",
-				"local:label",
-				"local:input",
-				"local:textarea",
-				"local:field",
-				"local:select",
-				"local:checkbox",
-				"local:radio-group",
-				"local:switch",
-				"local:card",
-				"local:tabs",
-				"local:separator",
-				"local:dialog",
-				"local:alert-dialog",
-				"local:dropdown-menu",
+				"local:item",
 				"local:alert",
 				"local:sonner",
 				"local:spinner",
-				"local:skeleton"
+				"local:progress"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-data-and-visual",
+			"type": "registry:style",
+			"title": "Data & visual",
+			"description": "Tables, pagination and charts, with the empty and loading states around them.",
+			"registryDependencies": [
+				"local:chart",
+				"local:empty",
+				"local:pagination",
+				"local:skeleton",
+				"local:spinner",
+				"local:table"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-forms",
+			"type": "registry:style",
+			"title": "Forms",
+			"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+			"registryDependencies": [
+				"local:button-group",
+				"local:button",
+				"local:calendar",
+				"local:checkbox",
+				"local:field",
+				"local:input-group",
+				"local:input-otp",
+				"local:input",
+				"local:label",
+				"local:radio-group",
+				"local:range-calendar",
+				"local:select",
+				"local:slider",
+				"local:switch",
+				"local:textarea",
+				"local:toggle-group",
+				"local:toggle"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-layout",
+			"type": "registry:style",
+			"title": "Layout",
+			"description": "Structure and space: sidebar, scroll and resize containers, aspect ratio, accordion and collapsible.",
+			"registryDependencies": [
+				"local:sidebar",
+				"local:scroll-area",
+				"local:accordion",
+				"local:collapsible"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-menu",
+			"type": "registry:style",
+			"title": "Menu",
+			"description": "Surfaces of choices: dropdowns, context menus, menubars, nav menus, the command palette and breadcrumbs.",
+			"registryDependencies": [
+				"local:dropdown-menu",
+				"local:navigation-menu",
+				"local:breadcrumb"
+			],
+			"files": []
+		},
+		{
+			"name": "bundle-overlays",
+			"type": "registry:style",
+			"title": "Overlays",
+			"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
+			"registryDependencies": [
+				"local:alert-dialog",
+				"local:dialog",
+				"local:drawer",
+				"local:popover",
+				"local:sheet",
+				"local:tooltip"
 			],
 			"files": []
 		}

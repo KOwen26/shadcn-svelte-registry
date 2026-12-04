@@ -104,7 +104,6 @@ export const allPrimitives = [
 	"slider",
 	"sonner",
 	"spinner",
-	"stepper",
 	"switch",
 	"table",
 	"tabs",

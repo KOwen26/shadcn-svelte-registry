@@ -1,79 +1,262 @@
-# Svelte library
+# shadcn-svelte registry
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+A personal [shadcn-svelte](https://shadcn-svelte.com) registry: the stock primitives plus a composed layer, semantic colour tokens, and installable bundles. Consumers install by URL; nothing is published to npm.
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+## What's in here
 
-## Creating a project
+| kind | count | notes |
+|---|---|---|
+| `registry:ui` | 55 | the stock shadcn-svelte primitives, five of them renamed to `<name>-primitive` |
+| `registry:component` | 5 | composed: `alert`, `alert-dialog`, `card`, `dialog`, `drawer` |
+| `registry:hook` | 2 | `is-mobile`, `use-highlighted-code` |
+| `registry:lib` | 1 | `highlighter` — the shiki loader `use-highlighted-code` imports |
+| `registry:style` | 6 | the `theme` token item + 5 bundles |
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Quick start (consumer)
 
-```sh
-# create a new project in the current directory
-npx sv create
+Point `components.json` at this registry. The `style` slot is `luma` — not a design choice, just the directory the CLI reads:
 
-# create a new project in my-app
-npx sv create my-app
+```json
+{
+	"registry": "https://your-host/r",
+	"style": "luma"
+}
 ```
 
-To recreate this project with the same configuration:
+Install a bundle or a single item:
 
-```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template library --types ts --add @shadcn-svelte/registry="demo:no" tailwindcss="plugins:forms,typography" --install pnpm shadcn-svelte-registry
+```bash
+npx shadcn-svelte add https://your-host/r/styles/luma/bundle-01-core.json
+npx shadcn-svelte add https://your-host/r/styles/luma/alert.json
 ```
 
-## Adding features
+Two rules that are not obvious:
 
-Add features to your project with `sv add`:
+- **Always install by URL.** Internally-referenced items use `local:` deps, which the build rewrites to `./item.json`. Those resolve only relative to the parent item's URL, so name-based installs (`add alert`) fail with a registry fetch error.
+- **Pass `--overwrite`** (or answer the prompt) when an item carries CSS variables — otherwise the run stalls at "Updates to your stylesheet are required".
 
-```sh
-npx sv add
+## Bundles
+
+A bundle is a meta-item — `type: "registry:style"`, `files: []`, and a `registryDependencies` list. The CLI resolves it recursively and dedupes by name, so overlapping bundles are safe to install in any order. "Installs" below is the full closure, the bundle itself excluded.
+
+| bundle | direct | installs | files | npm deps pulled |
+|---|---|---|---|---|
+| `bundle-01-core` | 34 | 39 items | 246 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner`, `mode-watcher` |
+| `bundle-forms` | 17 | 19 items | 93 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date` |
+| `bundle-overlays` | 6 | 12 items | 67 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
+| `bundle-data-and-visual` | 6 | 8 items | 34 | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui` |
+| `bundle-content-display` | 9 | 12 items | 37 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner`, `mode-watcher` |
+| `bundle-menu` | 3 | 4 items | 35 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
+| `bundle-layout` | 4 | 12 items | 60 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
+| `bundle-components` | 5 | 13 items | 56 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
+
+### `bundle-01-core` — 39 items / 246 files
+
+```
+theme  field  label  input  textarea  select  checkbox  radio-group  switch  button
+calendar  range-calendar
+sidebar  breadcrumb  tabs  card  separator  item
+table  pagination
+dialog  alert-dialog  sheet  popover  dropdown-menu  tooltip
+alert  sonner  badge  skeleton  spinner  progress  empty  avatar
 ```
 
-For example, to add Tailwind CSS:
+Also installs `alert-primitive`, `alert-dialog-primitive`, `card-primitive`, `dialog-primitive` and the `is-mobile` hook — the raw halves behind the composed members, plus what `sidebar` needs.
 
-```sh
-npx sv add tailwindcss
+The set is chosen for what shadcn is actually good at: **forms and admin/dashboard panels**. Form controls and date filters on one side; the shell (`sidebar`, `breadcrumb`, `tabs`), data views (`table`, `pagination`), surfaces (`dialog`, `sheet`, `popover`, `dropdown-menu`) and status (`alert`, `sonner`, `progress`, `empty`, `badge`) on the other.
+
+It is deliberately the big one — 39 items, 246 files — and it subsumes most of `bundle-forms`, `bundle-content-display` and `bundle-layout`. Install it alone, or take the smaller bundles instead; dedupe makes mixing harmless.
+
+Left out: `chart` (only in `bundle-data-and-visual`), `drawer` (only in `bundle-overlays`), `command`/`context-menu`/`menubar` (niche), `resizable`/`aspect-ratio`/`native-select`/`code-block`/`kbd` (noted), `carousel`/`hover-card`/`slider`/`toggle`/`toggle-group`/`input-otp` (not dashboard surface), and `accordion`/`collapsible`/`scroll-area` (structure, in `bundle-layout`).
+
+Dependency weight, by number of items declaring it: `bits-ui` 15, `@lucide/svelte` 12, `tailwind-variants` 6, `@internationalized/date` 3, `svelte-sonner` + `mode-watcher` 1 each. No new runtime dependency enters the bundle over the old core set: the calendars need `@internationalized/date`, which `dialog` was already pulling, and `sidebar` needs only the `is-mobile` hook.
+
+### `bundle-forms` — 19 items / 93 files
+
+```
+field  label  input  textarea  select  input-otp  input-group
+checkbox  radio-group  switch  slider  calendar  range-calendar
+button  button-group  toggle  toggle-group
 ```
 
-## Developing
+Date pickers are here on purpose: `calendar` and `range-calendar` are form controls, not a separate domain. They bring `@internationalized/date` with them, so this is no longer the smallest bundle in dependency terms — it's the tightest in purpose.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Brings `separator` and `theme` along through `field`, `select` and `button-group`; `toggle-group` pulls `toggle` (both direct here) and `input-group` pulls `input`/`textarea`/`button`.
 
-```sh
-npm run dev
+`native-select` is deliberately absent — the styled `select` covers the same ground and is the one that gets themed.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+### `bundle-overlays` — 12 items / 67 files
+
+```
+dialog  drawer  alert-dialog  sheet  popover  tooltip
 ```
 
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
+Also installs `dialog-primitive`, `drawer-primitive`, `alert-dialog-primitive`, `button`, `spinner` and `theme`. The only bundle pulling `vaul-svelte` (a `@next` release), for the drawer.
 
-## Building
+`command` was removed from this bundle: the command palette is niche enough to install on its own, and taking it out drops the input stack (`input`, `input-group`, `textarea`) that came with it.
 
-To build your library:
+### `bundle-data-and-visual` — 8 items / 34 files
 
-```sh
-npm pack
+```
+table  pagination  chart  empty  skeleton  spinner
 ```
 
-To create a production version of your showcase app:
+Also installs `button` and `theme`. **`chart` is the cost here**: it alone brings `layerchart`, and nothing else in the bundle needs it. If you don't chart, install `table`, `pagination` and `empty` individually instead — or take `bundle-content-display`, which covers the empty/loading side without the chart.
 
-```sh
-npm run build
+### `bundle-content-display` — 12 items / 37 files
+
+```
+avatar  empty  skeleton  badge  item  alert  sonner  spinner  progress
 ```
 
-You can preview the production build with `npm run preview`.
+Also installs `alert-primitive` and `theme`. The presentational layer: who/what something is (`avatar`, `item`, `badge`), whether there is anything to show (`empty`, `skeleton`, `spinner`, `progress`), and how it's announced (`alert`, `sonner`). `sonner` is why this bundle pulls `svelte-sonner` + `mode-watcher`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+### `bundle-menu` — 4 items / 35 files
 
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
-
-```sh
-npm publish
 ```
+dropdown-menu  navigation-menu  breadcrumb
+```
+
+Also installs `theme`. Surfaces that present choices, minus the niche ones: `context-menu` (right-click), `menubar` (desktop pattern) and `command` (palette) are tagged in the table and install individually.
+
+### `bundle-layout` — 12 items / 60 files
+
+```
+sidebar  scroll-area  accordion  collapsible
+```
+
+Also installs `is-mobile`, `sheet`, `tooltip`, `skeleton`, `separator`, `button`, `input` and `theme` — `sidebar` alone accounts for most of that. `resizable` and `aspect-ratio` are tagged niche in the table and left out; dropping `resizable` also drops `paneforge`.
+
+### `bundle-components` — 13 items / 56 files
+
+```
+alert  alert-dialog  card  dialog  drawer
+```
+
+The composed layer only. Expands to `alert-primitive`, `alert-dialog-primitive`, `card-primitive`, `dialog-primitive`, `drawer-primitive`, `button`, `spinner` and `theme` — so it's the "give me your wrappers, not your primitives" bundle, even though the primitives necessarily come with them.
+
+## Primitives
+
+All 55 `registry:ui` items, alphabetical — every one is a stock shadcn-svelte primitive, five of them renamed. `bundles` is computed from the manifest: a `*` marks a direct member of that bundle, an unstarred name means the primitive arrives transitively through another member, and `—` means no bundle installs it (10 of the 55). `installs with` lists the sibling items that arrive alongside it, by their real item ids. `files` is the item's file count; npm deps are what it pulls beyond `svelte`; `note` carries caveats where the primitive is questionable value.
+
+Names are shown without the suffix: the five primitives that back a composed component — `alert`, `alert-dialog`, `card`, `dialog`, `drawer` — are published as `<name>-primitive` and arrive as that component's dependency. Importable directly, but the composed version is the intended API.
+
+| primitive | group | bundles | installs with | files | npm deps | note |
+|---|---|---|---|---|---|---|
+| `accordion` | Layout & structure | layout* | — | 5 | @lucide/svelte, bits-ui | — |
+| `alert` | Feedback & status | core, content-display, components | `theme` | 5 | tailwind-variants | — |
+| `alert-dialog` | Overlays | core, overlays, components | `button` | 13 | bits-ui | — |
+| `aspect-ratio` | Layout & structure | — | — | 1 | bits-ui | solvable by CSS; niche |
+| `avatar` | Display & content | core*, content-display* | — | 7 | bits-ui | — |
+| `badge` | Feedback & status | core*, content-display* | `theme` | 1 | tailwind-variants | — |
+| `breadcrumb` | Navigation | core*, menu* | — | 8 | @lucide/svelte | — |
+| `button` | Inputs & forms | core*, forms*, overlays, data-and-visual, layout, components | `theme` | 1 | tailwind-variants | — |
+| `button-group` | Inputs & forms | forms* | `separator` | 4 | tailwind-variants | — |
+| `calendar` | Inputs & forms | core*, forms* | `button` | 19 | @internationalized/date, @lucide/svelte, bits-ui | — |
+| `card` | Layout & structure | core, components | — | 8 | — | — |
+| `carousel` | Media | — | `button` | 7 | @lucide/svelte, bits-ui, embla-carousel-svelte | — |
+| `chart` | Display & content | data-and-visual* | — | 5 | layerchart | — |
+| `checkbox` | Inputs & forms | core*, forms* | `theme` | 1 | @lucide/svelte, bits-ui | — |
+| `code-block` | Display & content | — | `button`, `theme` | 9 | @lucide/svelte, tailwind-variants | rarely used, niche — not bundled |
+| `collapsible` | Layout & structure | layout* | — | 4 | bits-ui | — |
+| `command` | Overlays | — | `dialog-primitive`, `input-group` | 12 | @lucide/svelte, bits-ui | niche — command palette |
+| `context-menu` | Overlays | — | `theme` | 17 | @lucide/svelte, bits-ui | niche — right-click only |
+| `dialog` | Overlays | core, overlays, components | `button` | 11 | @lucide/svelte, bits-ui | — |
+| `drawer` | Overlays | overlays, components | — | 12 | vaul-svelte | — |
+| `dropdown-menu` | Overlays | core*, menu* | `theme` | 18 | @lucide/svelte, bits-ui | — |
+| `empty` | Layout & structure | core*, data-and-visual*, content-display* | — | 7 | tailwind-variants | — |
+| `field` | Inputs & forms | core*, forms* | `label`, `separator`, `theme` | 11 | tailwind-variants | — |
+| `hover-card` | Overlays | — | — | 5 | bits-ui | — |
+| `input` | Inputs & forms | core*, forms*, layout | `theme` | 1 | — | — |
+| `input-group` | Inputs & forms | forms* | `button`, `input`, `textarea`, `theme` | 7 | tailwind-variants | — |
+| `input-otp` | Inputs & forms | forms* | `theme` | 5 | @lucide/svelte, bits-ui | — |
+| `item` | Layout & structure | core*, content-display* | `separator` | 11 | tailwind-variants | — |
+| `kbd` | Display & content | — | — | 3 | — | rarely used, niche — not bundled |
+| `label` | Inputs & forms | core*, forms* | — | 1 | bits-ui | — |
+| `menubar` | Overlays | — | `theme` | 18 | @lucide/svelte, bits-ui | niche — desktop pattern |
+| `native-select` | Inputs & forms | — | `theme` | 4 | @lucide/svelte | depends on browser |
+| `navigation-menu` | Navigation | menu* | — | 9 | @lucide/svelte, bits-ui, tailwind-variants | — |
+| `pagination` | Navigation | core*, data-and-visual* | `button` | 10 | @lucide/svelte, bits-ui | — |
+| `popover` | Overlays | core*, overlays* | — | 9 | bits-ui | — |
+| `progress` | Feedback & status | core*, content-display* | — | 1 | bits-ui | — |
+| `radio-group` | Inputs & forms | core*, forms* | `theme` | 3 | @lucide/svelte, bits-ui | — |
+| `range-calendar` | Inputs & forms | core*, forms* | `button` | 19 | @internationalized/date, @lucide/svelte, bits-ui | — |
+| `resizable` | Layout & structure | — | — | 3 | paneforge | niche — paned workspaces |
+| `scroll-area` | Layout & structure | layout* | — | 3 | bits-ui | — |
+| `select` | Inputs & forms | core*, forms* | `separator`, `theme` | 13 | @lucide/svelte, bits-ui | — |
+| `separator` | Layout & structure | core*, forms, content-display, layout | — | 1 | bits-ui | — |
+| `sheet` | Overlays | core*, overlays*, layout | `button` | 11 | @lucide/svelte, bits-ui | — |
+| `sidebar` | Layout & structure | core*, layout* | `button`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip` | 26 | @lucide/svelte, bits-ui, tailwind-variants | — |
+| `skeleton` | Feedback & status | core*, data-and-visual*, content-display*, layout | — | 1 | — | — |
+| `slider` | Inputs & forms | forms* | — | 1 | bits-ui | — |
+| `sonner` | Feedback & status | core*, content-display* | `theme` | 1 | @lucide/svelte, mode-watcher, svelte-sonner | — |
+| `spinner` | Feedback & status | core*, data-and-visual*, content-display*, overlays, components | — | 1 | @lucide/svelte | — |
+| `switch` | Inputs & forms | core*, forms* | `theme` | 1 | bits-ui | — |
+| `table` | Display & content | core*, data-and-visual* | — | 9 | — | — |
+| `tabs` | Navigation | core* | — | 5 | bits-ui, tailwind-variants | — |
+| `textarea` | Inputs & forms | core*, forms* | `theme` | 1 | — | — |
+| `toggle` | Inputs & forms | forms* | `theme` | 1 | bits-ui, tailwind-variants | — |
+| `toggle-group` | Inputs & forms | forms* | `toggle` | 3 | bits-ui, tailwind-variants | — |
+| `tooltip` | Overlays | core*, overlays*, layout | — | 6 | bits-ui | — |
+
+Reading the table: `sidebar` is the largest item at 26 files; `chart`, `resizable`, `carousel`, `drawer` and `sonner` are the only ones bringing a runtime dependency beyond `bits-ui` / `tailwind-variants` / icons. `skeleton` and `spinner` are direct members of three bundles (`core`, `data-and-visual`, `content-display`) — the most-shared primitives; the form controls are direct in `core` + `forms`. The `theme` item isn't listed — it's a `registry:style`, not a primitive, and all eight bundles pull it (direct only in `core`).
+
+## Layout
+
+```
+registry.json                  the manifest — hand-maintained, one item per entry
+src/lib/registry/ui/           primitives   → $UI$      (single file stays flat: ui/button.svelte)
+src/lib/registry/components/   composed     → $COMPONENTS$
+src/lib/registry/hooks/                     → $HOOKS$
+src/lib/registry/lib/                       → $LIB$
+src/lib/preview/               local-only preview harness, never shipped
+src/routes/preview/            /preview (primitives), /preview/component (composed)
+static/r/styles/luma/          build output (gitignored)
+```
+
+## Conventions
+
+- **Imports across an item boundary are aliased** (`$lib/registry/ui/button.svelte`); siblings inside one item are relative (`./dialog-overlay.svelte`). Only the aliased roots get rewritten into `$UI$`/`$UTILS$`/… — a relative cross-item import would ship broken.
+- **One file ⇒ flat target.** `ui/button.svelte` installs as `ui/button.svelte`. Two or more files ⇒ the builder keeps a folder (`dialog/dialog-content.svelte`) and a barrel.
+- **A composed component takes the plain name; its primitive becomes `<name>-primitive`** (`alert` + `alert-primitive`) with targets pinned to the original folder, so `$UI$/alert/alert.svelte` keeps resolving.
+- **`local:` for every intra-registry dependency.** Bare names would resolve against whatever registry the consumer has configured.
+- **Status colours come from the `theme` item.** `-error`, `-success`, `-info`, `-warning` utilities only exist once it's installed, so any item using them declares `local:theme`.
+- `destructive` is renamed to **`error`** throughout. The base theme's `--destructive` is untouched.
+
+## Development
+
+```bash
+pnpm dev                  # preview routes need this
+pnpm check                # svelte-check
+pnpm build:registry       # regenerates static/r/styles/luma
+```
+
+- `/preview` — every primitive, with demos for those that have one. `/preview/<name>` for a single one.
+- `/preview/component` — the composed layer.
+- `src/lib/preview/index.ts` holds the demo map; add a file under `demos/` or `components/`, register it there.
+
+## Adding things
+
+**A primitive** — copy the source into `src/lib/registry/ui/<name>/` (or `<name>.svelte` if single-file), then add an item:
+
+```json
+{ "name": "<name>", "type": "registry:ui", "registryDependencies": [], "files": [{ "path": "src/lib/registry/ui/<name>/<file>", "type": "registry:file" }] }
+```
+
+**A composed component** — file in `src/lib/registry/components/<name>.svelte`, item `type: "registry:component"`, deps `local:<name>-primitive` plus whatever it composes. Add a preview demo and register it in `componentDemos` + `allComponents`.
+
+**A bundle** — `type: "registry:style"`, `files: []`, `registryDependencies: ["local:a", "local:b"]`.
+
+Either way: `pnpm build:registry`, then install it into a scratch project before trusting it.
+
+## Known limitations
+
+- **`$lib` is re-added by hand.** SvelteKit 3 removed it in favour of `#lib`; `vite.config.ts` restores the alias and `tsconfig.json` mirrors it in `paths`. Removing either breaks the CLI's alias validation or the app.
+- **The build never prunes.** Renaming an item leaves the old JSON behind in the output directory — delete it or rebuild into a clean dir.
+- **One style only.** The output lives under `styles/luma`; a consumer configured for another style gets a 404, and an unknown `style` value is silently reset to `nova` by the CLI.
+- **No name-based installs**, per the `local:` note above.
+- `registry.json` still carries placeholder `name`/`homepage` values.
+
+## Credits
+
+Primitive source is vendored from [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) (MIT), restyled and re-tokenised for this registry.
