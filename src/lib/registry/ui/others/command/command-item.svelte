@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconCheck } from "$lib/registry/lib/icons.js";
 	import { Command as CommandPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn } from "$lib/utils.js";
 
 	let {
@@ -10,7 +10,6 @@
 		...restProps
 	}: CommandPrimitive.ItemProps = $props();
 </script>
-
 
 <CommandPrimitive.Item
 	bind:ref
@@ -23,5 +22,5 @@
 	{...restProps}
 >
 	{@render children?.()}
-	<CheckIcon class="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+	<IconCheck class="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
 </CommandPrimitive.Item>

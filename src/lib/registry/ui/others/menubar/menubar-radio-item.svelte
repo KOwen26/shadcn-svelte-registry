@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconCheck } from "$lib/registry/lib/icons.js";
 	import { Menubar as MenubarPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChild } from "$lib/utils.js";
 
 	let {
@@ -31,7 +31,7 @@
 			class="left-3 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center"
 		>
 			{#if checked}
-				<CheckIcon  />
+				<IconCheck  />
 			{/if}
 		</span>
 		{@render childrenProp?.({ checked })}

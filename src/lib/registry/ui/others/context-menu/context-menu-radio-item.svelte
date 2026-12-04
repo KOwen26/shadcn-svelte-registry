@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconCheck } from "$lib/registry/lib/icons.js";
 	import { ContextMenu as ContextMenuPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChild } from "$lib/utils.js";
 
 	let {
@@ -29,7 +29,7 @@
 	{#snippet children({ checked })}
 		<span class="absolute right-2 pointer-events-none">
 			{#if checked}
-				<CheckIcon  />
+				<IconCheck  />
 			{/if}
 		</span>
 		{@render childrenProp?.({ checked })}

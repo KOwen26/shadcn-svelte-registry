@@ -1,7 +1,6 @@
 <script lang="ts">
+	import { IconCheck, IconMinus } from "$lib/registry/lib/icons.js";
 	import { Checkbox as CheckboxPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
-	import MinusIcon from '@lucide/svelte/icons/minus';
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 
 	let {
@@ -30,9 +29,9 @@
 			class="[&>svg]:size-3.5 grid place-content-center text-current transition-none"
 		>
 			{#if checked}
-				<CheckIcon  />
+				<IconCheck  />
 			{:else if indeterminate}
-				<MinusIcon  />
+				<IconMinus  />
 			{/if}
 		</div>
 	{/snippet}

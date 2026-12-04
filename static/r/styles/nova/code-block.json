@@ -3,11 +3,11 @@
 	"name": "code-block",
 	"type": "registry:ui",
 	"devDependencies": [
-		"@lucide/svelte@^1.86.0",
 		"tailwind-variants@^3.3.0"
 	],
 	"registryDependencies": [
 		"./button.json",
+		"./icons.json",
 		"./theme.json"
 	],
 	"files": [
@@ -22,7 +22,7 @@
 			"target": "code-block/code-block-content.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { onDestroy } from \"svelte\";\n\timport CheckIcon from '@lucide/svelte/icons/check';\n\timport CopyIcon from '@lucide/svelte/icons/copy';\n\timport Button, { type ButtonProps } from \"$UI$/button.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tvalue,\n\t\tvariant = \"ghost\",\n\t\tsize = \"icon-xs\",\n\t\tonclick,\n\t\t...restProps\n\t}: Omit<ButtonProps, \"onclick\"> & {\n\t\tvalue: string;\n\t\tonclick?: (e: MouseEvent) => void;\n\t} = $props();\n\n\tlet copied = $state(false);\n\tlet timeout: ReturnType<typeof setTimeout> | undefined;\n\n\tfunction copy() {\n\t\tnavigator.clipboard\n\t\t\t.writeText(value)\n\t\t\t.then(() => {\n\t\t\t\tcopied = true;\n\t\t\t\tclearTimeout(timeout);\n\t\t\t\ttimeout = setTimeout(() => (copied = false), 2000);\n\t\t\t})\n\t\t\t.catch(() => {});\n\t}\n\n\tonDestroy(() => clearTimeout(timeout));\n</script>\n\n<Button\n\tbind:ref\n\tdata-slot=\"code-block-copy-button\"\n\tdata-copied={copied || undefined}\n\t{variant}\n\t{size}\n\taria-label={copied ? \"Copied\" : \"Copy\"}\n\tclass={cn(\"hover:bg-foreground/5 dark:hover:bg-foreground/10\", className)}\n\tonclick={(e) => {\n\t\tonclick?.(e);\n\t\tcopy();\n\t}}\n\t{...restProps}\n>\n\t{#if copied}\n\t\t<CheckIcon  />\n\t{:else}\n\t\t<CopyIcon  />\n\t{/if}\n</Button>\n<span aria-live=\"polite\" class=\"sr-only\">{copied ? \"Copied\" : \"\"}</span>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconCheck, IconCopy } from \"$LIB$/icons.js\";\n\timport { onDestroy } from \"svelte\";\n\timport Button, { type ButtonProps } from \"$UI$/button.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tvalue,\n\t\tvariant = \"ghost\",\n\t\tsize = \"icon-xs\",\n\t\tonclick,\n\t\t...restProps\n\t}: Omit<ButtonProps, \"onclick\"> & {\n\t\tvalue: string;\n\t\tonclick?: (e: MouseEvent) => void;\n\t} = $props();\n\n\tlet copied = $state(false);\n\tlet timeout: ReturnType<typeof setTimeout> | undefined;\n\n\tfunction copy() {\n\t\tnavigator.clipboard\n\t\t\t.writeText(value)\n\t\t\t.then(() => {\n\t\t\t\tcopied = true;\n\t\t\t\tclearTimeout(timeout);\n\t\t\t\ttimeout = setTimeout(() => (copied = false), 2000);\n\t\t\t})\n\t\t\t.catch(() => {});\n\t}\n\n\tonDestroy(() => clearTimeout(timeout));\n</script>\n\n<Button\n\tbind:ref\n\tdata-slot=\"code-block-copy-button\"\n\tdata-copied={copied || undefined}\n\t{variant}\n\t{size}\n\taria-label={copied ? \"Copied\" : \"Copy\"}\n\tclass={cn(\"hover:bg-foreground/5 dark:hover:bg-foreground/10\", className)}\n\tonclick={(e) => {\n\t\tonclick?.(e);\n\t\tcopy();\n\t}}\n\t{...restProps}\n>\n\t{#if copied}\n\t\t<IconCheck  />\n\t{:else}\n\t\t<IconCopy  />\n\t{/if}\n</Button>\n<span aria-live=\"polite\" class=\"sr-only\">{copied ? \"Copied\" : \"\"}</span>\n",
 			"type": "registry:file",
 			"target": "code-block/code-block-copy-button.svelte"
 		},

@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconChevronDown } from "$lib/registry/lib/icons.js";
 	import { Select as SelectPrimitive } from "bits-ui";
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { cn, type WithoutChild } from "$lib/utils.js";
 
 	let {
@@ -25,5 +25,5 @@
 	{...restProps}
 >
 	{@render children?.()}
-	<ChevronDownIcon class="text-muted-foreground size-4 pointer-events-none" />
+	<IconChevronDown class="text-muted-foreground size-4 pointer-events-none" />
 </SelectPrimitive.Trigger>

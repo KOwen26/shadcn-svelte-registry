@@ -3,10 +3,10 @@
 	"name": "input-otp",
 	"type": "registry:ui",
 	"devDependencies": [
-		"@lucide/svelte@^1.86.0",
 		"bits-ui@^2.22.0"
 	],
 	"registryDependencies": [
+		"./icons.json",
 		"./theme.json"
 	],
 	"files": [
@@ -16,7 +16,7 @@
 			"target": "input-otp/input-otp-group.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport MinusIcon from '@lucide/svelte/icons/minus';\n\timport type { WithElementRef } from \"$UTILS$.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"input-otp-separator\"\n\trole=\"separator\"\n\tclass={cn(\"[&_svg:not([class*='size-'])]:size-4 flex items-center\", className)}\n\t{...restProps}\n>\n\t{#if children}\n\t\t{@render children?.()}\n\t{:else}\n\t\t<MinusIcon  />\n\t{/if}\n</div>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconMinus } from \"$LIB$/icons.js\";\n\timport type { WithElementRef } from \"$UTILS$.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"input-otp-separator\"\n\trole=\"separator\"\n\tclass={cn(\"[&_svg:not([class*='size-'])]:size-4 flex items-center\", className)}\n\t{...restProps}\n>\n\t{#if children}\n\t\t{@render children?.()}\n\t{:else}\n\t\t<IconMinus  />\n\t{/if}\n</div>\n",
 			"type": "registry:file",
 			"target": "input-otp/input-otp-separator.svelte"
 		},

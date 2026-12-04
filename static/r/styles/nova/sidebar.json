@@ -3,12 +3,12 @@
 	"name": "sidebar",
 	"type": "registry:ui",
 	"devDependencies": [
-		"@lucide/svelte@^1.86.0",
 		"bits-ui@^2.22.0",
 		"tailwind-variants@^3.3.0"
 	],
 	"registryDependencies": [
 		"./button.json",
+		"./icons.json",
 		"./input.json",
 		"./is-mobile.json",
 		"./separator.json",
@@ -133,7 +133,7 @@
 			"target": "sidebar/sidebar-separator.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport PanelLeftIcon from '@lucide/svelte/icons/panel-left';\n\timport Button from \"$UI$/button.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport { useSidebar } from \"./context.svelte.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tonclick,\n\t\t...restProps\n\t}: ComponentProps<typeof Button> & {\n\t\tonclick?: (e: MouseEvent) => void;\n\t} = $props();\n\n\tconst sidebar = useSidebar();\n</script>\n\n<Button\n\tbind:ref\n\tdata-sidebar=\"trigger\"\n\tdata-slot=\"sidebar-trigger\"\n\tvariant=\"ghost\"\n\tsize=\"icon-sm\"\n\tclass={cn(className)}\n\ttype=\"button\"\n\tonclick={(e) => {\n\t\tonclick?.(e);\n\t\tsidebar.toggle();\n\t}}\n\t{...restProps}\n>\n\t<PanelLeftIcon class=\"cn-rtl-flip\" />\n\t<span class=\"sr-only\">Toggle Sidebar</span>\n</Button>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconPanelLeft } from \"$LIB$/icons.js\";\n\timport Button from \"$UI$/button.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport { useSidebar } from \"./context.svelte.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tonclick,\n\t\t...restProps\n\t}: ComponentProps<typeof Button> & {\n\t\tonclick?: (e: MouseEvent) => void;\n\t} = $props();\n\n\tconst sidebar = useSidebar();\n</script>\n\n<Button\n\tbind:ref\n\tdata-sidebar=\"trigger\"\n\tdata-slot=\"sidebar-trigger\"\n\tvariant=\"ghost\"\n\tsize=\"icon-sm\"\n\tclass={cn(className)}\n\ttype=\"button\"\n\tonclick={(e) => {\n\t\tonclick?.(e);\n\t\tsidebar.toggle();\n\t}}\n\t{...restProps}\n>\n\t<IconPanelLeft class=\"cn-rtl-flip\" />\n\t<span class=\"sr-only\">Toggle Sidebar</span>\n</Button>\n",
 			"type": "registry:file",
 			"target": "sidebar/sidebar-trigger.svelte"
 		},

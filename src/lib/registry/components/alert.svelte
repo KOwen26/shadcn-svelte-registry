@@ -3,10 +3,7 @@
 </script>
 
 <script lang="ts">
-	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
-	import CircleXIcon from "@lucide/svelte/icons/circle-x";
-	import InfoIcon from "@lucide/svelte/icons/info";
-	import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
+	import { IconCircleCheck, IconCircleX, IconInfo, IconTriangleAlert } from "$lib/registry/lib/icons.js";
 	import { cn } from "$lib/utils.js";
 	import Alert from "$lib/registry/ui/alert/alert.svelte";
 	import AlertAction from "$lib/registry/ui/alert/alert-action.svelte";
@@ -16,10 +13,10 @@
 	import type { HTMLAttributes } from "svelte/elements";
 
 	const variants = {
-		info: { icon: InfoIcon, class: "text-info" },
-		success: { icon: CircleCheckIcon, class: "text-success" },
-		warning: { icon: TriangleAlertIcon, class: "text-warning" },
-		error: { icon: CircleXIcon, class: "text-error" }
+		info: { icon: IconInfo, class: "text-info" },
+		success: { icon: IconCircleCheck, class: "text-success" },
+		warning: { icon: IconTriangleAlert, class: "text-warning" },
+		error: { icon: IconCircleX, class: "text-error" }
 	};
 
 	let {

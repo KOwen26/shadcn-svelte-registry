@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconChevronLeft } from "$lib/registry/lib/icons.js";
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import { cn } from "$lib/utils.js";
 	import { buttonVariants } from "$lib/registry/ui/button.svelte";
 
@@ -13,7 +13,7 @@
 </script>
 
 {#snippet Fallback()}
-	<ChevronLeftIcon class={cn("cn-rtl-flip size-4", className)} />
+	<IconChevronLeft class={cn("cn-rtl-flip size-4", className)} />
 	<span>Previous</span>
 {/snippet}
 

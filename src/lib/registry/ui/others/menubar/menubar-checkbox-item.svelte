@@ -1,7 +1,6 @@
 <script lang="ts">
+	import { IconCheck, IconMinus } from "$lib/registry/lib/icons.js";
 	import { Menubar as MenubarPrimitive } from "bits-ui";
-	import MinusIcon from '@lucide/svelte/icons/minus';
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 
@@ -38,9 +37,9 @@
 			class="left-3 size-4 [&_svg:not([class*='size-'])]:size-4 pointer-events-none absolute flex items-center justify-center"
 		>
 			{#if indeterminate}
-				<MinusIcon  />
+				<IconMinus  />
 			{:else if checked}
-				<CheckIcon  />
+				<IconCheck  />
 			{/if}
 		</span>
 		{@render childrenProp?.()}

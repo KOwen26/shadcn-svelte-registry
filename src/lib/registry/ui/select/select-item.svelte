@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconCheck } from "$lib/registry/lib/icons.js";
 	import { Select as SelectPrimitive } from "bits-ui";
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChild } from "$lib/utils.js";
 
 	let {
@@ -28,7 +28,7 @@
 	{#snippet children({ selected, highlighted })}
 		<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
 			{#if selected}
-				<CheckIcon class="pointer-events-none" />
+				<IconCheck class="pointer-events-none" />
 			{/if}
 		</span>
 		<span class="flex flex-1 gap-2 shrink-0 whitespace-nowrap">

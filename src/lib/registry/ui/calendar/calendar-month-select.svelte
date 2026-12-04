@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconChevronDown } from "$lib/registry/lib/icons.js";
 	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 
 	let {
@@ -41,7 +41,7 @@
 				aria-hidden="true"
 			>
 				{monthItems.find((item) => item.value === value)?.label || selectedMonthItem?.label}
-				<ChevronDownIcon class={cn("size-4", className)} />
+				<IconChevronDown class={cn("size-4", className)} />
 			</span>
 		{/snippet}
 	</CalendarPrimitive.MonthSelect>

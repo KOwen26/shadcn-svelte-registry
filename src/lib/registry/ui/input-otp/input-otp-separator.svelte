@@ -1,5 +1,5 @@
 <script lang="ts">
-	import MinusIcon from '@lucide/svelte/icons/minus';
+	import { IconMinus } from "$lib/registry/lib/icons.js";
 	import type { WithElementRef } from "$lib/utils.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -22,6 +22,6 @@
 	{#if children}
 		{@render children?.()}
 	{:else}
-		<MinusIcon  />
+		<IconMinus  />
 	{/if}
 </div>

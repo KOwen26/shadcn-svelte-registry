@@ -1,7 +1,6 @@
 <script lang="ts">
+	import { IconCheck, IconCopy } from "$lib/registry/lib/icons.js";
 	import { onDestroy } from "svelte";
-	import CheckIcon from '@lucide/svelte/icons/check';
-	import CopyIcon from '@lucide/svelte/icons/copy';
 	import Button, { type ButtonProps } from "$lib/registry/ui/button.svelte";
 	import { cn } from "$lib/utils.js";
 
@@ -50,9 +49,9 @@
 	{...restProps}
 >
 	{#if copied}
-		<CheckIcon  />
+		<IconCheck  />
 	{:else}
-		<CopyIcon  />
+		<IconCopy  />
 	{/if}
 </Button>
 <span aria-live="polite" class="sr-only">{copied ? "Copied" : ""}</span>

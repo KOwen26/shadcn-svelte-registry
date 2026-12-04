@@ -3,11 +3,11 @@
 	"name": "command",
 	"type": "registry:ui",
 	"devDependencies": [
-		"@lucide/svelte@^1.86.0",
 		"bits-ui@^2.22.0"
 	],
 	"registryDependencies": [
 		"./dialog-primitive.json",
+		"./icons.json",
 		"./input-group.json"
 	],
 	"files": [
@@ -27,12 +27,12 @@
 			"target": "command/command-group.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Command as CommandPrimitive } from \"bits-ui\";\n\timport InputGroupRoot from \"$UI$/input-group/input-group.svelte\";\n\timport InputGroupInput from \"$UI$/input-group/input-group-input.svelte\";\n\timport InputGroupAddon from \"$UI$/input-group/input-group-addon.svelte\";\n\timport SearchIcon from '@lucide/svelte/icons/search';\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tvalue = $bindable(\"\"),\n\t\t...restProps\n\t}: CommandPrimitive.InputProps = $props();\n</script>\n\n<div data-slot=\"command-input-wrapper\" class=\"p-1 pb-0\">\n\t<InputGroupRoot class=\"bg-input/50 h-9\">\n\t\t<CommandPrimitive.Input\n\t\t\t{value}\n\t\t\tdata-slot=\"command-input\"\n\t\t\tclass={cn(\n\t\t\t\t\"w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t\t{...restProps}\n\t\t>\n\t\t\t{#snippet child({ props })}\n\t\t\t\t<InputGroupInput {...props} bind:value bind:ref />\n\t\t\t{/snippet}\n\t\t</CommandPrimitive.Input>\n\t\t<InputGroupAddon>\n\t\t\t<SearchIcon class=\"size-4 shrink-0 opacity-50\" />\n\t\t</InputGroupAddon>\n\t</InputGroupRoot>\n</div>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconSearch } from \"$LIB$/icons.js\";\n\timport { Command as CommandPrimitive } from \"bits-ui\";\n\timport InputGroupRoot from \"$UI$/input-group/input-group.svelte\";\n\timport InputGroupInput from \"$UI$/input-group/input-group-input.svelte\";\n\timport InputGroupAddon from \"$UI$/input-group/input-group-addon.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tvalue = $bindable(\"\"),\n\t\t...restProps\n\t}: CommandPrimitive.InputProps = $props();\n</script>\n\n<div data-slot=\"command-input-wrapper\" class=\"p-1 pb-0\">\n\t<InputGroupRoot class=\"bg-input/50 h-9\">\n\t\t<CommandPrimitive.Input\n\t\t\t{value}\n\t\t\tdata-slot=\"command-input\"\n\t\t\tclass={cn(\n\t\t\t\t\"w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t\t{...restProps}\n\t\t>\n\t\t\t{#snippet child({ props })}\n\t\t\t\t<InputGroupInput {...props} bind:value bind:ref />\n\t\t\t{/snippet}\n\t\t</CommandPrimitive.Input>\n\t\t<InputGroupAddon>\n\t\t\t<IconSearch class=\"size-4 shrink-0 opacity-50\" />\n\t\t</InputGroupAddon>\n\t</InputGroupRoot>\n</div>\n",
 			"type": "registry:file",
 			"target": "command/command-input.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Command as CommandPrimitive } from \"bits-ui\";\n\timport CheckIcon from '@lucide/svelte/icons/check';\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: CommandPrimitive.ItemProps = $props();\n</script>\n\n\n<CommandPrimitive.Item\n\tbind:ref\n\tdata-slot=\"command-item\"\n\tclass={cn(\n\t\t\"data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-2xl px-3 py-2 text-sm font-medium outline-hidden select-none in-data-[slot=dialog-content]:rounded-3xl [&_svg:not([class*='size-'])]:size-4 group/command-item [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\t\"data-disabled:pointer-events-none data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n\t<CheckIcon class=\"ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100\" />\n</CommandPrimitive.Item>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconCheck } from \"$LIB$/icons.js\";\n\timport { Command as CommandPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: CommandPrimitive.ItemProps = $props();\n</script>\n\n<CommandPrimitive.Item\n\tbind:ref\n\tdata-slot=\"command-item\"\n\tclass={cn(\n\t\t\"data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-2xl px-3 py-2 text-sm font-medium outline-hidden select-none in-data-[slot=dialog-content]:rounded-3xl [&_svg:not([class*='size-'])]:size-4 group/command-item [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\t\"data-disabled:pointer-events-none data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n\t<IconCheck class=\"ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100\" />\n</CommandPrimitive.Item>\n",
 			"type": "registry:file",
 			"target": "command/command-item.svelte"
 		},

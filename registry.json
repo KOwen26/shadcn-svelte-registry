@@ -73,9 +73,10 @@
 		{
 			"name": "accordion-primitive",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:icons"
+			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -301,9 +302,8 @@
 		{
 			"name": "breadcrumb",
 			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"@lucide/svelte@^1.86.0"
+			"registryDependencies": [
+				"local:icons"
 			],
 			"files": [
 				{
@@ -388,11 +388,11 @@
 			"name": "calendar",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
 				"@internationalized/date@^3.12.4",
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -525,10 +525,10 @@
 			"name": "carousel",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0",
 				"embla-carousel-svelte@^8.6.0"
 			],
@@ -597,10 +597,10 @@
 			"name": "checkbox",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -615,10 +615,10 @@
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:button",
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"tailwind-variants@^3.3.0"
 			],
 			"files": [
@@ -695,10 +695,10 @@
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:dialog-primitive",
+				"local:icons",
 				"local:input-group"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -756,10 +756,10 @@
 			"name": "context-menu",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -837,10 +837,10 @@
 			"name": "dialog-primitive",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -975,10 +975,10 @@
 			"name": "dropdown-menu",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1262,10 +1262,10 @@
 			"name": "input-otp",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1384,10 +1384,10 @@
 			"name": "menubar",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1469,10 +1469,8 @@
 			"name": "native-select",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
-			],
-			"devDependencies": [
-				"@lucide/svelte@^1.86.0"
 			],
 			"files": [
 				{
@@ -1496,9 +1494,10 @@
 		{
 			"name": "navigation-menu",
 			"type": "registry:ui",
-			"registryDependencies": [],
+			"registryDependencies": [
+				"local:icons"
+			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0",
 				"tailwind-variants@^3.3.0"
 			],
@@ -1545,10 +1544,10 @@
 			"name": "pagination",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1658,10 +1657,10 @@
 			"name": "radio-group",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1683,11 +1682,11 @@
 			"name": "range-calendar",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
 				"@internationalized/date@^3.12.4",
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1821,11 +1820,11 @@
 			"name": "select",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:separator",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1901,10 +1900,10 @@
 			"name": "sheet",
 			"type": "registry:ui",
 			"registryDependencies": [
-				"local:button"
+				"local:button",
+				"local:icons"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0"
 			],
 			"files": [
@@ -1959,6 +1958,7 @@
 			"type": "registry:ui",
 			"registryDependencies": [
 				"local:button",
+				"local:icons",
 				"local:input",
 				"local:is-mobile",
 				"local:separator",
@@ -1967,7 +1967,6 @@
 				"local:tooltip-primitive"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"bits-ui@^2.22.0",
 				"tailwind-variants@^3.3.0"
 			],
@@ -2107,10 +2106,10 @@
 			"name": "sonner",
 			"type": "registry:ui",
 			"registryDependencies": [
+				"local:icons",
 				"local:theme"
 			],
 			"devDependencies": [
-				"@lucide/svelte@^1.86.0",
 				"svelte-sonner@^1.2.3"
 			],
 			"files": [
@@ -2123,9 +2122,8 @@
 		{
 			"name": "spinner",
 			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"@lucide/svelte@^1.86.0"
+			"registryDependencies": [
+				"local:icons"
 			],
 			"files": [
 				{
@@ -2327,10 +2325,8 @@
 			"description": "Alert with a variant icon, optional title and action slot.",
 			"registryDependencies": [
 				"local:alert-primitive",
+				"local:icons",
 				"local:theme"
-			],
-			"devDependencies": [
-				"@lucide/svelte@^1.86.0"
 			],
 			"files": [
 				{
@@ -2414,6 +2410,129 @@
 			"files": [
 				{
 					"path": "src/lib/registry/lib/highlighter.ts",
+					"type": "registry:file"
+				}
+			]
+		},
+		{
+			"name": "field",
+			"type": "registry:component",
+			"title": "Field",
+			"description": "Label, control, description and error wiring in one component.",
+			"registryDependencies": [
+				"local:field-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/field.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "tooltip",
+			"type": "registry:component",
+			"title": "Tooltip",
+			"description": "One-component tooltip: provider, trigger and content, optional keyboard hint.",
+			"registryDependencies": [
+				"local:tooltip-primitive",
+				"local:kbd"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/tooltip.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "empty",
+			"type": "registry:component",
+			"title": "Empty",
+			"description": "Empty state with icon, title, description and action.",
+			"registryDependencies": [
+				"local:empty-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/empty.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "avatar",
+			"type": "registry:component",
+			"title": "Avatar",
+			"description": "Image, initials fallback and a status dot in one component.",
+			"registryDependencies": [
+				"local:avatar-primitive",
+				"local:theme"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/avatar.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "scroll-area",
+			"type": "registry:component",
+			"title": "Scroll area",
+			"description": "Scroll area with a sensible max-height and orientation.",
+			"registryDependencies": [
+				"local:scroll-area-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/scroll-area.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "accordion",
+			"type": "registry:component",
+			"title": "Accordion",
+			"description": "Data-driven accordion: pass items, get triggers and panels.",
+			"registryDependencies": [
+				"local:accordion-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/accordion.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "collapsible",
+			"type": "registry:component",
+			"title": "Collapsible",
+			"description": "Trigger plus expandable content, with a bindable open state.",
+			"registryDependencies": [
+				"local:collapsible-primitive"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/components/collapsible.svelte",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "icons",
+			"type": "registry:lib",
+			"title": "Icons",
+			"description": "Every icon the registry uses, re-exported from one module — swap this file to change icon library.",
+			"registryDependencies": [],
+			"devDependencies": [
+				"@lucide/svelte@^1.86.0"
+			],
+			"files": [
+				{
+					"path": "src/lib/registry/lib/icons.ts",
 					"type": "registry:file"
 				}
 			]
@@ -2573,113 +2692,6 @@
 				"local:tooltip"
 			],
 			"files": []
-		},
-		{
-			"name": "field",
-			"type": "registry:component",
-			"title": "Field",
-			"description": "Label, control, description and error wiring in one component.",
-			"registryDependencies": [
-				"local:field-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/field.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "tooltip",
-			"type": "registry:component",
-			"title": "Tooltip",
-			"description": "One-component tooltip: provider, trigger and content, optional keyboard hint.",
-			"registryDependencies": [
-				"local:tooltip-primitive",
-				"local:kbd"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/tooltip.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "empty",
-			"type": "registry:component",
-			"title": "Empty",
-			"description": "Empty state with icon, title, description and action.",
-			"registryDependencies": [
-				"local:empty-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/empty.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "avatar",
-			"type": "registry:component",
-			"title": "Avatar",
-			"description": "Image, initials fallback and a status dot in one component.",
-			"registryDependencies": [
-				"local:avatar-primitive",
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/avatar.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "scroll-area",
-			"type": "registry:component",
-			"title": "Scroll area",
-			"description": "Scroll area with a sensible max-height and orientation.",
-			"registryDependencies": [
-				"local:scroll-area-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/scroll-area.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "accordion",
-			"type": "registry:component",
-			"title": "Accordion",
-			"description": "Data-driven accordion: pass items, get triggers and panels.",
-			"registryDependencies": [
-				"local:accordion-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/accordion.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "collapsible",
-			"type": "registry:component",
-			"title": "Collapsible",
-			"description": "Trigger plus expandable content, with a bindable open state.",
-			"registryDependencies": [
-				"local:collapsible-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/collapsible.svelte",
-					"type": "registry:component"
-				}
-			]
 		}
 	]
 }

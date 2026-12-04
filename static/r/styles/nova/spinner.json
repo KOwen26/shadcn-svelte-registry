@@ -2,12 +2,12 @@
 	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
 	"name": "spinner",
 	"type": "registry:ui",
-	"devDependencies": [
-		"@lucide/svelte@^1.86.0"
+	"registryDependencies": [
+		"./icons.json"
 	],
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport Loader2Icon from '@lucide/svelte/icons/loader-2';\n\timport { cn } from \"$UTILS$.js\";\n\timport type { SVGAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tclass: className,\n\t\trole = \"status\",\n\t\t// we add name, color, and stroke for compatibility with different icon libraries props.\n\t\t// only forward them when set, otherwise `stroke: undefined` overrides the icon's `currentColor`\n\t\tname,\n\t\tcolor,\n\t\tstroke,\n\t\tclassName: legacyClassName,\n\t\t\"aria-label\": ariaLabel = \"Loading\",\n\t\t...restProps\n\t}: SVGAttributes<SVGSVGElement> = $props();\n</script>\n\n<Loader2Icon {role} {...name != null ? { name } : {}} {...color != null ? { color } : {}} {...stroke != null ? { stroke } : {}} {...legacyClassName != null ? { className: legacyClassName } : {}} aria-label={ariaLabel} class={cn(\"size-4 animate-spin\", className)} {...restProps} />\n",
+			"content": "<script lang=\"ts\">\n\timport { IconLoader2 } from \"$LIB$/icons.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { SVGAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tclass: className,\n\t\trole = \"status\",\n\t\t// we add name, color, and stroke for compatibility with different icon libraries props.\n\t\t// only forward them when set, otherwise `stroke: undefined` overrides the icon's `currentColor`\n\t\tname,\n\t\tcolor,\n\t\tstroke,\n\t\tclassName: legacyClassName,\n\t\t\"aria-label\": ariaLabel = \"Loading\",\n\t\t...restProps\n\t}: SVGAttributes<SVGSVGElement> = $props();\n</script>\n\n<IconLoader2 {role} {...name != null ? { name } : {}} {...color != null ? { color } : {}} {...stroke != null ? { stroke } : {}} {...legacyClassName != null ? { className: legacyClassName } : {}} aria-label={ariaLabel} class={cn(\"size-4 animate-spin\", className)} {...restProps} />\n",
 			"type": "registry:file",
 			"target": "spinner.svelte"
 		}

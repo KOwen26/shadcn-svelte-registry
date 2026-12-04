@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconChevronRight } from "$lib/registry/lib/icons.js";
 	import { RangeCalendar as RangeCalendarPrimitive } from "bits-ui";
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import { buttonVariants, type ButtonVariant } from "$lib/registry/ui/button.svelte";
 	import { cn } from "$lib/utils.js";
 
@@ -16,7 +16,7 @@
 </script>
 
 {#snippet Fallback()}
-	<ChevronRightIcon class={cn("cn-rtl-flip size-4", className)} />
+	<IconChevronRight class={cn("cn-rtl-flip size-4", className)} />
 {/snippet}
 
 <RangeCalendarPrimitive.NextButton

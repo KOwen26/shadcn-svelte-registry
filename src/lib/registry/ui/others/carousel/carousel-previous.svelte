@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
+	import { IconChevronLeft } from "$lib/registry/lib/icons.js";
 	import Button, { type ButtonProps as Props } from "$lib/registry/ui/button.svelte";
 	import { cn } from "$lib/utils.js";
 	import { getEmblaContext } from "./context.js";
@@ -34,6 +34,6 @@
 	{...restProps}
 	bind:ref
 >
-	<ChevronLeftIcon class="cn-rtl-flip" />
+	<IconChevronLeft class="cn-rtl-flip" />
 	<span class="sr-only">Previous slide</span>
 </Button>

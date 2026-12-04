@@ -3,8 +3,10 @@
 	"name": "accordion-primitive",
 	"type": "registry:ui",
 	"devDependencies": [
-		"@lucide/svelte@^1.86.0",
 		"bits-ui@^2.22.0"
+	],
+	"registryDependencies": [
+		"./icons.json"
 	],
 	"files": [
 		{
@@ -18,7 +20,7 @@
 			"target": "accordion/accordion-item.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Accordion as AccordionPrimitive } from \"bits-ui\";\n\timport ChevronDownIcon from '@lucide/svelte/icons/chevron-down';\n\timport ChevronUpIcon from '@lucide/svelte/icons/chevron-up';\n\timport { cn, type WithoutChild } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tlevel = 3,\n\t\tchildren,\n\t\t...restProps\n\t}: WithoutChild<AccordionPrimitive.TriggerProps> & {\n\t\tlevel?: AccordionPrimitive.HeaderProps[\"level\"];\n\t} = $props();\n</script>\n\n<AccordionPrimitive.Header {level} class=\"flex\">\n\t<AccordionPrimitive.Trigger\n\t\tdata-slot=\"accordion-trigger\"\n\t\tbind:ref\n\t\tclass={cn(\n\t\t\t\"**:data-[slot=accordion-trigger-icon]:text-muted-foreground gap-6 p-4 text-left text-sm font-medium hover:underline **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none disabled:pointer-events-none disabled:opacity-50\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t>\n\t\t{@render children?.()}\n\t\t<ChevronDownIcon data-slot=\"accordion-trigger-icon\" class=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden\" />\n\t\t<ChevronUpIcon data-slot=\"accordion-trigger-icon\" class=\"pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\" />\n\t</AccordionPrimitive.Trigger>\n</AccordionPrimitive.Header>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconChevronDown, IconChevronUp } from \"$LIB$/icons.js\";\n\timport { Accordion as AccordionPrimitive } from \"bits-ui\";\n\timport { cn, type WithoutChild } from \"$UTILS$.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tlevel = 3,\n\t\tchildren,\n\t\t...restProps\n\t}: WithoutChild<AccordionPrimitive.TriggerProps> & {\n\t\tlevel?: AccordionPrimitive.HeaderProps[\"level\"];\n\t} = $props();\n</script>\n\n<AccordionPrimitive.Header {level} class=\"flex\">\n\t<AccordionPrimitive.Trigger\n\t\tdata-slot=\"accordion-trigger\"\n\t\tbind:ref\n\t\tclass={cn(\n\t\t\t\"**:data-[slot=accordion-trigger-icon]:text-muted-foreground gap-6 p-4 text-left text-sm font-medium hover:underline **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none disabled:pointer-events-none disabled:opacity-50\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t>\n\t\t{@render children?.()}\n\t\t<IconChevronDown data-slot=\"accordion-trigger-icon\" class=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden\" />\n\t\t<IconChevronUp data-slot=\"accordion-trigger-icon\" class=\"pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\" />\n\t</AccordionPrimitive.Trigger>\n</AccordionPrimitive.Header>\n",
 			"type": "registry:file",
 			"target": "accordion/accordion-trigger.svelte"
 		},

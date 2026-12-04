@@ -1,7 +1,6 @@
 <script lang="ts">
+	import { IconCheck, IconMinus } from "$lib/registry/lib/icons.js";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
-	import MinusIcon from '@lucide/svelte/icons/minus';
-	import CheckIcon from '@lucide/svelte/icons/check';
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 
@@ -36,9 +35,9 @@
 			data-slot="dropdown-menu-checkbox-item-indicator"
 		>
 			{#if indeterminate}
-				<MinusIcon  />
+				<IconMinus  />
 			{:else if checked}
-				<CheckIcon  />
+				<IconCheck  />
 			{/if}
 		</span>
 		{@render childrenProp?.()}

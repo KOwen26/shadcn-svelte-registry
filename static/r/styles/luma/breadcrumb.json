@@ -2,12 +2,12 @@
 	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
 	"name": "breadcrumb",
 	"type": "registry:ui",
-	"devDependencies": [
-		"@lucide/svelte@^1.86.0"
+	"registryDependencies": [
+		"./icons.json"
 	],
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport MoreHorizontalIcon from '@lucide/svelte/icons/more-horizontal';\n\timport { cn, type WithElementRef, type WithoutChildren } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildren<WithElementRef<HTMLAttributes<HTMLSpanElement>>> = $props();\n</script>\n\n<span\n\tbind:this={ref}\n\tdata-slot=\"breadcrumb-ellipsis\"\n\trole=\"presentation\"\n\taria-hidden=\"true\"\n\tclass={cn(\"size-5 [&>svg]:size-4 flex items-center justify-center\", className)}\n\t{...restProps}\n>\n\t<MoreHorizontalIcon  />\n\t<span class=\"sr-only\">More</span>\n</span>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconMoreHorizontal } from \"$LIB$/icons.js\";\n\timport { cn, type WithElementRef, type WithoutChildren } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildren<WithElementRef<HTMLAttributes<HTMLSpanElement>>> = $props();\n</script>\n\n<span\n\tbind:this={ref}\n\tdata-slot=\"breadcrumb-ellipsis\"\n\trole=\"presentation\"\n\taria-hidden=\"true\"\n\tclass={cn(\"size-5 [&>svg]:size-4 flex items-center justify-center\", className)}\n\t{...restProps}\n>\n\t<IconMoreHorizontal  />\n\t<span class=\"sr-only\">More</span>\n</span>\n",
 			"type": "registry:file",
 			"target": "breadcrumb/breadcrumb-ellipsis.svelte"
 		},
@@ -32,7 +32,7 @@
 			"target": "breadcrumb/breadcrumb-page.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport ChevronRightIcon from '@lucide/svelte/icons/chevron-right';\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLLiAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLLiAttributes> = $props();\n</script>\n\n<li\n\tbind:this={ref}\n\tdata-slot=\"breadcrumb-separator\"\n\trole=\"presentation\"\n\taria-hidden=\"true\"\n\tclass={cn(\"[&>svg]:size-3.5\", className)}\n\t{...restProps}\n>\n\t{#if children}\n\t\t{@render children?.()}\n\t{:else}\n\t\t<ChevronRightIcon class=\"cn-rtl-flip\" />\n\t{/if}\n</li>\n",
+			"content": "<script lang=\"ts\">\n\timport { IconChevronRight } from \"$LIB$/icons.js\";\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLLiAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLLiAttributes> = $props();\n</script>\n\n<li\n\tbind:this={ref}\n\tdata-slot=\"breadcrumb-separator\"\n\trole=\"presentation\"\n\taria-hidden=\"true\"\n\tclass={cn(\"[&>svg]:size-3.5\", className)}\n\t{...restProps}\n>\n\t{#if children}\n\t\t{@render children?.()}\n\t{:else}\n\t\t<IconChevronRight class=\"cn-rtl-flip\" />\n\t{/if}\n</li>\n",
 			"type": "registry:file",
 			"target": "breadcrumb/breadcrumb-separator.svelte"
 		},

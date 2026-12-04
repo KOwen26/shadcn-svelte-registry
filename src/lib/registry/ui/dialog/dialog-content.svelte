@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconX } from "$lib/registry/lib/icons.js";
 	import { Dialog as DialogPrimitive } from "bits-ui";
-	import XIcon from '@lucide/svelte/icons/x';
 	import Button from "$lib/registry/ui/button.svelte";
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import DialogOverlay from "./dialog-overlay.svelte";
@@ -38,7 +38,7 @@
 			<DialogPrimitive.Close data-slot="dialog-close">
 				{#snippet child({ props })}
 					<Button variant="ghost" class="absolute top-4 right-4 bg-secondary" size="icon-sm" {...props}>
-						<XIcon  />
+						<IconX  />
 						<span class="sr-only">Close</span>
 					</Button>
 				{/snippet}

@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { IconChevronRight } from "$lib/registry/lib/icons.js";
 	import { ContextMenu as ContextMenuPrimitive } from "bits-ui";
-	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import { cn, type WithoutChild } from "$lib/utils.js";
 
 	let {
@@ -25,5 +25,5 @@
 	{...restProps}
 >
 	{@render children?.()}
-	<ChevronRightIcon class="cn-rtl-flip ml-auto" />
+	<IconChevronRight class="cn-rtl-flip ml-auto" />
 </ContextMenuPrimitive.SubTrigger>
