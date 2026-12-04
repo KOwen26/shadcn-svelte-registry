@@ -6,8 +6,8 @@ A personal [shadcn-svelte](https://shadcn-svelte.com) registry: the stock primit
 
 | kind | count | notes |
 |---|---|---|
-| `registry:ui` | 55 | the stock shadcn-svelte primitives, five of them renamed to `<name>-primitive` |
-| `registry:component` | 5 | composed: `alert`, `alert-dialog`, `card`, `dialog`, `drawer` |
+| `registry:ui` | 55 | the stock shadcn-svelte primitives, twelve of them renamed to `<name>-primitive` |
+| `registry:component` | 12 | composed: `accordion`, `alert`, `alert-dialog`, `avatar`, `card`, `collapsible`, `dialog`, `drawer`, `empty`, `field`, `scroll-area`, `tooltip` |
 | `registry:hook` | 2 | `is-mobile`, `use-highlighted-code` |
 | `registry:lib` | 1 | `highlighter` — the shiki loader `use-highlighted-code` imports |
 | `registry:style` | 6 | the `theme` token item + 5 bundles |
@@ -43,16 +43,16 @@ A bundle is a meta-item — `type: "registry:style"`, `files: []`, and a `regist
 
 | bundle | direct | installs | files | npm deps pulled |
 |---|---|---|---|---|
-| `bundle-01-core` | 34 | 39 items | 246 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner` |
-| `bundle-forms` | 17 | 19 items | 93 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date` |
-| `bundle-overlays` | 6 | 12 items | 67 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
-| `bundle-data-and-visual` | 6 | 8 items | 34 | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui` |
-| `bundle-content-display` | 9 | 12 items | 37 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner` |
+| `bundle-01-core` | 34 | 44 items | 253 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner` |
+| `bundle-forms` | 17 | 20 items | 94 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date` |
+| `bundle-overlays` | 6 | 14 items | 71 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
+| `bundle-data-and-visual` | 6 | 9 items | 35 | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui` |
+| `bundle-content-display` | 9 | 14 items | 39 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner` |
 | `bundle-menu` | 3 | 4 items | 35 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
-| `bundle-layout` | 4 | 12 items | 60 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
+| `bundle-layout` | 4 | 15 items | 63 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
 | `bundle-components` | 5 | 13 items | 56 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
 
-### `bundle-01-core` — 39 items / 246 files
+### `bundle-01-core` — 44 items / 253 files
 
 ```
 theme  field  label  input  textarea  select  checkbox  radio-group  switch  button
@@ -63,17 +63,17 @@ dialog  alert-dialog  sheet  popover  dropdown-menu  tooltip
 alert  sonner  badge  skeleton  spinner  progress  empty  avatar
 ```
 
-Also installs `alert-primitive`, `alert-dialog-primitive`, `card-primitive`, `dialog-primitive` and the `is-mobile` hook — the raw halves behind the composed members, plus what `sidebar` needs.
+Also installs `alert-primitive`, `alert-dialog-primitive`, `avatar-primitive`, `card-primitive`, `dialog-primitive`, `empty-primitive`, `field-primitive`, `tooltip-primitive`, `kbd` and the `is-mobile` hook — the raw halves behind the composed members, plus what `sidebar` needs.
 
 The set is chosen for what shadcn is actually good at: **forms and admin/dashboard panels**. Form controls and date filters on one side; the shell (`sidebar`, `breadcrumb`, `tabs`), data views (`table`, `pagination`), surfaces (`dialog`, `sheet`, `popover`, `dropdown-menu`) and status (`alert`, `sonner`, `progress`, `empty`, `badge`) on the other.
 
-It is deliberately the big one — 39 items, 246 files — and it subsumes most of `bundle-forms`, `bundle-content-display` and `bundle-layout`. Install it alone, or take the smaller bundles instead; dedupe makes mixing harmless.
+It is deliberately the big one — 44 items, 253 files — and it subsumes most of `bundle-forms`, `bundle-content-display` and `bundle-layout`. Install it alone, or take the smaller bundles instead; dedupe makes mixing harmless.
 
 Left out: `chart` (only in `bundle-data-and-visual`), `drawer` (only in `bundle-overlays`), `command`/`context-menu`/`menubar` (niche), `resizable`/`aspect-ratio`/`native-select`/`code-block`/`kbd` (noted), `carousel`/`hover-card`/`slider`/`toggle`/`toggle-group`/`input-otp` (not dashboard surface), and `accordion`/`collapsible`/`scroll-area` (structure, in `bundle-layout`).
 
 Dependency weight, by number of items declaring it: `bits-ui` 15, `@lucide/svelte` 12, `tailwind-variants` 6, `@internationalized/date` 3, `svelte-sonner` 1. No new runtime dependency enters the bundle over the old core set: the calendars need `@internationalized/date`, which `dialog` was already pulling, and `sidebar` needs only the `is-mobile` hook.
 
-### `bundle-forms` — 19 items / 93 files
+### `bundle-forms` — 20 items / 94 files
 
 ```
 field  label  input  textarea  select  input-otp  input-group
@@ -83,35 +83,35 @@ button  button-group  toggle  toggle-group
 
 Date pickers are here on purpose: `calendar` and `range-calendar` are form controls, not a separate domain. They bring `@internationalized/date` with them, so this is no longer the smallest bundle in dependency terms — it's the tightest in purpose.
 
-Brings `separator` and `theme` along through `field`, `select` and `button-group`; `toggle-group` pulls `toggle` (both direct here) and `input-group` pulls `input`/`textarea`/`button`.
+Brings `field-primitive`, `separator` and `theme` along through `field`, `select` and `button-group`; `toggle-group` pulls `toggle` (both direct here) and `input-group` pulls `input`/`textarea`/`button`.
 
 `native-select` is deliberately absent — the styled `select` covers the same ground and is the one that gets themed.
 
-### `bundle-overlays` — 12 items / 67 files
+### `bundle-overlays` — 14 items / 71 files
 
 ```
 dialog  drawer  alert-dialog  sheet  popover  tooltip
 ```
 
-Also installs `dialog-primitive`, `drawer-primitive`, `alert-dialog-primitive`, `button`, `spinner` and `theme`. The only bundle pulling `vaul-svelte` (a `@next` release), for the drawer.
+Also installs `dialog-primitive`, `drawer-primitive`, `alert-dialog-primitive`, `tooltip-primitive`, `kbd`, `button`, `spinner` and `theme`. The only bundle pulling `vaul-svelte` (a `@next` release), for the drawer.
 
 `command` was removed from this bundle: the command palette is niche enough to install on its own, and taking it out drops the input stack (`input`, `input-group`, `textarea`) that came with it.
 
-### `bundle-data-and-visual` — 8 items / 34 files
+### `bundle-data-and-visual` — 9 items / 35 files
 
 ```
 table  pagination  chart  empty  skeleton  spinner
 ```
 
-Also installs `button` and `theme`. **`chart` is the cost here**: it alone brings `layerchart`, and nothing else in the bundle needs it. If you don't chart, install `table`, `pagination` and `empty` individually instead — or take `bundle-content-display`, which covers the empty/loading side without the chart.
+Also installs `empty-primitive`, `button` and `theme`. **`chart` is the cost here**: it alone brings `layerchart`, and nothing else in the bundle needs it. If you don't chart, install `table`, `pagination` and `empty` individually instead — or take `bundle-content-display`, which covers the empty/loading side without the chart.
 
-### `bundle-content-display` — 12 items / 37 files
+### `bundle-content-display` — 14 items / 39 files
 
 ```
 avatar  empty  skeleton  badge  item  alert  sonner  spinner  progress
 ```
 
-Also installs `alert-primitive` and `theme`. The presentational layer: who/what something is (`avatar`, `item`, `badge`), whether there is anything to show (`empty`, `skeleton`, `spinner`, `progress`), and how it's announced (`alert`, `sonner`). `sonner` is the only item here that brings a runtime dependency, `svelte-sonner`.
+Also installs `alert-primitive`, `avatar-primitive`, `empty-primitive`, `separator` and `theme`. The presentational layer: who/what something is (`avatar`, `item`, `badge`), whether there is anything to show (`empty`, `skeleton`, `spinner`, `progress`), and how it's announced (`alert`, `sonner`). `sonner` is the only item here that brings a runtime dependency, `svelte-sonner`.
 
 ### `bundle-menu` — 4 items / 35 files
 
@@ -121,13 +121,13 @@ dropdown-menu  navigation-menu  breadcrumb
 
 Also installs `theme`. Surfaces that present choices, minus the niche ones: `context-menu` (right-click), `menubar` (desktop pattern) and `command` (palette) are tagged in the table and install individually.
 
-### `bundle-layout` — 12 items / 60 files
+### `bundle-layout` — 15 items / 63 files
 
 ```
 sidebar  scroll-area  accordion  collapsible
 ```
 
-Also installs `is-mobile`, `sheet`, `tooltip`, `skeleton`, `separator`, `button`, `input` and `theme` — `sidebar` alone accounts for most of that. `resizable` and `aspect-ratio` are tagged niche in the table and left out; dropping `resizable` also drops `paneforge`.
+Also installs `accordion-primitive`, `collapsible-primitive`, `scroll-area-primitive`, `tooltip-primitive`, `is-mobile`, `sheet`, `skeleton`, `separator`, `button`, `input` and `theme` — `sidebar` alone accounts for most of that. `resizable` and `aspect-ratio` are tagged niche in the table and left out; dropping `resizable` also drops `paneforge`.
 
 ### `bundle-components` — 13 items / 56 files
 
@@ -139,17 +139,17 @@ The composed layer only. Expands to `alert-primitive`, `alert-dialog-primitive`,
 
 ## Primitives
 
-All 55 `registry:ui` items, alphabetical — every one is a stock shadcn-svelte primitive, five of them renamed. `bundles` is computed from the manifest: a `*` marks a direct member of that bundle, an unstarred name means the primitive arrives transitively through another member, and `—` means no bundle installs it (10 of the 55). `installs with` lists the sibling items that arrive alongside it, by their real item ids. `files` is the item's file count; npm deps are what it pulls beyond `svelte`; `note` carries caveats where the primitive is questionable value.
+All 55 `registry:ui` items, alphabetical — every one is a stock shadcn-svelte primitive, twelve of them renamed. `bundles` is computed from the manifest: a `*` marks a direct member of that bundle, an unstarred name means the primitive arrives transitively through another member, and `—` means no bundle installs it (9 of the 55). `installs with` lists the sibling items that arrive alongside it, by their real item ids. `files` is the item's file count; npm deps are what it pulls beyond `svelte`; `note` carries caveats where the primitive is questionable value.
 
-Names are shown without the suffix: the five primitives that back a composed component — `alert`, `alert-dialog`, `card`, `dialog`, `drawer` — are published as `<name>-primitive` and arrive as that component's dependency. Importable directly, but the composed version is the intended API.
+Names are shown without the suffix: the twelve primitives that back a composed component — `accordion`, `alert`, `alert-dialog`, `avatar`, `card`, `collapsible`, `dialog`, `drawer`, `empty`, `field`, `scroll-area`, `tooltip` — are published as `<name>-primitive` and arrive as that component's dependency. Importable directly, but the composed version is the intended API.
 
 | primitive | group | bundles | installs with | files | npm deps | note |
 |---|---|---|---|---|---|---|
-| `accordion` | Layout & structure | layout* | — | 5 | @lucide/svelte, bits-ui | — |
+| `accordion` | Layout & structure | layout | — | 5 | @lucide/svelte, bits-ui | — |
 | `alert` | Feedback & status | core, content-display, components | `theme` | 5 | tailwind-variants | — |
 | `alert-dialog` | Overlays | core, overlays, components | `button` | 13 | bits-ui | — |
 | `aspect-ratio` | Layout & structure | — | — | 1 | bits-ui | solvable by CSS; niche |
-| `avatar` | Display & content | core*, content-display* | — | 7 | bits-ui | — |
+| `avatar` | Display & content | core, content-display | — | 7 | bits-ui | — |
 | `badge` | Feedback & status | core*, content-display* | `theme` | 1 | tailwind-variants | — |
 | `breadcrumb` | Navigation | core*, menu* | — | 8 | @lucide/svelte | — |
 | `button` | Inputs & forms | core*, forms*, overlays, data-and-visual, layout, components | `theme` | 1 | tailwind-variants | — |
@@ -160,20 +160,20 @@ Names are shown without the suffix: the five primitives that back a composed com
 | `chart` | Display & content | data-and-visual* | — | 5 | layerchart | — |
 | `checkbox` | Inputs & forms | core*, forms* | `theme` | 1 | @lucide/svelte, bits-ui | — |
 | `code-block` | Display & content | — | `button`, `theme` | 9 | @lucide/svelte, tailwind-variants | rarely used, niche — not bundled |
-| `collapsible` | Layout & structure | layout* | — | 4 | bits-ui | — |
+| `collapsible` | Layout & structure | layout | — | 4 | bits-ui | — |
 | `command` | Overlays | — | `dialog-primitive`, `input-group` | 12 | @lucide/svelte, bits-ui | niche — command palette |
 | `context-menu` | Overlays | — | `theme` | 17 | @lucide/svelte, bits-ui | niche — right-click only |
 | `dialog` | Overlays | core, overlays, components | `button` | 11 | @lucide/svelte, bits-ui | — |
 | `drawer` | Overlays | overlays, components | — | 12 | vaul-svelte | — |
 | `dropdown-menu` | Overlays | core*, menu* | `theme` | 18 | @lucide/svelte, bits-ui | — |
-| `empty` | Layout & structure | core*, data-and-visual*, content-display* | — | 7 | tailwind-variants | — |
-| `field` | Inputs & forms | core*, forms* | `label`, `separator`, `theme` | 11 | tailwind-variants | — |
+| `empty` | Layout & structure | core, data-and-visual, content-display | — | 7 | tailwind-variants | — |
+| `field` | Inputs & forms | core, forms | `label`, `separator`, `theme` | 11 | tailwind-variants | — |
 | `hover-card` | Overlays | — | — | 5 | bits-ui | — |
 | `input` | Inputs & forms | core*, forms*, layout | `theme` | 1 | — | — |
 | `input-group` | Inputs & forms | forms* | `button`, `input`, `textarea`, `theme` | 7 | tailwind-variants | — |
 | `input-otp` | Inputs & forms | forms* | `theme` | 5 | @lucide/svelte, bits-ui | — |
 | `item` | Layout & structure | core*, content-display* | `separator` | 11 | tailwind-variants | — |
-| `kbd` | Display & content | — | — | 3 | — | rarely used, niche — not bundled |
+| `kbd` | Display & content | core, overlays | — | 3 | — | rarely used; parked in others, still pulled in by `tooltip` |
 | `label` | Inputs & forms | core*, forms* | — | 1 | bits-ui | — |
 | `menubar` | Overlays | — | `theme` | 18 | @lucide/svelte, bits-ui | niche — desktop pattern |
 | `native-select` | Inputs & forms | — | `theme` | 4 | @lucide/svelte | depends on browser |
@@ -184,11 +184,11 @@ Names are shown without the suffix: the five primitives that back a composed com
 | `radio-group` | Inputs & forms | core*, forms* | `theme` | 3 | @lucide/svelte, bits-ui | — |
 | `range-calendar` | Inputs & forms | core*, forms* | `button` | 19 | @internationalized/date, @lucide/svelte, bits-ui | — |
 | `resizable` | Layout & structure | — | — | 3 | paneforge | niche — paned workspaces |
-| `scroll-area` | Layout & structure | layout* | — | 3 | bits-ui | — |
+| `scroll-area` | Layout & structure | layout | — | 3 | bits-ui | — |
 | `select` | Inputs & forms | core*, forms* | `separator`, `theme` | 13 | @lucide/svelte, bits-ui | — |
 | `separator` | Layout & structure | core*, forms, content-display, layout | — | 1 | bits-ui | — |
 | `sheet` | Overlays | core*, overlays*, layout | `button` | 11 | @lucide/svelte, bits-ui | — |
-| `sidebar` | Layout & structure | core*, layout* | `button`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip` | 26 | @lucide/svelte, bits-ui, tailwind-variants | — |
+| `sidebar` | Layout & structure | core*, layout* | `button`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip-primitive` | 26 | @lucide/svelte, bits-ui, tailwind-variants | — |
 | `skeleton` | Feedback & status | core*, data-and-visual*, content-display*, layout | — | 1 | — | — |
 | `slider` | Inputs & forms | forms* | — | 1 | bits-ui | — |
 | `sonner` | Feedback & status | core*, content-display* | `theme` | 1 | @lucide/svelte, svelte-sonner | — |
@@ -199,7 +199,7 @@ Names are shown without the suffix: the five primitives that back a composed com
 | `textarea` | Inputs & forms | core*, forms* | `theme` | 1 | — | — |
 | `toggle` | Inputs & forms | forms* | `theme` | 1 | bits-ui, tailwind-variants | — |
 | `toggle-group` | Inputs & forms | forms* | `toggle` | 3 | bits-ui, tailwind-variants | — |
-| `tooltip` | Overlays | core*, overlays*, layout | — | 6 | bits-ui | — |
+| `tooltip` | Overlays | core, overlays, layout | — | 6 | bits-ui | — |
 
 Reading the table: `sidebar` is the largest item at 26 files; `chart`, `resizable`, `carousel`, `drawer` and `sonner` are the only ones bringing a runtime dependency beyond `bits-ui` / `tailwind-variants` / icons. `skeleton` and `spinner` are direct members of three bundles (`core`, `data-and-visual`, `content-display`) — the most-shared primitives; the form controls are direct in `core` + `forms`. The `theme` item isn't listed — it's a `registry:style`, not a primitive, and all eight bundles pull it (direct only in `core`).
 
@@ -208,18 +208,24 @@ Reading the table: `sidebar` is the largest item at 26 files; `chart`, `resizabl
 ```
 registry.json                  the manifest — hand-maintained, one item per entry
 src/lib/registry/ui/           primitives   → $UI$      (single file stays flat: ui/button.svelte)
+src/lib/registry/ui/others/    workspace-only parking for niche primitives — stripped by
+                               scripts/normalize-import.mjs, consumer paths unaffected
 src/lib/registry/components/   composed     → $COMPONENTS$
 src/lib/registry/hooks/                     → $HOOKS$
 src/lib/registry/lib/                       → $LIB$
 src/lib/preview/               local-only preview harness, never shipped
 src/routes/preview/            /preview (primitives), /preview/component (composed)
+src/routes/inventory/          /inventory — table generated from registry.json
 static/r/styles/luma/          build output (committed) — nova/ is the same build, second path
 ```
+
+`ui/` has one rule: **the path under it is the consumer path**. `ui/others/` is the single exception — a workspace-only folder for rarely used primitives (the unbundled niche set plus `kbd`, which only arrives through `tooltip`), so the source tree stays readable without changing what anyone installs. Moving something in or out of it is a pure file move: item targets are pinned explicitly, and `normalize-import` removes the segment from the built JSON.
 
 ## Conventions
 
 - **Imports across an item boundary are aliased** (`$lib/registry/ui/button.svelte`); siblings inside one item are relative (`./dialog-overlay.svelte`). Only the aliased roots get rewritten into `$UI$`/`$UTILS$`/… — a relative cross-item import would ship broken.
 - **One file ⇒ flat target.** `ui/button.svelte` installs as `ui/button.svelte`. Two or more files ⇒ the builder keeps a folder (`dialog/dialog-content.svelte`) and a barrel.
+- **Workspace-only folders** live under `ui/` (`ui/others/`) and are stripped at build time by `scripts/normalize-import.mjs`. Its `WORKSPACE_ONLY` set holds folder names, not paths — nested parking needs each level listed (`others/experimental` → `{ "others", "experimental" }`), because a name only matches directly after a placeholder, never mid-path.
 - **A composed component takes the plain name; its primitive becomes `<name>-primitive`** (`alert` + `alert-primitive`) with targets pinned to the original folder, so `$UI$/alert/alert.svelte` keeps resolving.
 - **`local:` for every intra-registry dependency.** Bare names would resolve against whatever registry the consumer has configured.
 - **Status colours come from the `theme` item.** `-error`, `-success`, `-info`, `-warning` utilities only exist once it's installed, so any item using them declares `local:theme`.

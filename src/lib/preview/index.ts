@@ -1,10 +1,17 @@
 import type { Component } from "svelte";
 
+import AccordionComponent from "./components/accordion.svelte";
 import AlertComponent from "./components/alert.svelte";
 import AlertDialogComponent from "./components/alert-dialog.svelte";
+import AvatarComponent from "./components/avatar.svelte";
 import CardComponent from "./components/card.svelte";
+import CollapsibleComponent from "./components/collapsible.svelte";
 import DialogComponent from "./components/dialog.svelte";
 import DrawerComponent from "./components/drawer.svelte";
+import EmptyComponent from "./components/empty.svelte";
+import FieldComponent from "./components/field.svelte";
+import ScrollAreaComponent from "./components/scroll-area.svelte";
+import TooltipComponent from "./components/tooltip.svelte";
 import Alert from "./demos/alert.svelte";
 import Avatar from "./demos/avatar.svelte";
 import Badge from "./demos/badge.svelte";
@@ -42,17 +49,37 @@ export const demoSlugs = Object.keys(demos).sort();
 
 /** Composed component name -> demo component. Add a file under `components/` and register it here. */
 export const componentDemos: Record<string, Component> = {
+	accordion: AccordionComponent,
 	alert: AlertComponent,
 	"alert-dialog": AlertDialogComponent,
+	avatar: AvatarComponent,
 	card: CardComponent,
+	collapsible: CollapsibleComponent,
 	dialog: DialogComponent,
-	drawer: DrawerComponent
+	drawer: DrawerComponent,
+	empty: EmptyComponent,
+	field: FieldComponent,
+	"scroll-area": ScrollAreaComponent,
+	tooltip: TooltipComponent
 };
 
 export const componentSlugs = Object.keys(componentDemos).sort();
 
 /** Every `registry:component` this repo ships (see registry.json). */
-export const allComponents = ["alert", "alert-dialog", "card", "dialog", "drawer"];
+export const allComponents = [
+	"accordion",
+	"alert",
+	"alert-dialog",
+	"avatar",
+	"card",
+	"collapsible",
+	"dialog",
+	"drawer",
+	"empty",
+	"field",
+	"scroll-area",
+	"tooltip"
+];
 
 /** Every `registry:ui` primitive this repo ships (see registry.json). */
 export const allPrimitives = [

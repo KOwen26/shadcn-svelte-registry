@@ -1,30 +1,17 @@
 {
 	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
 	"name": "collapsible",
-	"type": "registry:ui",
-	"devDependencies": [
-		"bits-ui@^2.22.0"
+	"title": "Collapsible",
+	"type": "registry:component",
+	"description": "Trigger plus expandable content, with a bindable open state.",
+	"registryDependencies": [
+		"./collapsible-primitive.json"
 	],
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\n\tlet { ref = $bindable(null), ...restProps }: CollapsiblePrimitive.ContentProps = $props();\n</script>\n\n<CollapsiblePrimitive.Content bind:ref data-slot=\"collapsible-content\" {...restProps} />\n",
-			"type": "registry:file",
-			"target": "collapsible/collapsible-content.svelte"
-		},
-		{
-			"content": "<script lang=\"ts\">\n\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\n\tlet { ref = $bindable(null), ...restProps }: CollapsiblePrimitive.TriggerProps = $props();\n</script>\n\n<CollapsiblePrimitive.Trigger bind:ref data-slot=\"collapsible-trigger\" {...restProps} />\n",
-			"type": "registry:file",
-			"target": "collapsible/collapsible-trigger.svelte"
-		},
-		{
-			"content": "<script lang=\"ts\">\n\timport { Collapsible as CollapsiblePrimitive } from \"bits-ui\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\topen = $bindable(false),\n\t\t...restProps\n\t}: CollapsiblePrimitive.RootProps = $props();\n</script>\n\n<CollapsiblePrimitive.Root bind:ref bind:open data-slot=\"collapsible\" {...restProps} />\n",
-			"type": "registry:file",
-			"target": "collapsible/collapsible.svelte"
-		},
-		{
-			"content": "import Content from \"./collapsible-content.svelte\";\nimport Trigger from \"./collapsible-trigger.svelte\";\nimport Root from \"./collapsible.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tTrigger,\n\t//\n\tRoot as Collapsible,\n\tContent as CollapsibleContent,\n\tTrigger as CollapsibleTrigger,\n};\n",
-			"type": "registry:file",
-			"target": "collapsible/index.ts"
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport CollapsibleRoot from \"$UI$/collapsible/collapsible.svelte\";\n\timport CollapsibleContent from \"$UI$/collapsible/collapsible-content.svelte\";\n\timport CollapsibleTrigger from \"$UI$/collapsible/collapsible-trigger.svelte\";\n\timport type { Snippet } from \"svelte\";\n\n\tlet {\n\t\topen = $bindable(false),\n\t\ttrigger,\n\t\tchildren,\n\t\tclass: className,\n\t\t...restProps\n\t}: {\n\t\topen?: boolean;\n\t\ttrigger: Snippet<[Record<string, unknown>]>;\n\t\tchildren?: Snippet;\n\t\tclass?: string;\n\t} = $props();\n</script>\n\n<CollapsibleRoot bind:open class={cn(className)} {...restProps}>\n\t<CollapsibleTrigger>\n\t\t{#snippet child({ props })}\n\t\t\t{@render trigger(props)}\n\t\t{/snippet}\n\t</CollapsibleTrigger>\n\t<CollapsibleContent>\n\t\t{@render children?.()}\n\t</CollapsibleContent>\n</CollapsibleRoot>",
+			"type": "registry:component",
+			"target": "collapsible.svelte"
 		}
 	]
 }

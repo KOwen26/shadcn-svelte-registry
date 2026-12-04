@@ -14,7 +14,7 @@
 		"./separator.json",
 		"./sheet.json",
 		"./skeleton.json",
-		"./tooltip.json"
+		"./tooltip-primitive.json"
 	],
 	"files": [
 		{

@@ -25,14 +25,14 @@
 		"relativeUrl": "use-highlighted-code.json"
 	},
 	{
-		"name": "accordion",
+		"name": "accordion-primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"@lucide/svelte@^1.86.0",
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "accordion.json"
+		"relativeUrl": "accordion-primitive.json"
 	},
 	{
 		"name": "alert-primitive",
@@ -68,13 +68,14 @@
 		"relativeUrl": "aspect-ratio.json"
 	},
 	{
-		"name": "avatar",
+		"name": "avatar-primitive",
+		"title": "avatar primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "avatar.json"
+		"relativeUrl": "avatar-primitive.json"
 	},
 	{
 		"name": "badge",
@@ -185,13 +186,13 @@
 		"relativeUrl": "code-block.json"
 	},
 	{
-		"name": "collapsible",
+		"name": "collapsible-primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "collapsible.json"
+		"relativeUrl": "collapsible-primitive.json"
 	},
 	{
 		"name": "command",
@@ -252,16 +253,18 @@
 		"relativeUrl": "dropdown-menu.json"
 	},
 	{
-		"name": "empty",
+		"name": "empty-primitive",
+		"title": "empty primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"tailwind-variants@^3.3.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "empty.json"
+		"relativeUrl": "empty-primitive.json"
 	},
 	{
-		"name": "field",
+		"name": "field-primitive",
+		"title": "field primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"tailwind-variants@^3.3.0"
@@ -271,7 +274,7 @@
 			"local:separator",
 			"local:theme"
 		],
-		"relativeUrl": "field.json"
+		"relativeUrl": "field-primitive.json"
 	},
 	{
 		"name": "hover-card",
@@ -441,13 +444,14 @@
 		"relativeUrl": "resizable.json"
 	},
 	{
-		"name": "scroll-area",
+		"name": "scroll-area-primitive",
+		"title": "scroll-area primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "scroll-area.json"
+		"relativeUrl": "scroll-area-primitive.json"
 	},
 	{
 		"name": "select",
@@ -498,7 +502,7 @@
 			"local:separator",
 			"local:sheet",
 			"local:skeleton",
-			"local:tooltip"
+			"local:tooltip-primitive"
 		],
 		"relativeUrl": "sidebar.json"
 	},
@@ -598,13 +602,14 @@
 		"relativeUrl": "toggle-group.json"
 	},
 	{
-		"name": "tooltip",
+		"name": "tooltip-primitive",
+		"title": "tooltip primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "tooltip.json"
+		"relativeUrl": "tooltip-primitive.json"
 	},
 	{
 		"name": "alert",
@@ -829,5 +834,77 @@
 			"local:tooltip"
 		],
 		"relativeUrl": "bundle-overlays.json"
+	},
+	{
+		"name": "field",
+		"title": "Field",
+		"type": "registry:component",
+		"description": "Label, control, description and error wiring in one component.",
+		"registryDependencies": [
+			"local:field-primitive"
+		],
+		"relativeUrl": "field.json"
+	},
+	{
+		"name": "tooltip",
+		"title": "Tooltip",
+		"type": "registry:component",
+		"description": "One-component tooltip: provider, trigger and content, optional keyboard hint.",
+		"registryDependencies": [
+			"local:tooltip-primitive",
+			"local:kbd"
+		],
+		"relativeUrl": "tooltip.json"
+	},
+	{
+		"name": "empty",
+		"title": "Empty",
+		"type": "registry:component",
+		"description": "Empty state with icon, title, description and action.",
+		"registryDependencies": [
+			"local:empty-primitive"
+		],
+		"relativeUrl": "empty.json"
+	},
+	{
+		"name": "avatar",
+		"title": "Avatar",
+		"type": "registry:component",
+		"description": "Image, initials fallback and a status dot in one component.",
+		"registryDependencies": [
+			"local:avatar-primitive",
+			"local:theme"
+		],
+		"relativeUrl": "avatar.json"
+	},
+	{
+		"name": "scroll-area",
+		"title": "Scroll area",
+		"type": "registry:component",
+		"description": "Scroll area with a sensible max-height and orientation.",
+		"registryDependencies": [
+			"local:scroll-area-primitive"
+		],
+		"relativeUrl": "scroll-area.json"
+	},
+	{
+		"name": "accordion",
+		"title": "Accordion",
+		"type": "registry:component",
+		"description": "Data-driven accordion: pass items, get triggers and panels.",
+		"registryDependencies": [
+			"local:accordion-primitive"
+		],
+		"relativeUrl": "accordion.json"
+	},
+	{
+		"name": "collapsible",
+		"title": "Collapsible",
+		"type": "registry:component",
+		"description": "Trigger plus expandable content, with a bindable open state.",
+		"registryDependencies": [
+			"local:collapsible-primitive"
+		],
+		"relativeUrl": "collapsible.json"
 	}
 ]

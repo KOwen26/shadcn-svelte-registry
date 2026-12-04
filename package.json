@@ -34,7 +34,7 @@
 		"prepack": "svelte-kit sync && svelte-package && publint",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"build:registry": "shadcn-svelte registry build --output static/r/styles/luma && shadcn-svelte registry build --output static/r/styles/nova"
+		"build:registry": "shadcn-svelte registry build --output static/r/styles/luma && shadcn-svelte registry build --output static/r/styles/nova && node scripts/normalize-import.mjs static/r/styles"
 	},
 	"devDependencies": {
 		"@fontsource-variable/dm-sans": "^5.3.0",

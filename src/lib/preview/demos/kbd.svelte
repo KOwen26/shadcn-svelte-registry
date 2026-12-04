@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Kbd from "$lib/registry/ui/kbd/kbd.svelte";
-	import KbdGroup from "$lib/registry/ui/kbd/kbd-group.svelte";
+	import Kbd from "$lib/registry/ui/others/kbd/kbd.svelte";
+	import KbdGroup from "$lib/registry/ui/others/kbd/kbd-group.svelte";
 </script>
 
 <div class="flex flex-wrap items-center gap-3">
