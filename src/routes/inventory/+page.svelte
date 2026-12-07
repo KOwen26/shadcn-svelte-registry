@@ -12,6 +12,8 @@
 		files: { path: string; type: string; target?: string }[];
 	};
 
+	const REGISTRY_BASE = "https://kowen26.github.io/shadcn-svelte-registry/r";
+
 	const items = (registryJson.items as RegistryItem[]).filter((item) => item.type !== "registry:style");
 
 	const bundleItems = (registryJson.items as RegistryItem[]).filter((item) => item.name.startsWith("bundle-"));
@@ -74,6 +76,33 @@
 			membership.get(name)![direct.has(name) ? "direct" : "reached"].push(id);
 		}
 	}
+
+	const bundleRows = bundleItems.map((bundle) => {
+		const id = bundle.name.replace(/^bundle-/, "").replace(/^\d+-/, "");
+		const direct = new Set((bundle.registryDependencies ?? []).map(norm));
+		const seen = new Set<string>();
+		const stack = [...direct];
+		while (stack.length) {
+			const current = stack.pop()!;
+			if (seen.has(current)) continue;
+			seen.add(current);
+			const next = items.find((item) => item.name === current);
+			for (const dep of next?.registryDependencies ?? []) stack.push(norm(dep));
+		}
+		const files = [...seen].reduce(
+			(total, name) => total + (items.find((item) => item.name === name)?.files.length ?? 0),
+			0
+		);
+
+		return {
+			name: bundle.name,
+			id,
+			direct: direct.size,
+			items: seen.size,
+			files,
+			command: `npx shadcn-svelte add ${REGISTRY_BASE}/styles/luma/${bundle.name}.json`
+		};
+	});
 
 	type Kind = "primitive" | "composed" | "hook" | "lib";
 
@@ -165,6 +194,25 @@
 			· {rows.length} installable items · {bundleItems.length} bundles
 		</p>
 	</header>
+
+	<section class="mb-8">
+		<h2 class="mb-3 text-sm font-medium">Bundles</h2>
+		<ul class="grid gap-2">
+			{#each bundleRows as bundle (bundle.name)}
+				<li class="rounded-xl border p-3">
+					<div class="flex flex-wrap items-baseline justify-between gap-2">
+						<span class="font-mono text-xs">{bundle.name}</span>
+						<span class="text-muted-foreground text-xs">
+							{bundle.direct} direct · {bundle.items} items · {bundle.files} files
+						</span>
+					</div>
+					<code class="text-muted-foreground mt-2 block overflow-x-auto text-xs whitespace-nowrap">
+						{bundle.command}
+					</code>
+				</li>
+			{/each}
+		</ul>
+	</section>
 
 	<div class="mb-4 flex flex-wrap items-end gap-3">
 		<label class="grid gap-1 text-xs">

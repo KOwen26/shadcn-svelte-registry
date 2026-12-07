@@ -52,6 +52,21 @@ A bundle is a meta-item — `type: "registry:style"`, `files: []`, and a `regist
 | `bundle-layout` | 4 | 16 items | 64 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
 | `bundle-components` | 5 | 14 items | 57 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
 
+Install any of them by URL:
+
+```bash
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-01-core.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-forms.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-overlays.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-data-and-visual.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-content-display.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-menu.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-layout.json
+npx shadcn-svelte add https://kowen26.github.io/shadcn-svelte-registry/r/styles/luma/bundle-components.json
+```
+
+The same commands, with live counts and the current registry base, are on `/inventory`.
+
 ### `bundle-01-core` — 45 items / 254 files
 
 ```
