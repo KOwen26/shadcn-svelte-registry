@@ -4,17 +4,17 @@
 	"type": "registry:ui",
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLElement>> = $props();\n</script>\n\n<kbd\n\tbind:this={ref}\n\tdata-slot=\"kbd-group\"\n\tclass={cn(\"gap-1 inline-flex items-center\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</kbd>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn, type WithElementRef } from \"$UTILS$.js\";\n\n    let {\n        ref = $bindable(null),\n        class: className,\n        children,\n        ...restProps\n    }: WithElementRef<HTMLAttributes<HTMLElement>> = $props();\n</script>\n\n<kbd\n    bind:this={ref}\n    data-slot=\"kbd-group\"\n    class={cn(\"inline-flex items-center gap-1\", className)}\n    {...restProps}\n>\n    {@render children?.()}\n</kbd>\n",
 			"type": "registry:file",
 			"target": "kbd/kbd-group.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLElement>> = $props();\n</script>\n\n<kbd\n\tbind:this={ref}\n\tdata-slot=\"kbd\"\n\tclass={cn(\n\t\t\"bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 h-5.5 w-fit min-w-5.5 gap-1 rounded-lg px-1.5 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 in-data-[slot=input-group]:bg-input pointer-events-none inline-flex items-center justify-center select-none\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</kbd>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn, type WithElementRef } from \"$UTILS$.js\";\n\n    let {\n        ref = $bindable(null),\n        class: className,\n        children,\n        ...restProps\n    }: WithElementRef<HTMLAttributes<HTMLElement>> = $props();\n</script>\n\n<kbd\n    bind:this={ref}\n    data-slot=\"kbd\"\n    class={cn(\n        \"pointer-events-none inline-flex h-5.5 w-fit min-w-5.5 items-center justify-center gap-1 rounded-lg bg-muted px-1.5 font-sans text-xs font-medium text-muted-foreground select-none in-data-[slot=input-group]:bg-input in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 [&_svg:not([class*='size-'])]:size-3\",\n        className\n    )}\n    {...restProps}\n>\n    {@render children?.()}\n</kbd>\n",
 			"type": "registry:file",
 			"target": "kbd/kbd.svelte"
 		},
 		{
-			"content": "import Group from \"./kbd-group.svelte\";\nimport Root from \"./kbd.svelte\";\n\nexport {\n\tRoot,\n\tGroup,\n\t//\n\tRoot as Kbd,\n\tGroup as KbdGroup,\n};\n",
+			"content": "import Group from \"./kbd-group.svelte\";\nimport Root from \"./kbd.svelte\";\n\nexport {\n    Root,\n    Group,\n    //\n    Root as Kbd,\n    Group as KbdGroup,\n};\n",
 			"type": "registry:file",
 			"target": "kbd/index.ts"
 		}

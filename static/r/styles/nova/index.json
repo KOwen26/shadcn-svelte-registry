@@ -391,13 +391,13 @@
 		"relativeUrl": "pagination.json"
 	},
 	{
-		"name": "popover",
+		"name": "popover-primitive",
 		"type": "registry:ui",
 		"devDependencies": [
 			"bits-ui@^2.22.0"
 		],
 		"registryDependencies": [],
-		"relativeUrl": "popover.json"
+		"relativeUrl": "popover-primitive.json"
 	},
 	{
 		"name": "progress",
@@ -746,6 +746,49 @@
 			"local:collapsible-primitive"
 		],
 		"relativeUrl": "collapsible.json"
+	},
+	{
+		"name": "sidebar-menu",
+		"title": "Sidebar Menu",
+		"type": "registry:component",
+		"description": "Sidebar menu rows from an items array: icons, hrefs, active state, badges and nested sub-rows, collapsible or in a flyout popover.",
+		"registryDependencies": [
+			"local:sidebar",
+			"local:collapsible-primitive",
+			"local:flex-render",
+			"local:icons",
+			"local:popover-primitive"
+		],
+		"relativeUrl": "sidebar-menu.json"
+	},
+	{
+		"name": "flex-render",
+		"title": "Flex Render",
+		"type": "registry:component",
+		"description": "Render content that may be text, a component or a snippet — picked at runtime from data, with no table typing.",
+		"registryDependencies": [],
+		"relativeUrl": "flex-render.json"
+	},
+	{
+		"name": "popover",
+		"title": "Popover",
+		"type": "registry:component",
+		"description": "Popover with a trigger, optional title and description, content, footer and a close action.",
+		"registryDependencies": [
+			"local:popover-primitive",
+			"local:button"
+		],
+		"relativeUrl": "popover.json"
+	},
+	{
+		"name": "sidebar-group",
+		"title": "Sidebar Group",
+		"type": "registry:component",
+		"description": "Labelled section of a sidebar: optional label and hover action around your menu.",
+		"registryDependencies": [
+			"local:sidebar"
+		],
+		"relativeUrl": "sidebar-group.json"
 	},
 	{
 		"name": "icons",

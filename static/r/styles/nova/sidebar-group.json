@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "sidebar-group",
+	"title": "Sidebar Group",
+	"type": "registry:component",
+	"description": "Labelled section of a sidebar: optional label and hover action around your menu.",
+	"registryDependencies": [
+		"./sidebar.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n    import type { Snippet } from \"svelte\";\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import GroupAction from \"$UI$/sidebar/sidebar-group-action.svelte\";\n    import GroupContent from \"$UI$/sidebar/sidebar-group-content.svelte\";\n    import GroupLabel from \"$UI$/sidebar/sidebar-group-label.svelte\";\n    import Group from \"$UI$/sidebar/sidebar-group.svelte\";\n    import { cn } from \"$UTILS$.js\";\n\n    let {\n        label,\n        action,\n        children,\n        class: className,\n        ...restProps\n    }: HTMLAttributes<HTMLDivElement> & {\n        label?: string;\n        action?: Snippet;\n        children?: Snippet;\n        class?: string;\n    } = $props();\n</script>\n\n<Group class={cn(className)} {...restProps}>\n    {#if label}\n        <GroupLabel>{label}</GroupLabel>\n    {/if}\n    {#if action}\n        <GroupAction>{@render action()}</GroupAction>\n    {/if}\n    {#if children}\n        <GroupContent>{@render children()}</GroupContent>\n    {/if}\n</Group>\n",
+			"type": "registry:component",
+			"target": "sidebar/sidebar-group.svelte"
+		}
+	]
+}

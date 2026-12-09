@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "flex-render",
+	"title": "Flex Render",
+	"type": "registry:component",
+	"description": "Render content that may be text, a component or a snippet — picked at runtime from data, with no table typing.",
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n    import type { Component, ComponentProps, Snippet } from \"svelte\";\n\n    /** Marks a component for `FlexRender`, so it can be told apart from a snippet. */\n    export class RenderComponentConfig<TComponent extends Component<any, any, any>> {\n        component: TComponent;\n        props?: ComponentProps<TComponent>;\n\n        constructor(component: TComponent, props?: ComponentProps<TComponent>) {\n            this.component = component;\n            this.props = props;\n        }\n    }\n\n    /** Marks a snippet for `FlexRender`, so it can be told apart from a component. */\n    export class RenderSnippetConfig<TProps = Record<string, unknown>> {\n        snippet: Snippet<[TProps]>;\n        params?: TProps;\n\n        constructor(snippet: Snippet<[TProps]>, params?: TProps) {\n            this.snippet = snippet;\n            this.params = params;\n        }\n    }\n\n    /** Renders `component` with `props`. Use `renderSnippet` for snippets. */\n    export function renderComponent<TComponent extends Component<any, any, any>>(\n        component: TComponent,\n        props?: ComponentProps<TComponent>\n    ) {\n        return new RenderComponentConfig(component, props);\n    }\n\n    /** Renders `snippet` with `params`. Use `renderComponent` for components. */\n    export function renderSnippet<TProps>(snippet: Snippet<[TProps]>, params?: TProps) {\n        return new RenderSnippetConfig(snippet, params);\n    }\n\n    export type Renderable =\n        | string\n        | number\n        | RenderComponentConfig<any>\n        | RenderSnippetConfig<any>\n        | undefined;\n\n    /** Static content, a marker instance, or a function of the context returning either. */\n    export type FlexContent<Ctx> = Renderable | ((context: Ctx) => Renderable);\n</script>\n\n<script lang=\"ts\" generics=\"Ctx = Record<string, unknown>\">\n    let {\n        content,\n        context = {} as Ctx,\n    }: {\n        content?: FlexContent<Ctx>;\n        context?: Ctx;\n    } = $props();\n\n    const value = $derived(typeof content === \"function\" ? content(context) : content);\n</script>\n\n{#if typeof value === \"string\" || typeof value === \"number\"}\n    {value}\n{:else if value instanceof RenderComponentConfig}\n    {@const Component = value.component}\n\n    <Component {...value.props} />\n{:else if value instanceof RenderSnippetConfig}\n    {@render value.snippet(value.params as never)}\n{/if}\n",
+			"type": "registry:component",
+			"target": "flex-render.svelte"
+		}
+	]
+}

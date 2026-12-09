@@ -7,27 +7,27 @@
 	],
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\timport { cn, type WithoutChildrenOrChild } from \"$UTILS$.js\";\n\timport HoverCardPortal from \"./hover-card-portal.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tside = \"bottom\",\n\t\tsideOffset = 4,\n\t\talign = \"center\",\n\t\tportalProps,\n\t\t...restProps\n\t}: HoverCardPrimitive.ContentProps & {\n\t\tportalProps?: WithoutChildrenOrChild<ComponentProps<typeof HoverCardPortal>>;\n\t} = $props();\n</script>\n\n<HoverCardPortal {...portalProps}>\n\t<HoverCardPrimitive.Content\n\t\tbind:ref\n\t\tdata-slot=\"hover-card-content\"\n\t\t{side}\n\t\t{sideOffset}\n\t\t{align}\n\t\tclass={cn(\n\t\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/5 dark:ring-foreground/10 bg-popover text-popover-foreground w-72 rounded-3xl p-4 text-sm shadow-lg ring-1 duration-100 z-50 origin-(--bits-link-preview-content-transform-origin) outline-hidden\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t/>\n</HoverCardPortal>\n",
+			"content": "<script lang=\"ts\">\n    import type { ComponentProps } from \"svelte\";\n\n    import HoverCardPortal from \"./hover-card-portal.svelte\";\n\n    import { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n    import { cn, type WithoutChildrenOrChild } from \"$UTILS$.js\";\n\n    let {\n        ref = $bindable(null),\n        class: className,\n        side = \"bottom\",\n        sideOffset = 4,\n        align = \"center\",\n        portalProps,\n        ...restProps\n    }: HoverCardPrimitive.ContentProps & {\n        portalProps?: WithoutChildrenOrChild<ComponentProps<typeof HoverCardPortal>>;\n    } = $props();\n</script>\n\n<HoverCardPortal {...portalProps}>\n    <HoverCardPrimitive.Content\n        bind:ref\n        data-slot=\"hover-card-content\"\n        {side}\n        {sideOffset}\n        {align}\n        class={cn(\n            \"z-50 w-72 origin-(--bits-link-preview-content-transform-origin) rounded-3xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/5 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95\",\n            className\n        )}\n        {...restProps}\n    />\n</HoverCardPortal>\n",
 			"type": "registry:file",
 			"target": "hover-card/hover-card-content.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n\tlet { ...restProps }: HoverCardPrimitive.PortalProps = $props();\n</script>\n\n<HoverCardPrimitive.Portal {...restProps} />\n",
+			"content": "<script lang=\"ts\">\n    import { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n    let { ...restProps }: HoverCardPrimitive.PortalProps = $props();\n</script>\n\n<HoverCardPrimitive.Portal {...restProps} />\n",
 			"type": "registry:file",
 			"target": "hover-card/hover-card-portal.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n\tlet { ref = $bindable(null), ...restProps }: HoverCardPrimitive.TriggerProps = $props();\n</script>\n\n<HoverCardPrimitive.Trigger bind:ref data-slot=\"hover-card-trigger\" {...restProps} />\n",
+			"content": "<script lang=\"ts\">\n    import { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n    let { ref = $bindable(null), ...restProps }: HoverCardPrimitive.TriggerProps = $props();\n</script>\n\n<HoverCardPrimitive.Trigger bind:ref data-slot=\"hover-card-trigger\" {...restProps} />\n",
 			"type": "registry:file",
 			"target": "hover-card/hover-card-trigger.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n\tlet { open = $bindable(false), ...restProps }: HoverCardPrimitive.RootProps = $props();\n</script>\n\n<HoverCardPrimitive.Root bind:open {...restProps} />\n",
+			"content": "<script lang=\"ts\">\n    import { LinkPreview as HoverCardPrimitive } from \"bits-ui\";\n\n    let { open = $bindable(false), ...restProps }: HoverCardPrimitive.RootProps = $props();\n</script>\n\n<HoverCardPrimitive.Root bind:open {...restProps} />\n",
 			"type": "registry:file",
 			"target": "hover-card/hover-card.svelte"
 		},
 		{
-			"content": "import Content from \"./hover-card-content.svelte\";\nimport Portal from \"./hover-card-portal.svelte\";\nimport Trigger from \"./hover-card-trigger.svelte\";\nimport Root from \"./hover-card.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tTrigger,\n\tPortal,\n\tRoot as HoverCard,\n\tContent as HoverCardContent,\n\tTrigger as HoverCardTrigger,\n\tPortal as HoverCardPortal,\n};\n",
+			"content": "import Content from \"./hover-card-content.svelte\";\nimport Portal from \"./hover-card-portal.svelte\";\nimport Trigger from \"./hover-card-trigger.svelte\";\nimport Root from \"./hover-card.svelte\";\n\nexport {\n    Root,\n    Content,\n    Trigger,\n    Portal,\n    Root as HoverCard,\n    Content as HoverCardContent,\n    Trigger as HoverCardTrigger,\n    Portal as HoverCardPortal,\n};\n",
 			"type": "registry:file",
 			"target": "hover-card/index.ts"
 		}

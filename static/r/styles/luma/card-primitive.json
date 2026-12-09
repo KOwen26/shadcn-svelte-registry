@@ -4,42 +4,42 @@
 	"type": "registry:ui",
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card-action\"\n\tclass={cn(\"col-start-2 row-span-2 row-start-1 self-start justify-self-end\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n    data-slot=\"card-action\"\n    class={cn(\"col-start-2 row-span-2 row-start-1 self-start justify-self-end\", className)}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-action.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div data-slot=\"card-content\" class={cn(\"px-6\", className)} {...restProps}>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div data-slot=\"card-content\" class={cn(\"px-6\", className)} {...restProps}>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-content.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLParagraphElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card-description\"\n\tclass={cn(\"text-muted-foreground text-sm\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let {\n        class: className,\n        children,\n        ...restProps\n    }: HTMLAttributes<HTMLParagraphElement> = $props();\n</script>\n\n<div\n    data-slot=\"card-description\"\n    class={cn(\"text-sm text-muted-foreground\", className)}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-description.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card-footer\"\n\tclass={cn(\"flex items-center px-6 [.border-t]:pt-6\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n    data-slot=\"card-footer\"\n    class={cn(\"flex items-center px-6 [.border-t]:pt-6\", className)}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-footer.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card-header\"\n\tclass={cn(\n\t\t\"@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n    data-slot=\"card-header\"\n    class={cn(\n        \"@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6\",\n        className\n    )}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-header.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLHeadingElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card-title\"\n\tclass={cn(\"cn-font-heading leading-none font-semibold\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLHeadingElement> = $props();\n</script>\n\n<div\n    data-slot=\"card-title\"\n    class={cn(\"cn-font-heading leading-none font-semibold\", className)}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card-title.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"card\"\n\tclass={cn(\n\t\t\"bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</div>\n",
+			"content": "<script lang=\"ts\">\n    import type { HTMLAttributes } from \"svelte/elements\";\n\n    import { cn } from \"$UTILS$.js\";\n\n    let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n    data-slot=\"card\"\n    class={cn(\n        \"flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm\",\n        className\n    )}\n    {...restProps}\n>\n    {@render children?.()}\n</div>\n",
 			"type": "registry:file",
 			"target": "card/card.svelte"
 		},
 		{
-			"content": "import Card from \"./card.svelte\";\nimport CardHeader from \"./card-header.svelte\";\nimport CardTitle from \"./card-title.svelte\";\nimport CardDescription from \"./card-description.svelte\";\nimport CardAction from \"./card-action.svelte\";\nimport CardFooter from \"./card-footer.svelte\";\nimport CardContent from \"./card-content.svelte\";\n\nexport {\n\tCard,\n\tCardHeader,\n\tCardTitle,\n\tCardDescription,\n\tCardAction,\n\tCardFooter,\n\tCardContent,\n\tCard as Root,\n\tCardHeader as Header,\n\tCardTitle as Title,\n\tCardDescription as Description,\n\tCardAction as Action,\n\tCardFooter as Footer,\n\tCardContent as Content,\n};\n",
+			"content": "import CardAction from \"./card-action.svelte\";\nimport CardContent from \"./card-content.svelte\";\nimport CardDescription from \"./card-description.svelte\";\nimport CardFooter from \"./card-footer.svelte\";\nimport CardHeader from \"./card-header.svelte\";\nimport CardTitle from \"./card-title.svelte\";\nimport Card from \"./card.svelte\";\n\nexport {\n    Card,\n    CardHeader,\n    CardTitle,\n    CardDescription,\n    CardAction,\n    CardFooter,\n    CardContent,\n    Card as Root,\n    CardHeader as Header,\n    CardTitle as Title,\n    CardDescription as Description,\n    CardAction as Action,\n    CardFooter as Footer,\n    CardContent as Content,\n};\n",
 			"type": "registry:file",
 			"target": "card/index.ts"
 		}

@@ -4,7 +4,7 @@
 	"type": "registry:hook",
 	"files": [
 		{
-			"content": "import { MediaQuery } from \"svelte/reactivity\";\n\nconst DEFAULT_MOBILE_BREAKPOINT = 768;\n\nexport class IsMobile extends MediaQuery {\n\tconstructor(breakpoint: number = DEFAULT_MOBILE_BREAKPOINT) {\n\t\tsuper(`max-width: ${breakpoint - 1}px`);\n\t}\n}\n",
+			"content": "import { MediaQuery } from \"svelte/reactivity\";\n\nconst DEFAULT_MOBILE_BREAKPOINT = 768;\n\n/**\n * Reactive `max-width` test that is safe to construct during SSR.\n *\n * `MediaQuery` calls `window.matchMedia` in its constructor, so it must not run on\n * the server — the query is only created in the browser. `current` stays `false`\n * until after hydration, so the first client render matches the server's HTML\n * instead of swapping the desktop sidebar for the mobile sheet mid-hydration.\n */\nexport class IsMobile {\n    #query: MediaQuery | null = null;\n    #ready = $state(false);\n\n    constructor(breakpoint: number = DEFAULT_MOBILE_BREAKPOINT) {\n        if (typeof window === \"undefined\") return;\n\n        this.#query = new MediaQuery(`max-width: ${breakpoint - 1}px`);\n        queueMicrotask(() => {\n            this.#ready = true;\n        });\n    }\n\n    get current(): boolean {\n        return this.#ready ? (this.#query?.current ?? false) : false;\n    }\n}\n",
 			"type": "registry:hook",
 			"target": "is-mobile.svelte.ts"
 		}
