@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://lefthook.dev/schema.json
+# Run `pnpm exec lefthook install` after cloning to enable the hooks.
+glob_matcher: doublestar
+
+pre-commit:
+    jobs:
+        # Format staged files with rsvelte (oxfmt + Svelte formatter), then re-stage.
+        - name: format
+          glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte,json,jsonc,css,md,html,yml,yaml}"
+          run: pnpm exec rsvelte format --no-error-on-unmatched-pattern {staged_files}
+          stage_fixed: true
+
+        # Lint and autofix staged files with rsvelte (oxlint + Svelte rules).
+        - name: lint
+          glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte}"
+          run: pnpm exec rsvelte lint --fix {staged_files}
+          stage_fixed: true
+
+# Same as pre-commit, but over every file changed on the branch since it
+# diverged from origin/main (fetch it first). Fixes the files.
+style-diff-main:
+    files: git diff --name-only --diff-filter=ACMR origin/main...HEAD
+    jobs:
+        - name: format
+          glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte,json,jsonc,css,md,html,yml,yaml}"
+          run: pnpm exec rsvelte format --no-error-on-unmatched-pattern {files}
+
+        - name: lint
+          glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte}"
+          run: pnpm exec rsvelte lint --fix {files}

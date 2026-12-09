@@ -1,2697 +1,2539 @@
 {
-	"$schema": "https://shadcn-svelte.com/schema/registry.json",
-	"name": "acme",
-	"homepage": "https://acme.com",
-	"items": [
-		{
-			"name": "theme",
-			"type": "registry:style",
-			"title": "Semantic Colors",
-			"description": "Adds success, info, warning and error tokens (light and dark) plus their theme mappings.",
-			"registryDependencies": [],
-			"cssVars": {
-				"theme": {
-					"--color-success": "var(--success)",
-					"--color-success-foreground": "var(--success-foreground)",
-					"--color-info": "var(--info)",
-					"--color-info-foreground": "var(--info-foreground)",
-					"--color-warning": "var(--warning)",
-					"--color-warning-foreground": "var(--warning-foreground)",
-					"--color-error": "var(--error)",
-					"--color-error-foreground": "var(--error-foreground)"
-				},
-				"light": {
-					"--success": "oklch(0.55 0.13 155)",
-					"--success-foreground": "oklch(0.977 0.013 155)",
-					"--info": "oklch(0.55 0.134 242.749)",
-					"--info-foreground": "oklch(0.977 0.013 236.62)",
-					"--warning": "oklch(0.72 0.15 75)",
-					"--warning-foreground": "oklch(0.21 0.02 75)",
-					"--error": "oklch(0.577 0.245 27.325)",
-					"--error-foreground": "oklch(0.985 0 0)"
-				},
-				"dark": {
-					"--success": "oklch(0.68 0.13 155)",
-					"--success-foreground": "oklch(0.21 0.02 155)",
-					"--info": "oklch(0.68 0.12 242.749)",
-					"--info-foreground": "oklch(0.21 0.02 242.749)",
-					"--warning": "oklch(0.78 0.14 75)",
-					"--warning-foreground": "oklch(0.21 0.02 75)",
-					"--error": "oklch(0.704 0.191 22.216)",
-					"--error-foreground": "oklch(0.21 0.02 25)"
-				}
-			},
-			"files": []
-		},
-		{
-			"name": "is-mobile",
-			"type": "registry:hook",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/hooks/is-mobile.svelte.ts",
-					"type": "registry:hook"
-				}
-			]
-		},
-		{
-			"name": "use-highlighted-code",
-			"type": "registry:hook",
-			"registryDependencies": [
-				"local:highlighter"
-			],
-			"devDependencies": [
-				"shiki@^3.23.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/hooks/use-highlighted-code.svelte.ts",
-					"type": "registry:hook"
-				}
-			]
-		},
-		{
-			"name": "accordion-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/accordion/accordion-content.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/accordion/accordion-item.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-item.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/accordion/accordion-trigger.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/accordion/accordion.svelte",
-					"type": "registry:file",
-					"target": "accordion/accordion.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/accordion/index.ts",
-					"type": "registry:file",
-					"target": "accordion/index.ts"
-				}
-			]
-		},
-		{
-			"name": "alert-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/alert/alert-action.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-action.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert/alert-description.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert/alert-title.svelte",
-					"type": "registry:file",
-					"target": "alert/alert-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert/alert.svelte",
-					"type": "registry:file",
-					"target": "alert/alert.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert/index.ts",
-					"type": "registry:file",
-					"target": "alert/index.ts"
-				}
-			],
-			"title": "Alert Primitive",
-			"description": "Primitive alert with title, description and action slots."
-		},
-		{
-			"name": "alert-dialog-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-action.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-cancel.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-footer.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-header.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-media.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-overlay.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-portal.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/alert-dialog.svelte",
-					"type": "registry:file",
-					"target": "alert-dialog/alert-dialog.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/alert-dialog/index.ts",
-					"type": "registry:file",
-					"target": "alert-dialog/index.ts"
-				}
-			]
-		},
-		{
-			"name": "aspect-ratio",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/aspect-ratio.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "avatar-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/avatar/avatar-badge.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-badge.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/avatar-fallback.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-fallback.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/avatar-group-count.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-group-count.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/avatar-group.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-group.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/avatar-image.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar-image.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/avatar.svelte",
-					"type": "registry:file",
-					"target": "avatar/avatar.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/avatar/index.ts",
-					"type": "registry:file",
-					"target": "avatar/index.ts"
-				}
-			],
-			"title": "avatar primitive"
-		},
-		{
-			"name": "badge",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/badge.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "breadcrumb",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/breadcrumb.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/breadcrumb/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "button",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/button.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "button-group",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:separator"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/button-group/button-group-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/button-group/button-group-text.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/button-group/button-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/button-group/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "calendar",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"@internationalized/date@^3.12.4",
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-caption.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-cell.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-day.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-grid-body.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-grid-head.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-grid-row.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-grid.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-head-cell.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-month-select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-month.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-months.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-nav.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-next-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-prev-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar-year-select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/calendar.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/calendar/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "card-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/card/card-action.svelte",
-					"type": "registry:file",
-					"target": "card/card-action.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card-content.svelte",
-					"type": "registry:file",
-					"target": "card/card-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card-description.svelte",
-					"type": "registry:file",
-					"target": "card/card-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card-footer.svelte",
-					"type": "registry:file",
-					"target": "card/card-footer.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card-header.svelte",
-					"type": "registry:file",
-					"target": "card/card-header.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card-title.svelte",
-					"type": "registry:file",
-					"target": "card/card-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/card.svelte",
-					"type": "registry:file",
-					"target": "card/card.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/card/index.ts",
-					"type": "registry:file",
-					"target": "card/index.ts"
-				}
-			]
-		},
-		{
-			"name": "carousel",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"embla-carousel-svelte@^8.6.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/carousel/carousel-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/carousel-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/carousel-next.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/carousel-previous.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/carousel.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/context.ts",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/carousel/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "chart",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"layerchart@^2.15.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/chart/chart-container.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/chart/chart-style.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/chart/chart-tooltip.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/chart/chart-utils.ts",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/chart/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "checkbox",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/checkbox.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "code-block",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-actions.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-copy-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-footer.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-line.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block-title.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/code-block.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/code-block/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "collapsible-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/collapsible/collapsible-content.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/collapsible/collapsible-trigger.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/collapsible/collapsible.svelte",
-					"type": "registry:file",
-					"target": "collapsible/collapsible.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/collapsible/index.ts",
-					"type": "registry:file",
-					"target": "collapsible/index.ts"
-				}
-			]
-		},
-		{
-			"name": "command",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:dialog-primitive",
-				"local:icons",
-				"local:input-group"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/command/command-dialog.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-empty.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-input.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-link-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-list.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-loading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command-shortcut.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/command.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/command/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "context-menu",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-checkbox-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-group-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-label.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-radio-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-radio-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-shortcut.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-sub-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-sub-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-sub.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/context-menu.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/context-menu/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "dialog-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-close.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-close.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-content.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-description.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-footer.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-footer.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-header.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-header.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-overlay.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-overlay.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-portal.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-portal.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-title.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog-trigger.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/dialog.svelte",
-					"type": "registry:file",
-					"target": "dialog/dialog.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/dialog/index.ts",
-					"type": "registry:file",
-					"target": "dialog/index.ts"
-				}
-			]
-		},
-		{
-			"name": "drawer-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"vaul-svelte@1.0.0-next.7"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-close.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-close.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-content.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-description.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-footer.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-footer.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-header.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-header.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-nested.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-nested.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-overlay.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-overlay.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-portal.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-portal.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-title.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer-trigger.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/drawer.svelte",
-					"type": "registry:file",
-					"target": "drawer/drawer.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/drawer/index.ts",
-					"type": "registry:file",
-					"target": "drawer/index.ts"
-				}
-			]
-		},
-		{
-			"name": "dropdown-menu",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/dropdown-menu/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "empty-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/empty/empty-content.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/empty-description.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/empty-header.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-header.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/empty-media.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-media.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/empty-title.svelte",
-					"type": "registry:file",
-					"target": "empty/empty-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/empty.svelte",
-					"type": "registry:file",
-					"target": "empty/empty.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/empty/index.ts",
-					"type": "registry:file",
-					"target": "empty/index.ts"
-				}
-			],
-			"title": "empty primitive"
-		},
-		{
-			"name": "field-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:label",
-				"local:separator",
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/field/field-content.svelte",
-					"type": "registry:file",
-					"target": "field/field-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-description.svelte",
-					"type": "registry:file",
-					"target": "field/field-description.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-error.svelte",
-					"type": "registry:file",
-					"target": "field/field-error.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-group.svelte",
-					"type": "registry:file",
-					"target": "field/field-group.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-label.svelte",
-					"type": "registry:file",
-					"target": "field/field-label.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-legend.svelte",
-					"type": "registry:file",
-					"target": "field/field-legend.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-separator.svelte",
-					"type": "registry:file",
-					"target": "field/field-separator.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-set.svelte",
-					"type": "registry:file",
-					"target": "field/field-set.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field-title.svelte",
-					"type": "registry:file",
-					"target": "field/field-title.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/field.svelte",
-					"type": "registry:file",
-					"target": "field/field.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/field/index.ts",
-					"type": "registry:file",
-					"target": "field/index.ts"
-				}
-			],
-			"title": "field primitive"
-		},
-		{
-			"name": "hover-card",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/hover-card/hover-card-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/hover-card/hover-card-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/hover-card/hover-card-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/hover-card/hover-card.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/hover-card/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "input",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/input.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "input-group",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:input",
-				"local:textarea",
-				"local:theme"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/input-group/input-group-addon.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/input-group-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/input-group-input.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/input-group-text.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/input-group-textarea.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/input-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-group/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "input-otp",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/input-otp/input-otp-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-otp/input-otp-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-otp/input-otp-slot.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-otp/input-otp.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/input-otp/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "item",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:separator"
-			],
-			"devDependencies": [
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/item/item-actions.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-description.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-footer.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-media.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item-title.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/item/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "kbd",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/kbd/kbd-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/kbd/kbd.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/kbd/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "label",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/label.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "menubar",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-checkbox-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-group-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-label.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-menu.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-radio-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-radio-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-shortcut.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-sub-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-sub-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-sub.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/menubar.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/menubar/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "native-select",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/native-select/native-select-opt-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/native-select/native-select-option.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/native-select/native-select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/native-select/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "navigation-menu",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/navigation-menu.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/navigation-menu/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "pagination",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-ellipsis.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-link.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-next-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-next.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-prev-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination-previous.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/pagination.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/pagination/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "popover",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/popover/popover-close.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-description.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-title.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/popover.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/popover/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "progress",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/progress.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "radio-group",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/radio-group/radio-group-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/radio-group/radio-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/radio-group/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "range-calendar",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"@internationalized/date@^3.12.4",
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-caption.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-cell.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-day.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-grid.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-month.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-months.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-nav.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/range-calendar.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/range-calendar/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "resizable",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"paneforge@^1.0.2"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/others/resizable/resizable-handle.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/resizable/resizable-pane-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/others/resizable/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "scroll-area-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte",
-					"type": "registry:file",
-					"target": "scroll-area/scroll-area-scrollbar.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/scroll-area/scroll-area.svelte",
-					"type": "registry:file",
-					"target": "scroll-area/scroll-area.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/scroll-area/index.ts",
-					"type": "registry:file",
-					"target": "scroll-area/index.ts"
-				}
-			],
-			"title": "scroll-area primitive"
-		},
-		{
-			"name": "select",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:separator",
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/select/select-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-group-heading.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-label.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-scroll-down-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-scroll-up-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select-value.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/select.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/select/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "separator",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/separator.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sheet",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-close.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-description.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-footer.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-overlay.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-portal.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-title.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/sheet.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sheet/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sidebar",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:button",
-				"local:icons",
-				"local:input",
-				"local:is-mobile",
-				"local:separator",
-				"local:sheet",
-				"local:skeleton",
-				"local:tooltip-primitive"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/sidebar/constants.ts",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/context.svelte.ts",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-footer.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-group-action.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-group-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-group-label.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-input.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-inset.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-action.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-menu.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-provider.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-rail.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-separator.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/sidebar.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/sidebar/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "skeleton",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/skeleton.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "slider",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/slider.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "sonner",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons",
-				"local:theme"
-			],
-			"devDependencies": [
-				"svelte-sonner@^1.2.3"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/sonner.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "spinner",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:icons"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/spinner.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "switch",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/switch.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "table",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/table/table-body.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-caption.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-cell.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-footer.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-head.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-header.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table-row.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/table.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/table/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "tabs",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/tabs/tabs-content.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/tabs/tabs-list.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/tabs/tabs-trigger.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/tabs/tabs.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/tabs/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "textarea",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/textarea.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "toggle",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:theme"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/toggle.svelte",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "toggle-group",
-			"type": "registry:ui",
-			"registryDependencies": [
-				"local:toggle"
-			],
-			"devDependencies": [
-				"bits-ui@^2.22.0",
-				"tailwind-variants@^3.3.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/toggle-group/toggle-group-item.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/toggle-group/toggle-group.svelte",
-					"type": "registry:file"
-				},
-				{
-					"path": "src/lib/registry/ui/toggle-group/index.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "tooltip-primitive",
-			"type": "registry:ui",
-			"registryDependencies": [],
-			"devDependencies": [
-				"bits-ui@^2.22.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/ui/tooltip/tooltip-content.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-content.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/tooltip/tooltip-portal.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-portal.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/tooltip/tooltip-provider.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-provider.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/tooltip/tooltip-trigger.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip-trigger.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/tooltip/tooltip.svelte",
-					"type": "registry:file",
-					"target": "tooltip/tooltip.svelte"
-				},
-				{
-					"path": "src/lib/registry/ui/tooltip/index.ts",
-					"type": "registry:file",
-					"target": "tooltip/index.ts"
-				}
-			],
-			"title": "tooltip primitive"
-		},
-		{
-			"name": "alert",
-			"type": "registry:component",
-			"title": "Alert",
-			"description": "Alert with a variant icon, optional title and action slot.",
-			"registryDependencies": [
-				"local:alert-primitive",
-				"local:icons",
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/alert.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "alert-dialog",
-			"type": "registry:component",
-			"title": "Alert Dialog",
-			"description": "Confirm dialog with pending state; you own `open` so it never self-closes.",
-			"registryDependencies": [
-				"local:alert-dialog-primitive",
-				"local:spinner"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/alert-dialog.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "card",
-			"type": "registry:component",
-			"title": "Card",
-			"description": "Card with title, description, action and footer slots.",
-			"registryDependencies": [
-				"local:card-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/card.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "dialog",
-			"type": "registry:component",
-			"title": "Dialog",
-			"description": "Dialog with title, description, trigger, footer and close label.",
-			"registryDependencies": [
-				"local:dialog-primitive",
-				"local:button"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/dialog.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "drawer",
-			"type": "registry:component",
-			"title": "Drawer",
-			"description": "Drawer with title, description, trigger, footer and direction.",
-			"registryDependencies": [
-				"local:drawer-primitive",
-				"local:button"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/drawer.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "highlighter",
-			"type": "registry:lib",
-			"title": "Highlighter",
-			"description": "Shiki loader used by the use-highlighted-code hook.",
-			"registryDependencies": [],
-			"devDependencies": [
-				"shiki@^3.23.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/lib/highlighter.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "field",
-			"type": "registry:component",
-			"title": "Field",
-			"description": "Label, control, description and error wiring in one component.",
-			"registryDependencies": [
-				"local:field-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/field.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "tooltip",
-			"type": "registry:component",
-			"title": "Tooltip",
-			"description": "One-component tooltip: provider, trigger and content, optional keyboard hint.",
-			"registryDependencies": [
-				"local:tooltip-primitive",
-				"local:kbd"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/tooltip.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "empty",
-			"type": "registry:component",
-			"title": "Empty",
-			"description": "Empty state with icon, title, description and action.",
-			"registryDependencies": [
-				"local:empty-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/empty.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "avatar",
-			"type": "registry:component",
-			"title": "Avatar",
-			"description": "Image, initials fallback and a status dot in one component.",
-			"registryDependencies": [
-				"local:avatar-primitive",
-				"local:theme"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/avatar.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "scroll-area",
-			"type": "registry:component",
-			"title": "Scroll area",
-			"description": "Scroll area with a sensible max-height and orientation.",
-			"registryDependencies": [
-				"local:scroll-area-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/scroll-area.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "accordion",
-			"type": "registry:component",
-			"title": "Accordion",
-			"description": "Data-driven accordion: pass items, get triggers and panels.",
-			"registryDependencies": [
-				"local:accordion-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/accordion.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "collapsible",
-			"type": "registry:component",
-			"title": "Collapsible",
-			"description": "Trigger plus expandable content, with a bindable open state.",
-			"registryDependencies": [
-				"local:collapsible-primitive"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/components/collapsible.svelte",
-					"type": "registry:component"
-				}
-			]
-		},
-		{
-			"name": "icons",
-			"type": "registry:lib",
-			"title": "Icons",
-			"description": "Every icon the registry uses, re-exported from one module — swap this file to change icon library.",
-			"registryDependencies": [],
-			"devDependencies": [
-				"@lucide/svelte@^1.86.0"
-			],
-			"files": [
-				{
-					"path": "src/lib/registry/lib/icons.ts",
-					"type": "registry:file"
-				}
-			]
-		},
-		{
-			"name": "bundle-01-core",
-			"type": "registry:style",
-			"title": "Core: forms & admin",
-			"description": "The minimum surface for a working app: forms, layering, feedback and layout.",
-			"registryDependencies": [
-				"local:theme",
-				"local:field",
-				"local:label",
-				"local:input",
-				"local:textarea",
-				"local:select",
-				"local:checkbox",
-				"local:radio-group",
-				"local:switch",
-				"local:button",
-				"local:calendar",
-				"local:range-calendar",
-				"local:sidebar",
-				"local:breadcrumb",
-				"local:tabs",
-				"local:card",
-				"local:separator",
-				"local:item",
-				"local:table",
-				"local:pagination",
-				"local:dialog",
-				"local:alert-dialog",
-				"local:sheet",
-				"local:popover",
-				"local:dropdown-menu",
-				"local:tooltip",
-				"local:alert",
-				"local:sonner",
-				"local:badge",
-				"local:skeleton",
-				"local:spinner",
-				"local:progress",
-				"local:empty",
-				"local:avatar"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-components",
-			"type": "registry:style",
-			"title": "Composed components",
-			"description": "The composed layer built on the primitives: alert, alert-dialog, card, dialog, drawer.",
-			"registryDependencies": [
-				"local:alert",
-				"local:alert-dialog",
-				"local:card",
-				"local:dialog",
-				"local:drawer"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-content-display",
-			"type": "registry:style",
-			"title": "Content display",
-			"description": "Presentational pieces: avatars, items, empty and loading states, badges, alerts and toasts.",
-			"registryDependencies": [
-				"local:avatar",
-				"local:empty",
-				"local:skeleton",
-				"local:badge",
-				"local:item",
-				"local:alert",
-				"local:sonner",
-				"local:spinner",
-				"local:progress"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-data-and-visual",
-			"type": "registry:style",
-			"title": "Data & visual",
-			"description": "Tables, pagination and charts, with the empty and loading states around them.",
-			"registryDependencies": [
-				"local:chart",
-				"local:empty",
-				"local:pagination",
-				"local:skeleton",
-				"local:spinner",
-				"local:table"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-forms",
-			"type": "registry:style",
-			"title": "Forms",
-			"description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
-			"registryDependencies": [
-				"local:button-group",
-				"local:button",
-				"local:calendar",
-				"local:checkbox",
-				"local:field",
-				"local:input-group",
-				"local:input-otp",
-				"local:input",
-				"local:label",
-				"local:radio-group",
-				"local:range-calendar",
-				"local:select",
-				"local:slider",
-				"local:switch",
-				"local:textarea",
-				"local:toggle-group",
-				"local:toggle"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-layout",
-			"type": "registry:style",
-			"title": "Layout",
-			"description": "Structure and space: sidebar, scroll and resize containers, aspect ratio, accordion and collapsible.",
-			"registryDependencies": [
-				"local:sidebar",
-				"local:scroll-area",
-				"local:accordion",
-				"local:collapsible"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-menu",
-			"type": "registry:style",
-			"title": "Menu",
-			"description": "Surfaces of choices: dropdowns, context menus, menubars, nav menus, the command palette and breadcrumbs.",
-			"registryDependencies": [
-				"local:dropdown-menu",
-				"local:navigation-menu",
-				"local:breadcrumb"
-			],
-			"files": []
-		},
-		{
-			"name": "bundle-overlays",
-			"type": "registry:style",
-			"title": "Overlays",
-			"description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
-			"registryDependencies": [
-				"local:alert-dialog",
-				"local:dialog",
-				"local:drawer",
-				"local:popover",
-				"local:sheet",
-				"local:tooltip"
-			],
-			"files": []
-		}
-	]
+    "$schema": "https://shadcn-svelte.com/schema/registry.json",
+    "name": "acme",
+    "homepage": "https://acme.com",
+    "items": [
+        {
+            "name": "theme",
+            "type": "registry:style",
+            "title": "Semantic Colors",
+            "description": "Adds success, info, warning and error tokens (light and dark) plus their theme mappings.",
+            "registryDependencies": [],
+            "cssVars": {
+                "theme": {
+                    "--color-success": "var(--success)",
+                    "--color-success-foreground": "var(--success-foreground)",
+                    "--color-info": "var(--info)",
+                    "--color-info-foreground": "var(--info-foreground)",
+                    "--color-warning": "var(--warning)",
+                    "--color-warning-foreground": "var(--warning-foreground)",
+                    "--color-error": "var(--error)",
+                    "--color-error-foreground": "var(--error-foreground)"
+                },
+                "light": {
+                    "--success": "oklch(0.55 0.13 155)",
+                    "--success-foreground": "oklch(0.977 0.013 155)",
+                    "--info": "oklch(0.55 0.134 242.749)",
+                    "--info-foreground": "oklch(0.977 0.013 236.62)",
+                    "--warning": "oklch(0.72 0.15 75)",
+                    "--warning-foreground": "oklch(0.21 0.02 75)",
+                    "--error": "oklch(0.577 0.245 27.325)",
+                    "--error-foreground": "oklch(0.985 0 0)"
+                },
+                "dark": {
+                    "--success": "oklch(0.68 0.13 155)",
+                    "--success-foreground": "oklch(0.21 0.02 155)",
+                    "--info": "oklch(0.68 0.12 242.749)",
+                    "--info-foreground": "oklch(0.21 0.02 242.749)",
+                    "--warning": "oklch(0.78 0.14 75)",
+                    "--warning-foreground": "oklch(0.21 0.02 75)",
+                    "--error": "oklch(0.704 0.191 22.216)",
+                    "--error-foreground": "oklch(0.21 0.02 25)"
+                }
+            },
+            "files": []
+        },
+        {
+            "name": "is-mobile",
+            "type": "registry:hook",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/hooks/is-mobile.svelte.ts",
+                    "type": "registry:hook"
+                }
+            ]
+        },
+        {
+            "name": "use-highlighted-code",
+            "type": "registry:hook",
+            "registryDependencies": ["local:highlighter"],
+            "devDependencies": ["shiki@^3.23.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/hooks/use-highlighted-code.svelte.ts",
+                    "type": "registry:hook"
+                }
+            ]
+        },
+        {
+            "name": "accordion-primitive",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/accordion/accordion-content.svelte",
+                    "type": "registry:file",
+                    "target": "accordion/accordion-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/accordion/accordion-item.svelte",
+                    "type": "registry:file",
+                    "target": "accordion/accordion-item.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/accordion/accordion-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "accordion/accordion-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/accordion/accordion.svelte",
+                    "type": "registry:file",
+                    "target": "accordion/accordion.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/accordion/index.ts",
+                    "type": "registry:file",
+                    "target": "accordion/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "alert-primitive",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/alert/alert-action.svelte",
+                    "type": "registry:file",
+                    "target": "alert/alert-action.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert/alert-description.svelte",
+                    "type": "registry:file",
+                    "target": "alert/alert-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert/alert-title.svelte",
+                    "type": "registry:file",
+                    "target": "alert/alert-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert/alert.svelte",
+                    "type": "registry:file",
+                    "target": "alert/alert.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert/index.ts",
+                    "type": "registry:file",
+                    "target": "alert/index.ts"
+                }
+            ],
+            "title": "Alert Primitive",
+            "description": "Primitive alert with title, description and action slots."
+        },
+        {
+            "name": "alert-dialog-primitive",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-action.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-action.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-cancel.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-cancel.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-content.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-description.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-footer.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-footer.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-header.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-media.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-media.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-overlay.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-overlay.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-portal.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-portal.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-title.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/alert-dialog.svelte",
+                    "type": "registry:file",
+                    "target": "alert-dialog/alert-dialog.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/alert-dialog/index.ts",
+                    "type": "registry:file",
+                    "target": "alert-dialog/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "aspect-ratio",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/aspect-ratio.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "avatar-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar-badge.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar-badge.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar-fallback.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar-fallback.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar-group-count.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar-group-count.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar-group.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar-group.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar-image.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar-image.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/avatar.svelte",
+                    "type": "registry:file",
+                    "target": "avatar/avatar.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/avatar/index.ts",
+                    "type": "registry:file",
+                    "target": "avatar/index.ts"
+                }
+            ],
+            "title": "avatar primitive"
+        },
+        {
+            "name": "badge",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/badge.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "breadcrumb",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-ellipsis.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-link.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-list.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-page.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/breadcrumb.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/breadcrumb/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "button",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/button.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "button-group",
+            "type": "registry:ui",
+            "registryDependencies": ["local:separator"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/button-group/button-group-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/button-group/button-group-text.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/button-group/button-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/button-group/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "calendar",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["@internationalized/date@^3.12.4", "bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-caption.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-cell.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-day.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-grid-body.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-grid-head.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-grid-row.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-grid.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-head-cell.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-month-select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-month.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-months.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-nav.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-next-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-prev-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar-year-select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/calendar.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/calendar/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "card-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/card/card-action.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-action.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card-content.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card-description.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card-footer.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-footer.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card-header.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card-title.svelte",
+                    "type": "registry:file",
+                    "target": "card/card-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/card.svelte",
+                    "type": "registry:file",
+                    "target": "card/card.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/card/index.ts",
+                    "type": "registry:file",
+                    "target": "card/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "carousel",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0", "embla-carousel-svelte@^8.6.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/carousel/carousel-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/carousel-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/carousel-next.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/carousel-previous.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/carousel.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/context.ts",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/carousel/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "chart",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["layerchart@^2.15.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/chart/chart-container.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/chart/chart-style.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/chart/chart-tooltip.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/chart/chart-utils.ts",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/chart/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "checkbox",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/checkbox.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "code-block",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons", "local:theme"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-actions.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-copy-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-footer.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-line.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block-title.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/code-block.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/code-block/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "collapsible-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/collapsible/collapsible-content.svelte",
+                    "type": "registry:file",
+                    "target": "collapsible/collapsible-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/collapsible/collapsible-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "collapsible/collapsible-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/collapsible/collapsible.svelte",
+                    "type": "registry:file",
+                    "target": "collapsible/collapsible.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/collapsible/index.ts",
+                    "type": "registry:file",
+                    "target": "collapsible/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "command",
+            "type": "registry:ui",
+            "registryDependencies": ["local:dialog-primitive", "local:icons", "local:input-group"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/command/command-dialog.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-empty.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-input.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-link-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-list.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-loading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command-shortcut.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/command.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/command/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "context-menu",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-checkbox-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-group-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-label.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-radio-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-radio-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-shortcut.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-sub-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-sub-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-sub.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/context-menu.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/context-menu/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "dialog-primitive",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-close.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-close.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-content.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-description.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-footer.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-footer.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-header.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-overlay.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-overlay.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-portal.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-portal.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-title.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/dialog.svelte",
+                    "type": "registry:file",
+                    "target": "dialog/dialog.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/dialog/index.ts",
+                    "type": "registry:file",
+                    "target": "dialog/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "drawer-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["vaul-svelte@1.0.0-next.7"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-close.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-close.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-content.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-description.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-footer.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-footer.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-header.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-nested.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-nested.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-overlay.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-overlay.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-portal.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-portal.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-title.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/drawer.svelte",
+                    "type": "registry:file",
+                    "target": "drawer/drawer.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/drawer/index.ts",
+                    "type": "registry:file",
+                    "target": "drawer/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "dropdown-menu",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-label.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-shortcut.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-sub.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/dropdown-menu.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/dropdown-menu/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "empty-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/empty/empty-content.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/empty-description.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/empty-header.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/empty-media.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty-media.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/empty-title.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/empty.svelte",
+                    "type": "registry:file",
+                    "target": "empty/empty.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/empty/index.ts",
+                    "type": "registry:file",
+                    "target": "empty/index.ts"
+                }
+            ],
+            "title": "empty primitive"
+        },
+        {
+            "name": "field-primitive",
+            "type": "registry:ui",
+            "registryDependencies": ["local:label", "local:separator", "local:theme"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/field/field-content.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-description.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-error.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-error.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-group.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-group.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-label.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-label.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-legend.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-legend.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-separator.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-separator.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-set.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-set.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field-title.svelte",
+                    "type": "registry:file",
+                    "target": "field/field-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/field.svelte",
+                    "type": "registry:file",
+                    "target": "field/field.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/field/index.ts",
+                    "type": "registry:file",
+                    "target": "field/index.ts"
+                }
+            ],
+            "title": "field primitive"
+        },
+        {
+            "name": "hover-card",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/hover-card/hover-card-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/hover-card/hover-card-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/hover-card/hover-card-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/hover-card/hover-card.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/hover-card/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "input",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/input.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "input-group",
+            "type": "registry:ui",
+            "registryDependencies": [
+                "local:button",
+                "local:input",
+                "local:textarea",
+                "local:theme"
+            ],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group-addon.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group-input.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group-text.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group-textarea.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/input-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-group/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "input-otp",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/input-otp/input-otp-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-otp/input-otp-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-otp/input-otp-slot.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-otp/input-otp.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/input-otp/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "item",
+            "type": "registry:ui",
+            "registryDependencies": ["local:separator"],
+            "devDependencies": ["tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/item/item-actions.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-description.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-footer.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-media.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item-title.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/item/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "kbd",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/kbd/kbd-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/kbd/kbd.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/kbd/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "label",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/label.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "menubar",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-checkbox-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-group-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-label.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-menu.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-radio-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-radio-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-shortcut.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-sub-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-sub-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-sub.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/menubar.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/menubar/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "native-select",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/native-select/native-select-opt-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/native-select/native-select-option.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/native-select/native-select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/native-select/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "navigation-menu",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0", "tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-indicator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-link.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-list.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu-viewport.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/navigation-menu.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/navigation-menu/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "pagination",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-ellipsis.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-link.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-next-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-next.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-prev-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination-previous.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/pagination.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/pagination/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "popover-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/popover/popover-close.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-close.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-content.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-description.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-description.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-header.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-header.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-portal.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-portal.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-title.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-title.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/popover.svelte",
+                    "type": "registry:file",
+                    "target": "popover/popover.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/popover/index.ts",
+                    "type": "registry:file",
+                    "target": "popover/index.ts"
+                }
+            ]
+        },
+        {
+            "name": "progress",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/progress.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "radio-group",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/radio-group/radio-group-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/radio-group/radio-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/radio-group/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "range-calendar",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["@internationalized/date@^3.12.4", "bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-caption.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-cell.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-day.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-grid-body.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-grid-head.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-grid-row.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-grid.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-head-cell.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-month-select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-month.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-months.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-nav.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-next-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-prev-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar-year-select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/range-calendar.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/range-calendar/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "resizable",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["paneforge@^1.0.2"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/others/resizable/resizable-handle.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/resizable/resizable-pane-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/others/resizable/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "scroll-area-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/scroll-area/scroll-area-scrollbar.svelte",
+                    "type": "registry:file",
+                    "target": "scroll-area/scroll-area-scrollbar.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/scroll-area/scroll-area.svelte",
+                    "type": "registry:file",
+                    "target": "scroll-area/scroll-area.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/scroll-area/index.ts",
+                    "type": "registry:file",
+                    "target": "scroll-area/index.ts"
+                }
+            ],
+            "title": "scroll-area primitive"
+        },
+        {
+            "name": "select",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:separator", "local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/select/select-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-group-heading.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-label.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-scroll-down-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-scroll-up-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select-value.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/select.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/select/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "separator",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/separator.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "sheet",
+            "type": "registry:ui",
+            "registryDependencies": ["local:button", "local:icons"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-close.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-description.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-footer.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-overlay.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-portal.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-title.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/sheet.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sheet/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "sidebar",
+            "type": "registry:ui",
+            "registryDependencies": [
+                "local:button",
+                "local:icons",
+                "local:input",
+                "local:is-mobile",
+                "local:separator",
+                "local:sheet",
+                "local:skeleton",
+                "local:tooltip-primitive"
+            ],
+            "devDependencies": ["bits-ui@^2.22.0", "tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/sidebar/constants.ts",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/context.svelte.ts",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-footer.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-group-action.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-group-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-group-label.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-input.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-inset.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-action.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-badge.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-skeleton.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-button.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-sub-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu-sub.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-menu.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-provider.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-rail.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-separator.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/sidebar.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/sidebar/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "skeleton",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/skeleton.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "slider",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/slider.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "sonner",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons", "local:theme"],
+            "devDependencies": ["svelte-sonner@^1.2.3"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/sonner.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "spinner",
+            "type": "registry:ui",
+            "registryDependencies": ["local:icons"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/spinner.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/switch.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "table",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/table/table-body.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-caption.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-cell.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-footer.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-head.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-header.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table-row.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/table.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/table/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "tabs",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0", "tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/tabs/tabs-content.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/tabs/tabs-list.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/tabs/tabs-trigger.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/tabs/tabs.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/tabs/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "textarea",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/textarea.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "toggle",
+            "type": "registry:ui",
+            "registryDependencies": ["local:theme"],
+            "devDependencies": ["bits-ui@^2.22.0", "tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/toggle.svelte",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "toggle-group",
+            "type": "registry:ui",
+            "registryDependencies": ["local:toggle"],
+            "devDependencies": ["bits-ui@^2.22.0", "tailwind-variants@^3.3.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/toggle-group/toggle-group-item.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/toggle-group/toggle-group.svelte",
+                    "type": "registry:file"
+                },
+                {
+                    "path": "src/lib/registry/ui/toggle-group/index.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "tooltip-primitive",
+            "type": "registry:ui",
+            "registryDependencies": [],
+            "devDependencies": ["bits-ui@^2.22.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/ui/tooltip/tooltip-content.svelte",
+                    "type": "registry:file",
+                    "target": "tooltip/tooltip-content.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/tooltip/tooltip-portal.svelte",
+                    "type": "registry:file",
+                    "target": "tooltip/tooltip-portal.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/tooltip/tooltip-provider.svelte",
+                    "type": "registry:file",
+                    "target": "tooltip/tooltip-provider.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/tooltip/tooltip-trigger.svelte",
+                    "type": "registry:file",
+                    "target": "tooltip/tooltip-trigger.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/tooltip/tooltip.svelte",
+                    "type": "registry:file",
+                    "target": "tooltip/tooltip.svelte"
+                },
+                {
+                    "path": "src/lib/registry/ui/tooltip/index.ts",
+                    "type": "registry:file",
+                    "target": "tooltip/index.ts"
+                }
+            ],
+            "title": "tooltip primitive"
+        },
+        {
+            "name": "alert",
+            "type": "registry:component",
+            "title": "Alert",
+            "description": "Alert with a variant icon, optional title and action slot.",
+            "registryDependencies": ["local:alert-primitive", "local:icons", "local:theme"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/alert.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "alert-dialog",
+            "type": "registry:component",
+            "title": "Alert Dialog",
+            "description": "Confirm dialog with pending state; you own `open` so it never self-closes.",
+            "registryDependencies": ["local:alert-dialog-primitive", "local:spinner"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/alert-dialog.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "card",
+            "type": "registry:component",
+            "title": "Card",
+            "description": "Card with title, description, action and footer slots.",
+            "registryDependencies": ["local:card-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/card.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "dialog",
+            "type": "registry:component",
+            "title": "Dialog",
+            "description": "Dialog with title, description, trigger, footer and close label.",
+            "registryDependencies": ["local:dialog-primitive", "local:button"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/dialog.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "drawer",
+            "type": "registry:component",
+            "title": "Drawer",
+            "description": "Drawer with title, description, trigger, footer and direction.",
+            "registryDependencies": ["local:drawer-primitive", "local:button"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/drawer.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "highlighter",
+            "type": "registry:lib",
+            "title": "Highlighter",
+            "description": "Shiki loader used by the use-highlighted-code hook.",
+            "registryDependencies": [],
+            "devDependencies": ["shiki@^3.23.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/lib/highlighter.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "field",
+            "type": "registry:component",
+            "title": "Field",
+            "description": "Label, control, description and error wiring in one component.",
+            "registryDependencies": ["local:field-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/field.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "tooltip",
+            "type": "registry:component",
+            "title": "Tooltip",
+            "description": "One-component tooltip: provider, trigger and content, optional keyboard hint.",
+            "registryDependencies": ["local:tooltip-primitive", "local:kbd"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/tooltip.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "empty",
+            "type": "registry:component",
+            "title": "Empty",
+            "description": "Empty state with icon, title, description and action.",
+            "registryDependencies": ["local:empty-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/empty.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "avatar",
+            "type": "registry:component",
+            "title": "Avatar",
+            "description": "Image, initials fallback and a status dot in one component.",
+            "registryDependencies": ["local:avatar-primitive", "local:theme"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/avatar.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "scroll-area",
+            "type": "registry:component",
+            "title": "Scroll area",
+            "description": "Scroll area with a sensible max-height and orientation.",
+            "registryDependencies": ["local:scroll-area-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/scroll-area.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "accordion",
+            "type": "registry:component",
+            "title": "Accordion",
+            "description": "Data-driven accordion: pass items, get triggers and panels.",
+            "registryDependencies": ["local:accordion-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/accordion.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "collapsible",
+            "type": "registry:component",
+            "title": "Collapsible",
+            "description": "Trigger plus expandable content, with a bindable open state.",
+            "registryDependencies": ["local:collapsible-primitive"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/collapsible.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "sidebar-menu",
+            "type": "registry:component",
+            "title": "Sidebar Menu",
+            "description": "Sidebar menu rows from an items array: icons, hrefs, active state, badges and nested sub-rows, collapsible or in a flyout popover.",
+            "registryDependencies": [
+                "local:sidebar",
+                "local:collapsible-primitive",
+                "local:flex-render",
+                "local:icons",
+                "local:popover-primitive"
+            ],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/sidebar/sidebar-menu.svelte",
+                    "type": "registry:component",
+                    "target": "sidebar/sidebar-menu.svelte"
+                }
+            ]
+        },
+        {
+            "name": "flex-render",
+            "type": "registry:component",
+            "title": "Flex Render",
+            "description": "Render content that may be text, a component or a snippet — picked at runtime from data, with no table typing.",
+            "registryDependencies": [],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/flex-render.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "popover",
+            "type": "registry:component",
+            "title": "Popover",
+            "description": "Popover with a trigger, optional title and description, content, footer and a close action.",
+            "registryDependencies": ["local:popover-primitive", "local:button"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/popover.svelte",
+                    "type": "registry:component"
+                }
+            ]
+        },
+        {
+            "name": "sidebar-group",
+            "type": "registry:component",
+            "title": "Sidebar Group",
+            "description": "Labelled section of a sidebar: optional label and hover action around your menu.",
+            "registryDependencies": ["local:sidebar"],
+            "files": [
+                {
+                    "path": "src/lib/registry/components/sidebar/sidebar-group.svelte",
+                    "type": "registry:component",
+                    "target": "sidebar/sidebar-group.svelte"
+                }
+            ]
+        },
+        {
+            "name": "icons",
+            "type": "registry:lib",
+            "title": "Icons",
+            "description": "Every icon the registry uses, re-exported from one module — swap this file to change icon library.",
+            "registryDependencies": [],
+            "devDependencies": ["@lucide/svelte@^1.86.0"],
+            "files": [
+                {
+                    "path": "src/lib/registry/lib/icons.ts",
+                    "type": "registry:file"
+                }
+            ]
+        },
+        {
+            "name": "bundle-01-core",
+            "type": "registry:style",
+            "title": "Core: forms & admin",
+            "description": "The minimum surface for a working app: forms, layering, feedback and layout.",
+            "registryDependencies": [
+                "local:theme",
+                "local:field",
+                "local:label",
+                "local:input",
+                "local:textarea",
+                "local:select",
+                "local:checkbox",
+                "local:radio-group",
+                "local:switch",
+                "local:button",
+                "local:calendar",
+                "local:range-calendar",
+                "local:sidebar",
+                "local:breadcrumb",
+                "local:tabs",
+                "local:card",
+                "local:separator",
+                "local:item",
+                "local:table",
+                "local:pagination",
+                "local:dialog",
+                "local:alert-dialog",
+                "local:sheet",
+                "local:popover",
+                "local:dropdown-menu",
+                "local:tooltip",
+                "local:alert",
+                "local:sonner",
+                "local:badge",
+                "local:skeleton",
+                "local:spinner",
+                "local:progress",
+                "local:empty",
+                "local:avatar"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-components",
+            "type": "registry:style",
+            "title": "Composed components",
+            "description": "The composed layer built on the primitives: alert, alert-dialog, card, dialog, drawer.",
+            "registryDependencies": [
+                "local:alert",
+                "local:alert-dialog",
+                "local:card",
+                "local:dialog",
+                "local:drawer"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-content-display",
+            "type": "registry:style",
+            "title": "Content display",
+            "description": "Presentational pieces: avatars, items, empty and loading states, badges, alerts and toasts.",
+            "registryDependencies": [
+                "local:avatar",
+                "local:empty",
+                "local:skeleton",
+                "local:badge",
+                "local:item",
+                "local:alert",
+                "local:sonner",
+                "local:spinner",
+                "local:progress"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-data-and-visual",
+            "type": "registry:style",
+            "title": "Data & visual",
+            "description": "Tables, pagination and charts, with the empty and loading states around them.",
+            "registryDependencies": [
+                "local:chart",
+                "local:empty",
+                "local:pagination",
+                "local:skeleton",
+                "local:spinner",
+                "local:table"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-forms",
+            "type": "registry:style",
+            "title": "Forms",
+            "description": "Everything needed to build a form: field, inputs, pickers and selection controls.",
+            "registryDependencies": [
+                "local:button-group",
+                "local:button",
+                "local:calendar",
+                "local:checkbox",
+                "local:field",
+                "local:input-group",
+                "local:input-otp",
+                "local:input",
+                "local:label",
+                "local:radio-group",
+                "local:range-calendar",
+                "local:select",
+                "local:slider",
+                "local:switch",
+                "local:textarea",
+                "local:toggle-group",
+                "local:toggle"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-layout",
+            "type": "registry:style",
+            "title": "Layout",
+            "description": "Structure and space: sidebar, scroll and resize containers, aspect ratio, accordion and collapsible.",
+            "registryDependencies": [
+                "local:sidebar",
+                "local:scroll-area",
+                "local:accordion",
+                "local:collapsible"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-menu",
+            "type": "registry:style",
+            "title": "Menu",
+            "description": "Surfaces of choices: dropdowns, context menus, menubars, nav menus, the command palette and breadcrumbs.",
+            "registryDependencies": [
+                "local:dropdown-menu",
+                "local:navigation-menu",
+                "local:breadcrumb"
+            ],
+            "files": []
+        },
+        {
+            "name": "bundle-overlays",
+            "type": "registry:style",
+            "title": "Overlays",
+            "description": "Layered UI: dialogs, drawers, sheets, popovers, tooltips and the command palette.",
+            "registryDependencies": [
+                "local:alert-dialog",
+                "local:dialog",
+                "local:drawer",
+                "local:popover",
+                "local:sheet",
+                "local:tooltip"
+            ],
+            "files": []
+        }
+    ]
 }

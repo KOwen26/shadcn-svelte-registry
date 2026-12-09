@@ -1,4 +1,5 @@
 .vscode
+.openchamber
 node_modules
 
 # Output

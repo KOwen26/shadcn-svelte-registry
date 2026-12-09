@@ -10,6 +10,8 @@ export { default as IconChevronDown } from "@lucide/svelte/icons/chevron-down";
 export { default as IconChevronLeft } from "@lucide/svelte/icons/chevron-left";
 export { default as IconChevronRight } from "@lucide/svelte/icons/chevron-right";
 export { default as IconChevronUp } from "@lucide/svelte/icons/chevron-up";
+export { default as IconChevronsDownUp } from "@lucide/svelte/icons/chevrons-down-up";
+export { default as IconChevronsUpDown } from "@lucide/svelte/icons/chevrons-up-down";
 export { default as IconCircle } from "@lucide/svelte/icons/circle";
 export { default as IconCircleCheck } from "@lucide/svelte/icons/circle-check";
 export { default as IconCircleX } from "@lucide/svelte/icons/circle-x";
