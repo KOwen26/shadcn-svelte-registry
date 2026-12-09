@@ -7,6 +7,8 @@ export default defineConfig({
     trailingComma: "es5",
     printWidth: 100,
     sortPackageJson: true,
+    // Kept in its own (tab-indented) style so it stays diffable against upstream copies.
+    ignorePatterns: ["scripts/normalize-import.mjs"],
     sortTailwindcss: {
         stylesheet: "./src/routes/layout.css",
     },

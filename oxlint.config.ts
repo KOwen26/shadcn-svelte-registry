@@ -103,6 +103,7 @@ const rules: NonNullable<OxlintConfig["rules"]> & Record<string, AllowWarnDeny> 
 };
 
 export default defineConfig({
+    ignorePatterns: ["scripts/normalize-import.mjs"],
     options: {
         typeAware: true,
     },

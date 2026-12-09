@@ -7,12 +7,14 @@ pre-commit:
         # Format staged files with rsvelte (oxfmt + Svelte formatter), then re-stage.
         - name: format
           glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte,json,jsonc,css,md,html,yml,yaml}"
+          exclude: "scripts/normalize-import.mjs"
           run: pnpm exec rsvelte format --no-error-on-unmatched-pattern {staged_files}
           stage_fixed: true
 
         # Lint and autofix staged files with rsvelte (oxlint + Svelte rules).
         - name: lint
           glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte}"
+          exclude: "scripts/normalize-import.mjs"
           run: pnpm exec rsvelte lint --fix {staged_files}
           stage_fixed: true
 
@@ -23,8 +25,10 @@ style-diff-main:
     jobs:
         - name: format
           glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte,json,jsonc,css,md,html,yml,yaml}"
+          exclude: "scripts/normalize-import.mjs"
           run: pnpm exec rsvelte format --no-error-on-unmatched-pattern {files}
 
         - name: lint
           glob: "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,svelte}"
+          exclude: "scripts/normalize-import.mjs"
           run: pnpm exec rsvelte lint --fix {files}
