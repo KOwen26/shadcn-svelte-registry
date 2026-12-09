@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Textarea from "$lib/registry/ui/textarea.svelte";
+    import Textarea from "$lib/registry/ui/textarea.svelte";
 </script>
 
 <Textarea class="max-w-sm" placeholder="Type your message here." />

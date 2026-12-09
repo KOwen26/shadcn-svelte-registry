@@ -4,13 +4,13 @@ A personal [shadcn-svelte](https://shadcn-svelte.com) registry: the stock primit
 
 ## What's in here
 
-| kind | count | notes |
-|---|---|---|
-| `registry:ui` | 55 | the stock shadcn-svelte primitives, twelve of them renamed to `<name>-primitive` |
-| `registry:component` | 12 | composed: `accordion`, `alert`, `alert-dialog`, `avatar`, `card`, `collapsible`, `dialog`, `drawer`, `empty`, `field`, `scroll-area`, `tooltip` |
-| `registry:hook` | 2 | `is-mobile`, `use-highlighted-code` |
-| `registry:lib` | 2 | `icons` — every icon re-exported from one module; `highlighter` — the shiki loader `use-highlighted-code` imports |
-| `registry:style` | 6 | the `theme` token item + 5 bundles |
+| kind                 | count | notes                                                                                                                                           |
+| -------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry:ui`        | 55    | the stock shadcn-svelte primitives, twelve of them renamed to `<name>-primitive`                                                                |
+| `registry:component` | 12    | composed: `accordion`, `alert`, `alert-dialog`, `avatar`, `card`, `collapsible`, `dialog`, `drawer`, `empty`, `field`, `scroll-area`, `tooltip` |
+| `registry:hook`      | 2     | `is-mobile`, `use-highlighted-code`                                                                                                             |
+| `registry:lib`       | 2     | `icons` — every icon re-exported from one module; `highlighter` — the shiki loader `use-highlighted-code` imports                               |
+| `registry:style`     | 6     | the `theme` token item + 5 bundles                                                                                                              |
 
 ## Quick start (consumer)
 
@@ -18,8 +18,8 @@ Point `components.json` at this registry. The `style` slot is `luma` — not a d
 
 ```json
 {
-	"registry": "https://raw.githubusercontent.com/<you>/<repo>/main/static/r",
-	"style": "luma"
+    "registry": "https://raw.githubusercontent.com/<you>/<repo>/main/static/r",
+    "style": "luma"
 }
 ```
 
@@ -41,16 +41,16 @@ Two rules that are not obvious:
 
 A bundle is a meta-item — `type: "registry:style"`, `files: []`, and a `registryDependencies` list. The CLI resolves it recursively and dedupes by name, so overlapping bundles are safe to install in any order. "Installs" below is the full closure, the bundle itself excluded. Every bundle also pulls the `icons` module, since nearly every component renders an icon.
 
-| bundle | direct | installs | files | npm deps pulled |
-|---|---|---|---|---|
-| `bundle-01-core` | 34 | 45 items | 254 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner` |
-| `bundle-forms` | 17 | 21 items | 95 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date` |
-| `bundle-overlays` | 6 | 15 items | 72 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
-| `bundle-data-and-visual` | 6 | 10 items | 36 | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui` |
-| `bundle-content-display` | 9 | 15 items | 40 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner` |
-| `bundle-menu` | 3 | 5 items | 36 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
-| `bundle-layout` | 4 | 16 items | 64 | `bits-ui`, `tailwind-variants`, `@lucide/svelte` |
-| `bundle-components` | 5 | 14 items | 57 | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte` |
+| bundle                   | direct | installs | files | npm deps pulled                                                                              |
+| ------------------------ | ------ | -------- | ----- | -------------------------------------------------------------------------------------------- |
+| `bundle-01-core`         | 34     | 45 items | 254   | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `svelte-sonner` |
+| `bundle-forms`           | 17     | 21 items | 95    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`                  |
+| `bundle-overlays`        | 6      | 15 items | 72    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte`   |
+| `bundle-data-and-visual` | 6      | 10 items | 36    | `layerchart`, `tailwind-variants`, `@lucide/svelte`, `bits-ui`                               |
+| `bundle-content-display` | 9      | 15 items | 40    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `svelte-sonner`                            |
+| `bundle-menu`            | 3      | 5 items  | 36    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`                                             |
+| `bundle-layout`          | 4      | 16 items | 64    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`                                             |
+| `bundle-components`      | 5      | 14 items | 57    | `bits-ui`, `tailwind-variants`, `@lucide/svelte`, `@internationalized/date`, `vaul-svelte`   |
 
 Install any of them by URL:
 
@@ -158,63 +158,63 @@ All 55 `registry:ui` items, alphabetical — every one is a stock shadcn-svelte 
 
 Names are shown without the suffix: the twelve primitives that back a composed component — `accordion`, `alert`, `alert-dialog`, `avatar`, `card`, `collapsible`, `dialog`, `drawer`, `empty`, `field`, `scroll-area`, `tooltip` — are published as `<name>-primitive` and arrive as that component's dependency. Importable directly, but the composed version is the intended API.
 
-| primitive | group | bundles | installs with | files | npm deps | note |
-|---|---|---|---|---|---|---|
-| `accordion` | Layout & structure | layout | `icons` | 5 | bits-ui | — |
-| `alert` | Feedback & status | core, content-display, components | `theme` | 5 | tailwind-variants | — |
-| `alert-dialog` | Overlays | core, overlays, components | `button` | 13 | bits-ui | — |
-| `aspect-ratio` | Layout & structure | — | — | 1 | bits-ui | solvable by CSS; niche |
-| `avatar` | Display & content | core, content-display | — | 7 | bits-ui | — |
-| `badge` | Feedback & status | core*, content-display* | `theme` | 1 | tailwind-variants | — |
-| `breadcrumb` | Navigation | core*, menu* | `icons` | 8 | — | — |
-| `button` | Inputs & forms | core*, forms*, overlays, data-and-visual, layout, components | `theme` | 1 | tailwind-variants | — |
-| `button-group` | Inputs & forms | forms* | `separator` | 4 | tailwind-variants | — |
-| `calendar` | Inputs & forms | core*, forms* | `button`, `icons` | 19 | @internationalized/date, bits-ui | — |
-| `card` | Layout & structure | core, components | — | 8 | — | — |
-| `carousel` | Media | — | `button`, `icons` | 7 | bits-ui, embla-carousel-svelte | — |
-| `chart` | Display & content | data-and-visual* | — | 5 | layerchart | — |
-| `checkbox` | Inputs & forms | core*, forms* | `icons`, `theme` | 1 | bits-ui | — |
-| `code-block` | Display & content | — | `button`, `icons`, `theme` | 9 | tailwind-variants | rarely used, niche — not bundled |
-| `collapsible` | Layout & structure | layout | — | 4 | bits-ui | — |
-| `command` | Overlays | — | `dialog-primitive`, `icons`, `input-group` | 12 | bits-ui | niche — command palette |
-| `context-menu` | Overlays | — | `icons`, `theme` | 17 | bits-ui | niche — right-click only |
-| `dialog` | Overlays | core, overlays, components | `button`, `icons` | 11 | bits-ui | — |
-| `drawer` | Overlays | overlays, components | — | 12 | vaul-svelte | — |
-| `dropdown-menu` | Overlays | core*, menu* | `icons`, `theme` | 18 | bits-ui | — |
-| `empty` | Layout & structure | core, data-and-visual, content-display | — | 7 | tailwind-variants | — |
-| `field` | Inputs & forms | core, forms | `label`, `separator`, `theme` | 11 | tailwind-variants | — |
-| `hover-card` | Overlays | — | — | 5 | bits-ui | — |
-| `input` | Inputs & forms | core*, forms*, layout | `theme` | 1 | — | — |
-| `input-group` | Inputs & forms | forms* | `button`, `input`, `textarea`, `theme` | 7 | tailwind-variants | — |
-| `input-otp` | Inputs & forms | forms* | `icons`, `theme` | 5 | bits-ui | — |
-| `item` | Layout & structure | core*, content-display* | `separator` | 11 | tailwind-variants | — |
-| `kbd` | Display & content | core, overlays | — | 3 | — | rarely used; parked in others, still pulled in by `tooltip` |
-| `label` | Inputs & forms | core*, forms* | — | 1 | bits-ui | — |
-| `menubar` | Overlays | — | `icons`, `theme` | 18 | bits-ui | niche — desktop pattern |
-| `native-select` | Inputs & forms | — | `icons`, `theme` | 4 | — | depends on browser |
-| `navigation-menu` | Navigation | menu* | `icons` | 9 | bits-ui, tailwind-variants | — |
-| `pagination` | Navigation | core*, data-and-visual* | `button`, `icons` | 10 | bits-ui | — |
-| `popover` | Overlays | core*, overlays* | — | 9 | bits-ui | — |
-| `progress` | Feedback & status | core*, content-display* | — | 1 | bits-ui | — |
-| `radio-group` | Inputs & forms | core*, forms* | `icons`, `theme` | 3 | bits-ui | — |
-| `range-calendar` | Inputs & forms | core*, forms* | `button`, `icons` | 19 | @internationalized/date, bits-ui | — |
-| `resizable` | Layout & structure | — | — | 3 | paneforge | niche — paned workspaces |
-| `scroll-area` | Layout & structure | layout | — | 3 | bits-ui | — |
-| `select` | Inputs & forms | core*, forms* | `icons`, `separator`, `theme` | 13 | bits-ui | — |
-| `separator` | Layout & structure | core*, forms, content-display, layout | — | 1 | bits-ui | — |
-| `sheet` | Overlays | core*, overlays*, layout | `button`, `icons` | 11 | bits-ui | — |
-| `sidebar` | Layout & structure | core*, layout* | `button`, `icons`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip-primitive` | 26 | bits-ui, tailwind-variants | — |
-| `skeleton` | Feedback & status | core*, data-and-visual*, content-display*, layout | — | 1 | — | — |
-| `slider` | Inputs & forms | forms* | — | 1 | bits-ui | — |
-| `sonner` | Feedback & status | core*, content-display* | `icons`, `theme` | 1 | svelte-sonner | — |
-| `spinner` | Feedback & status | core*, data-and-visual*, content-display*, overlays, components | `icons` | 1 | — | — |
-| `switch` | Inputs & forms | core*, forms* | `theme` | 1 | bits-ui | — |
-| `table` | Display & content | core*, data-and-visual* | — | 9 | — | — |
-| `tabs` | Navigation | core* | — | 5 | bits-ui, tailwind-variants | — |
-| `textarea` | Inputs & forms | core*, forms* | `theme` | 1 | — | — |
-| `toggle` | Inputs & forms | forms* | `theme` | 1 | bits-ui, tailwind-variants | — |
-| `toggle-group` | Inputs & forms | forms* | `toggle` | 3 | bits-ui, tailwind-variants | — |
-| `tooltip` | Overlays | core, overlays, layout | — | 6 | bits-ui | — |
+| primitive         | group              | bundles                                                         | installs with                                                                                  | files | npm deps                         | note                                                        |
+| ----------------- | ------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----- | -------------------------------- | ----------------------------------------------------------- |
+| `accordion`       | Layout & structure | layout                                                          | `icons`                                                                                        | 5     | bits-ui                          | —                                                           |
+| `alert`           | Feedback & status  | core, content-display, components                               | `theme`                                                                                        | 5     | tailwind-variants                | —                                                           |
+| `alert-dialog`    | Overlays           | core, overlays, components                                      | `button`                                                                                       | 13    | bits-ui                          | —                                                           |
+| `aspect-ratio`    | Layout & structure | —                                                               | —                                                                                              | 1     | bits-ui                          | solvable by CSS; niche                                      |
+| `avatar`          | Display & content  | core, content-display                                           | —                                                                                              | 7     | bits-ui                          | —                                                           |
+| `badge`           | Feedback & status  | core*, content-display*                                         | `theme`                                                                                        | 1     | tailwind-variants                | —                                                           |
+| `breadcrumb`      | Navigation         | core*, menu*                                                    | `icons`                                                                                        | 8     | —                                | —                                                           |
+| `button`          | Inputs & forms     | core*, forms*, overlays, data-and-visual, layout, components    | `theme`                                                                                        | 1     | tailwind-variants                | —                                                           |
+| `button-group`    | Inputs & forms     | forms*                                                          | `separator`                                                                                    | 4     | tailwind-variants                | —                                                           |
+| `calendar`        | Inputs & forms     | core*, forms*                                                   | `button`, `icons`                                                                              | 19    | @internationalized/date, bits-ui | —                                                           |
+| `card`            | Layout & structure | core, components                                                | —                                                                                              | 8     | —                                | —                                                           |
+| `carousel`        | Media              | —                                                               | `button`, `icons`                                                                              | 7     | bits-ui, embla-carousel-svelte   | —                                                           |
+| `chart`           | Display & content  | data-and-visual*                                                | —                                                                                              | 5     | layerchart                       | —                                                           |
+| `checkbox`        | Inputs & forms     | core*, forms*                                                   | `icons`, `theme`                                                                               | 1     | bits-ui                          | —                                                           |
+| `code-block`      | Display & content  | —                                                               | `button`, `icons`, `theme`                                                                     | 9     | tailwind-variants                | rarely used, niche — not bundled                            |
+| `collapsible`     | Layout & structure | layout                                                          | —                                                                                              | 4     | bits-ui                          | —                                                           |
+| `command`         | Overlays           | —                                                               | `dialog-primitive`, `icons`, `input-group`                                                     | 12    | bits-ui                          | niche — command palette                                     |
+| `context-menu`    | Overlays           | —                                                               | `icons`, `theme`                                                                               | 17    | bits-ui                          | niche — right-click only                                    |
+| `dialog`          | Overlays           | core, overlays, components                                      | `button`, `icons`                                                                              | 11    | bits-ui                          | —                                                           |
+| `drawer`          | Overlays           | overlays, components                                            | —                                                                                              | 12    | vaul-svelte                      | —                                                           |
+| `dropdown-menu`   | Overlays           | core*, menu*                                                    | `icons`, `theme`                                                                               | 18    | bits-ui                          | —                                                           |
+| `empty`           | Layout & structure | core, data-and-visual, content-display                          | —                                                                                              | 7     | tailwind-variants                | —                                                           |
+| `field`           | Inputs & forms     | core, forms                                                     | `label`, `separator`, `theme`                                                                  | 11    | tailwind-variants                | —                                                           |
+| `hover-card`      | Overlays           | —                                                               | —                                                                                              | 5     | bits-ui                          | —                                                           |
+| `input`           | Inputs & forms     | core*, forms*, layout                                           | `theme`                                                                                        | 1     | —                                | —                                                           |
+| `input-group`     | Inputs & forms     | forms*                                                          | `button`, `input`, `textarea`, `theme`                                                         | 7     | tailwind-variants                | —                                                           |
+| `input-otp`       | Inputs & forms     | forms*                                                          | `icons`, `theme`                                                                               | 5     | bits-ui                          | —                                                           |
+| `item`            | Layout & structure | core*, content-display*                                         | `separator`                                                                                    | 11    | tailwind-variants                | —                                                           |
+| `kbd`             | Display & content  | core, overlays                                                  | —                                                                                              | 3     | —                                | rarely used; parked in others, still pulled in by `tooltip` |
+| `label`           | Inputs & forms     | core*, forms*                                                   | —                                                                                              | 1     | bits-ui                          | —                                                           |
+| `menubar`         | Overlays           | —                                                               | `icons`, `theme`                                                                               | 18    | bits-ui                          | niche — desktop pattern                                     |
+| `native-select`   | Inputs & forms     | —                                                               | `icons`, `theme`                                                                               | 4     | —                                | depends on browser                                          |
+| `navigation-menu` | Navigation         | menu*                                                           | `icons`                                                                                        | 9     | bits-ui, tailwind-variants       | —                                                           |
+| `pagination`      | Navigation         | core*, data-and-visual*                                         | `button`, `icons`                                                                              | 10    | bits-ui                          | —                                                           |
+| `popover`         | Overlays           | core*, overlays*                                                | —                                                                                              | 9     | bits-ui                          | —                                                           |
+| `progress`        | Feedback & status  | core*, content-display*                                         | —                                                                                              | 1     | bits-ui                          | —                                                           |
+| `radio-group`     | Inputs & forms     | core*, forms*                                                   | `icons`, `theme`                                                                               | 3     | bits-ui                          | —                                                           |
+| `range-calendar`  | Inputs & forms     | core*, forms*                                                   | `button`, `icons`                                                                              | 19    | @internationalized/date, bits-ui | —                                                           |
+| `resizable`       | Layout & structure | —                                                               | —                                                                                              | 3     | paneforge                        | niche — paned workspaces                                    |
+| `scroll-area`     | Layout & structure | layout                                                          | —                                                                                              | 3     | bits-ui                          | —                                                           |
+| `select`          | Inputs & forms     | core*, forms*                                                   | `icons`, `separator`, `theme`                                                                  | 13    | bits-ui                          | —                                                           |
+| `separator`       | Layout & structure | core*, forms, content-display, layout                           | —                                                                                              | 1     | bits-ui                          | —                                                           |
+| `sheet`           | Overlays           | core*, overlays*, layout                                        | `button`, `icons`                                                                              | 11    | bits-ui                          | —                                                           |
+| `sidebar`         | Layout & structure | core*, layout*                                                  | `button`, `icons`, `input`, `is-mobile`, `separator`, `sheet`, `skeleton`, `tooltip-primitive` | 26    | bits-ui, tailwind-variants       | —                                                           |
+| `skeleton`        | Feedback & status  | core*, data-and-visual*, content-display*, layout               | —                                                                                              | 1     | —                                | —                                                           |
+| `slider`          | Inputs & forms     | forms*                                                          | —                                                                                              | 1     | bits-ui                          | —                                                           |
+| `sonner`          | Feedback & status  | core*, content-display*                                         | `icons`, `theme`                                                                               | 1     | svelte-sonner                    | —                                                           |
+| `spinner`         | Feedback & status  | core*, data-and-visual*, content-display*, overlays, components | `icons`                                                                                        | 1     | —                                | —                                                           |
+| `switch`          | Inputs & forms     | core*, forms*                                                   | `theme`                                                                                        | 1     | bits-ui                          | —                                                           |
+| `table`           | Display & content  | core*, data-and-visual*                                         | —                                                                                              | 9     | —                                | —                                                           |
+| `tabs`            | Navigation         | core*                                                           | —                                                                                              | 5     | bits-ui, tailwind-variants       | —                                                           |
+| `textarea`        | Inputs & forms     | core*, forms*                                                   | `theme`                                                                                        | 1     | —                                | —                                                           |
+| `toggle`          | Inputs & forms     | forms*                                                          | `theme`                                                                                        | 1     | bits-ui, tailwind-variants       | —                                                           |
+| `toggle-group`    | Inputs & forms     | forms*                                                          | `toggle`                                                                                       | 3     | bits-ui, tailwind-variants       | —                                                           |
+| `tooltip`         | Overlays           | core, overlays, layout                                          | —                                                                                              | 6     | bits-ui                          | —                                                           |
 
 Reading the table: `sidebar` is the largest item at 26 files; `chart`, `resizable`, `carousel`, `drawer` and `sonner` are the only ones bringing a runtime dependency beyond `bits-ui` / `tailwind-variants` / icons. `skeleton` and `spinner` are direct members of three bundles (`core`, `data-and-visual`, `content-display`) — the most-shared primitives; the form controls are direct in `core` + `forms`. The `theme` item isn't listed — it's a `registry:style`, not a primitive, and all eight bundles pull it (direct only in `core`).
 
@@ -283,7 +283,12 @@ The registry URL is unaffected by the preview site — `raw.githubusercontent.co
 **A primitive** — copy the source into `src/lib/registry/ui/<name>/` (or `<name>.svelte` if single-file), then add an item:
 
 ```json
-{ "name": "<name>", "type": "registry:ui", "registryDependencies": [], "files": [{ "path": "src/lib/registry/ui/<name>/<file>", "type": "registry:file" }] }
+{
+    "name": "<name>",
+    "type": "registry:ui",
+    "registryDependencies": [],
+    "files": [{ "path": "src/lib/registry/ui/<name>/<file>", "type": "registry:file" }]
+}
 ```
 
 **A composed component** — file in `src/lib/registry/components/<name>.svelte`, item `type: "registry:component"`, deps `local:<name>-primitive` plus whatever it composes. Add a preview demo and register it in `componentDemos` + `allComponents`.

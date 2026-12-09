@@ -1,57 +1,58 @@
 <script lang="ts">
-	import { IconCheck, IconCopy } from "$lib/registry/lib/icons.js";
-	import { onDestroy } from "svelte";
-	import Button, { type ButtonProps } from "$lib/registry/ui/button.svelte";
-	import { cn } from "$lib/utils.js";
+    import { onDestroy } from "svelte";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		value,
-		variant = "ghost",
-		size = "icon-xs",
-		onclick,
-		...restProps
-	}: Omit<ButtonProps, "onclick"> & {
-		value: string;
-		onclick?: (e: MouseEvent) => void;
-	} = $props();
+    import { IconCheck, IconCopy } from "$lib/registry/lib/icons.js";
+    import Button, { type ButtonProps } from "$lib/registry/ui/button.svelte";
+    import { cn } from "$lib/utils.js";
 
-	let copied = $state(false);
-	let timeout: ReturnType<typeof setTimeout> | undefined;
+    let {
+        ref = $bindable(null),
+        class: className,
+        value,
+        variant = "ghost",
+        size = "icon-xs",
+        onclick,
+        ...restProps
+    }: Omit<ButtonProps, "onclick"> & {
+        value: string;
+        onclick?: (e: MouseEvent) => void;
+    } = $props();
 
-	function copy() {
-		navigator.clipboard
-			.writeText(value)
-			.then(() => {
-				copied = true;
-				clearTimeout(timeout);
-				timeout = setTimeout(() => (copied = false), 2000);
-			})
-			.catch(() => {});
-	}
+    let copied = $state(false);
+    let timeout: ReturnType<typeof setTimeout> | undefined;
 
-	onDestroy(() => clearTimeout(timeout));
+    function copy() {
+        navigator.clipboard
+            .writeText(value)
+            .then(() => {
+                copied = true;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => (copied = false), 2000);
+            })
+            .catch(() => {});
+    }
+
+    onDestroy(() => clearTimeout(timeout));
 </script>
 
 <Button
-	bind:ref
-	data-slot="code-block-copy-button"
-	data-copied={copied || undefined}
-	{variant}
-	{size}
-	aria-label={copied ? "Copied" : "Copy"}
-	class={cn("hover:bg-foreground/5 dark:hover:bg-foreground/10", className)}
-	onclick={(e) => {
-		onclick?.(e);
-		copy();
-	}}
-	{...restProps}
+    bind:ref
+    data-slot="code-block-copy-button"
+    data-copied={copied || undefined}
+    {variant}
+    {size}
+    aria-label={copied ? "Copied" : "Copy"}
+    class={cn("hover:bg-foreground/5 dark:hover:bg-foreground/10", className)}
+    onclick={(e) => {
+        onclick?.(e);
+        copy();
+    }}
+    {...restProps}
 >
-	{#if copied}
-		<IconCheck  />
-	{:else}
-		<IconCopy  />
-	{/if}
+    {#if copied}
+        <IconCheck />
+    {:else}
+        <IconCopy />
+    {/if}
 </Button>
 <span aria-live="polite" class="sr-only">{copied ? "Copied" : ""}</span>

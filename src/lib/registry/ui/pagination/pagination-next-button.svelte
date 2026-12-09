@@ -1,31 +1,32 @@
 <script lang="ts">
-	import { IconChevronRight } from "$lib/registry/lib/icons.js";
-	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import { cn } from "$lib/utils.js";
-	import { buttonVariants } from "$lib/registry/ui/button.svelte";
+    import { Pagination as PaginationPrimitive } from "bits-ui";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		children,
-		...restProps
-	}: PaginationPrimitive.NextButtonProps = $props();
+    import { IconChevronRight } from "$lib/registry/lib/icons.js";
+    import { buttonVariants } from "$lib/registry/ui/button.svelte";
+    import { cn } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        class: className,
+        children,
+        ...restProps
+    }: PaginationPrimitive.NextButtonProps = $props();
 </script>
 
 {#snippet Fallback()}
-	<span>Next</span>
-	<IconChevronRight class={cn("cn-rtl-flip size-4", className)} />
+    <span>Next</span>
+    <IconChevronRight class={cn("cn-rtl-flip size-4", className)} />
 {/snippet}
 
 <PaginationPrimitive.NextButton
-	bind:ref
-	aria-label="Go to next page"
-	class={cn(buttonVariants({ variant: "ghost" }), "pr-2!", className)}
-	{...restProps}
+    bind:ref
+    aria-label="Go to next page"
+    class={cn(buttonVariants({ variant: "ghost" }), "pr-2!", className)}
+    {...restProps}
 >
-	{#if children}
-		{@render children?.()}
-	{:else}
-		{@render Fallback()}
-	{/if}
+    {#if children}
+        {@render children?.()}
+    {:else}
+        {@render Fallback()}
+    {/if}
 </PaginationPrimitive.NextButton>

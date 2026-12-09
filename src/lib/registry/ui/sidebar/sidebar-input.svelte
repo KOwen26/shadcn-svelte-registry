@@ -1,21 +1,22 @@
 <script lang="ts">
-	import Input from "$lib/registry/ui/input.svelte";
-	import { cn } from "$lib/utils.js";
-	import type { ComponentProps } from "svelte";
+    import type { ComponentProps } from "svelte";
 
-	let {
-		ref = $bindable(null),
-		value = $bindable(""),
-		class: className,
-		...restProps
-	}: ComponentProps<typeof Input> = $props();
+    import Input from "$lib/registry/ui/input.svelte";
+    import { cn } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        value = $bindable(""),
+        class: className,
+        ...restProps
+    }: ComponentProps<typeof Input> = $props();
 </script>
 
 <Input
-	bind:ref
-	bind:value
-	data-slot="sidebar-input"
-	data-sidebar="input"
-	class={cn("bg-input/50 h-8 w-full shadow-none", className)}
-	{...restProps}
+    bind:ref
+    bind:value
+    data-slot="sidebar-input"
+    data-sidebar="input"
+    class={cn("h-8 w-full bg-input/50 shadow-none", className)}
+    {...restProps}
 />

@@ -1,26 +1,23 @@
 <script lang="ts">
-	import { IconChevronLeft } from "$lib/registry/lib/icons.js";
-	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import { buttonVariants } from "$lib/registry/ui/button.svelte";
-	import { cn } from "$lib/utils.js";
+    import { Pagination as PaginationPrimitive } from "bits-ui";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: PaginationPrimitive.PrevButtonProps = $props();
+    import { IconChevronLeft } from "$lib/registry/lib/icons.js";
+    import { buttonVariants } from "$lib/registry/ui/button.svelte";
+    import { cn } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        class: className,
+        ...restProps
+    }: PaginationPrimitive.PrevButtonProps = $props();
 </script>
 
 <PaginationPrimitive.PrevButton
-	bind:ref
-	aria-label="Go to previous page"
-	class={cn(
-		buttonVariants({ variant: "ghost", size: "default" }),
-		"pl-2!",
-		className
-	)}
-	{...restProps}
+    bind:ref
+    aria-label="Go to previous page"
+    class={cn(buttonVariants({ variant: "ghost", size: "default" }), "pl-2!", className)}
+    {...restProps}
 >
-	<IconChevronLeft data-icon="inline-start" class="cn-rtl-flip" />
-	<span class="hidden sm:block">Previous</span>
+    <IconChevronLeft data-icon="inline-start" class="cn-rtl-flip" />
+    <span class="hidden sm:block">Previous</span>
 </PaginationPrimitive.PrevButton>

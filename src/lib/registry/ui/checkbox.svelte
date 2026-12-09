@@ -1,38 +1,39 @@
 <script lang="ts">
-	import { IconCheck, IconMinus } from "$lib/registry/lib/icons.js";
-	import { Checkbox as CheckboxPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
+    import { Checkbox as CheckboxPrimitive } from "bits-ui";
 
-	let {
-		ref = $bindable(null),
-		checked = $bindable(false),
-		indeterminate = $bindable(false),
-		class: className,
-		...restProps
-	}: WithoutChildrenOrChild<CheckboxPrimitive.RootProps> = $props();
+    import { IconCheck, IconMinus } from "$lib/registry/lib/icons.js";
+    import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        checked = $bindable(false),
+        indeterminate = $bindable(false),
+        class: className,
+        ...restProps
+    }: WithoutChildrenOrChild<CheckboxPrimitive.RootProps> = $props();
 </script>
 
 <CheckboxPrimitive.Root
-	bind:ref
-	data-slot="checkbox"
-	class={cn(
-		"bg-input/90 data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary data-checked:border-primary border-transparent aria-invalid:aria-checked:border-primary aria-invalid:border-error dark:aria-invalid:border-error/50 focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 flex size-4 items-center justify-center rounded-[5px] border transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-transparent group-has-[:focus-visible]/field-label:data-checked:border-primary peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
-		className
-	)}
-	bind:checked
-	bind:indeterminate
-	{...restProps}
+    bind:ref
+    data-slot="checkbox"
+    class={cn(
+        "peer relative flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-transparent bg-input/90 transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-transparent after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error aria-invalid:ring-3 aria-invalid:ring-error/20 aria-invalid:aria-checked:border-primary dark:aria-invalid:border-error/50 dark:aria-invalid:ring-error/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary",
+        className
+    )}
+    bind:checked
+    bind:indeterminate
+    {...restProps}
 >
-	{#snippet children({ checked, indeterminate })}
-		<div
-			data-slot="checkbox-indicator"
-			class="[&>svg]:size-3.5 grid place-content-center text-current transition-none"
-		>
-			{#if checked}
-				<IconCheck  />
-			{:else if indeterminate}
-				<IconMinus  />
-			{/if}
-		</div>
-	{/snippet}
+    {#snippet children({ checked, indeterminate })}
+        <div
+            data-slot="checkbox-indicator"
+            class="grid place-content-center text-current transition-none [&>svg]:size-3.5"
+        >
+            {#if checked}
+                <IconCheck />
+            {:else if indeterminate}
+                <IconMinus />
+            {/if}
+        </div>
+    {/snippet}
 </CheckboxPrimitive.Root>

@@ -1,35 +1,34 @@
 <script lang="ts">
-	import { PinInput as InputOTPPrimitive } from "bits-ui";
-	import { cn } from "$lib/utils.js";
+    import { PinInput as InputOTPPrimitive } from "bits-ui";
 
-	let {
-		ref = $bindable(null),
-		cell,
-		class: className,
-		...restProps
-	}: InputOTPPrimitive.CellProps = $props();
+    import { cn } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        cell,
+        class: className,
+        ...restProps
+    }: InputOTPPrimitive.CellProps = $props();
 </script>
 
 <InputOTPPrimitive.Cell
-	{cell}
-	bind:ref
-	data-slot="input-otp-slot"
-	class={cn(
-		"bg-input/50 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-error/20 dark:data-[active=true]:aria-invalid:ring-error/40 aria-invalid:border-error size-9 border-y border-r text-sm transition-all outline-none first:rounded-l-3xl first:border-l last:rounded-r-3xl data-[active=true]:ring-3 relative flex items-center justify-center data-[active=true]:z-10",
-		className
-	)}
-	{...restProps}
+    {cell}
+    bind:ref
+    data-slot="input-otp-slot"
+    class={cn(
+        "relative flex size-9 items-center justify-center border-y border-r border-input bg-input/50 text-sm transition-all outline-none first:rounded-l-3xl first:border-l last:rounded-r-3xl aria-invalid:border-error data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-error/20 dark:data-[active=true]:aria-invalid:ring-error/40",
+        className
+    )}
+    {...restProps}
 >
-	{#snippet child({ props })}
-		<div {...props} data-active={cell.isActive}>
-			{cell.char}
-			{#if cell.hasFakeCaret}
-				<div
-					class="pointer-events-none absolute inset-0 flex items-center justify-center"
-				>
-					<div class="animate-caret-blink bg-foreground h-4 w-px duration-1000"></div>
-				</div>
-			{/if}
-		</div>
-	{/snippet}
+    {#snippet child({ props })}
+        <div {...props} data-active={cell.isActive}>
+            {cell.char}
+            {#if cell.hasFakeCaret}
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div class="h-4 w-px animate-caret-blink bg-foreground duration-1000"></div>
+                </div>
+            {/if}
+        </div>
+    {/snippet}
 </InputOTPPrimitive.Cell>

@@ -1,29 +1,32 @@
 <script lang="ts">
-	import { IconCircle } from "$lib/registry/lib/icons.js";
-	import { RadioGroup as RadioGroupPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
+    import { RadioGroup as RadioGroupPrimitive } from "bits-ui";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: WithoutChildrenOrChild<RadioGroupPrimitive.ItemProps> = $props();
+    import { IconCircle } from "$lib/registry/lib/icons.js";
+    import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        class: className,
+        ...restProps
+    }: WithoutChildrenOrChild<RadioGroupPrimitive.ItemProps> = $props();
 </script>
 
 <RadioGroupPrimitive.Item
-	bind:ref
-	data-slot="radio-group-item"
-	class={cn(
-		"bg-input/90 data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary border-transparent aria-invalid:border-error focus-visible:border-ring focus-visible:ring-ring/30 aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 dark:aria-invalid:border-error/50 flex size-4 rounded-full border focus-visible:ring-3 aria-invalid:ring-3 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:border-transparent group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
-		className
-	)}
-	{...restProps}
+    bind:ref
+    data-slot="radio-group-item"
+    class={cn(
+        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border border-transparent bg-input/90 outline-none group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error aria-invalid:ring-3 aria-invalid:ring-error/20 dark:aria-invalid:border-error/50 dark:aria-invalid:ring-error/40 data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
+        className
+    )}
+    {...restProps}
 >
-	{#snippet children({ checked })}
-		<div data-slot="radio-group-indicator" class="flex size-4 items-center justify-center">
-			{#if checked}
-				<IconCircle class="bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full dark:size-2.5" />
-			{/if}
-		</div>
-	{/snippet}
+    {#snippet children({ checked })}
+        <div data-slot="radio-group-indicator" class="flex size-4 items-center justify-center">
+            {#if checked}
+                <IconCircle
+                    class="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground dark:size-2.5"
+                />
+            {/if}
+        </div>
+    {/snippet}
 </RadioGroupPrimitive.Item>

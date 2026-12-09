@@ -1,36 +1,38 @@
 <script lang="ts">
-	import { IconPanelLeft } from "$lib/registry/lib/icons.js";
-	import Button from "$lib/registry/ui/button.svelte";
-	import { cn } from "$lib/utils.js";
-	import { useSidebar } from "./context.svelte.js";
-	import type { ComponentProps } from "svelte";
+    import type { ComponentProps } from "svelte";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		onclick,
-		...restProps
-	}: ComponentProps<typeof Button> & {
-		onclick?: (e: MouseEvent) => void;
-	} = $props();
+    import { useSidebar } from "./context.svelte.js";
 
-	const sidebar = useSidebar();
+    import { IconPanelLeft } from "$lib/registry/lib/icons.js";
+    import Button from "$lib/registry/ui/button.svelte";
+    import { cn } from "$lib/utils.js";
+
+    let {
+        ref = $bindable(null),
+        class: className,
+        onclick,
+        ...restProps
+    }: ComponentProps<typeof Button> & {
+        onclick?: (e: MouseEvent) => void;
+    } = $props();
+
+    const sidebar = useSidebar();
 </script>
 
 <Button
-	bind:ref
-	data-sidebar="trigger"
-	data-slot="sidebar-trigger"
-	variant="ghost"
-	size="icon-sm"
-	class={cn(className)}
-	type="button"
-	onclick={(e) => {
-		onclick?.(e);
-		sidebar.toggle();
-	}}
-	{...restProps}
+    bind:ref
+    data-sidebar="trigger"
+    data-slot="sidebar-trigger"
+    variant="ghost"
+    size="icon-sm"
+    class={cn(className)}
+    type="button"
+    onclick={(e) => {
+        onclick?.(e);
+        sidebar.toggle();
+    }}
+    {...restProps}
 >
-	<IconPanelLeft class="cn-rtl-flip" />
-	<span class="sr-only">Toggle Sidebar</span>
+    <IconPanelLeft class="cn-rtl-flip" />
+    <span class="sr-only">Toggle Sidebar</span>
 </Button>

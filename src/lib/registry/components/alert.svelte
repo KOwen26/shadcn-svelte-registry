@@ -1,55 +1,57 @@
 <script lang="ts" module>
-	export type AlertVariant = "info" | "success" | "warning" | "error";
+    export type AlertVariant = "info" | "success" | "warning" | "error";
 </script>
 
 <script lang="ts">
-	import { IconCircleCheck, IconCircleX, IconInfo, IconTriangleAlert } from "$lib/registry/lib/icons.js";
-	import { cn } from "$lib/utils.js";
-	import Alert from "$lib/registry/ui/alert/alert.svelte";
-	import AlertAction from "$lib/registry/ui/alert/alert-action.svelte";
-	import AlertDescription from "$lib/registry/ui/alert/alert-description.svelte";
-	import AlertTitle from "$lib/registry/ui/alert/alert-title.svelte";
-	import type { Snippet } from "svelte";
-	import type { HTMLAttributes } from "svelte/elements";
+    import type { Snippet } from "svelte";
+    import type { HTMLAttributes } from "svelte/elements";
 
-	const variants = {
-		info: { icon: IconInfo, class: "text-info" },
-		success: { icon: IconCircleCheck, class: "text-success" },
-		warning: { icon: IconTriangleAlert, class: "text-warning" },
-		error: { icon: IconCircleX, class: "text-error" }
-	};
+    import {
+        IconCircleCheck,
+        IconCircleX,
+        IconInfo,
+        IconTriangleAlert,
+    } from "$lib/registry/lib/icons.js";
+    import AlertAction from "$lib/registry/ui/alert/alert-action.svelte";
+    import AlertDescription from "$lib/registry/ui/alert/alert-description.svelte";
+    import AlertTitle from "$lib/registry/ui/alert/alert-title.svelte";
+    import Alert from "$lib/registry/ui/alert/alert.svelte";
+    import { cn } from "$lib/utils.js";
 
-	let {
-		class: className,
-		variant = "info",
-		title,
-		children,
-		action,
-		...restProps
-	}: HTMLAttributes<HTMLDivElement> & {
-		variant?: AlertVariant;
-		title?: string;
-		children?: Snippet;
-		action?: Snippet;
-	} = $props();
+    const variants = {
+        info: { icon: IconInfo, class: "text-info" },
+        success: { icon: IconCircleCheck, class: "text-success" },
+        warning: { icon: IconTriangleAlert, class: "text-warning" },
+        error: { icon: IconCircleX, class: "text-error" },
+    };
 
-	const config = $derived(variants[variant]);
+    let {
+        class: className,
+        variant = "info",
+        title,
+        children,
+        action,
+        ...restProps
+    }: HTMLAttributes<HTMLDivElement> & {
+        variant?: AlertVariant;
+        title?: string;
+        children?: Snippet;
+        action?: Snippet;
+    } = $props();
+
+    const config = $derived(variants[variant]);
 </script>
 
-<Alert
-	variant={variant === "error" ? "error" : "default"}
-	class={cn(className)}
-	{...restProps}
->
-	{@const Icon = config.icon}
-	<Icon class={cn("size-4", config.class)} />
-	{#if title}
-		<AlertTitle>{title}</AlertTitle>
-	{/if}
-	{#if children}
-		<AlertDescription>{@render children()}</AlertDescription>
-	{/if}
-	{#if action}
-		<AlertAction>{@render action()}</AlertAction>
-	{/if}
+<Alert variant={variant === "error" ? "error" : "default"} class={cn(className)} {...restProps}>
+    {@const Icon = config.icon}
+    <Icon class={cn("size-4", config.class)} />
+    {#if title}
+        <AlertTitle>{title}</AlertTitle>
+    {/if}
+    {#if children}
+        <AlertDescription>{@render children()}</AlertDescription>
+    {/if}
+    {#if action}
+        <AlertAction>{@render action()}</AlertAction>
+    {/if}
 </Alert>
